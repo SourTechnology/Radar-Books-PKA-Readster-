@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#741b27">
   <title>Readster — Your story, your world</title>
+
   <style>
     :root {
       color-scheme: light;
@@ -19,6 +20,7 @@
       --gold: #c59a63;
       --shadow: 0 18px 45px rgba(47,20,21,.11);
     }
+
     body.dark {
       color-scheme: dark;
       --bg: #17090c;
@@ -32,6 +34,7 @@
       --gold: #d1ad7c;
       --shadow: 0 18px 42px rgba(0,0,0,.25);
     }
+
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; background: var(--bg); }
     body {
@@ -44,7 +47,7 @@
     button { color: inherit; cursor: pointer; }
     .hidden { display: none !important; }
 
-    /* Auth screen */
+    /* Sign in and sign up */
     .auth-screen {
       width: 100%;
       max-width: 480px;
@@ -74,8 +77,10 @@
     }
     .logo { display: flex; align-items: center; gap: 9px; font: 700 25px Georgia, serif; }
     .logo-mark {
-      width: 31px; height: 31px; display: grid; place-items: center;
-      border-radius: 10px; color: var(--red); background: white; transform: rotate(-4deg);
+      width: 31px; height: 31px;
+      display: grid; place-items: center;
+      border-radius: 10px; color: var(--red);
+      background: white; transform: rotate(-4deg);
     }
     .hero-copy { position: relative; z-index: 1; margin-top: 47px; }
     .hero-kicker { color: #f1cbb8; font-size: 9px; font-weight: 800; letter-spacing: 1.8px; }
@@ -97,23 +102,29 @@
     .field { display: block; margin-bottom: 13px; }
     .field span { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 700; }
     .field input {
-      width: 100%; padding: 11px 12px; border: 1px solid var(--line);
-      border-radius: 9px; outline: 0; color: var(--ink); background: var(--bg);
+      width: 100%; padding: 11px 12px;
+      border: 1px solid var(--line); border-radius: 9px;
+      outline: 0; color: var(--ink); background: var(--bg);
     }
     .field input:focus { border-color: var(--red); }
     .auth-submit {
-      width: 100%; min-height: 42px; border: 0; border-radius: 9px;
-      color: white; background: var(--red); font-size: 12px; font-weight: 750;
+      width: 100%; min-height: 42px;
+      border: 0; border-radius: 9px;
+      color: white; background: var(--red);
+      font-size: 12px; font-weight: 750;
     }
     .privacy-note { margin: 13px 0 0 !important; text-align: center; font-size: 9px !important; }
 
-    /* App */
+    /* App layout */
     .app {
       width: 100%; max-width: 480px; min-height: 100dvh;
-      margin: 0 auto; padding-bottom: calc(80px + env(safe-area-inset-bottom)); overflow: hidden;
+      margin: 0 auto;
+      padding-bottom: calc(80px + env(safe-area-inset-bottom));
+      overflow: hidden;
     }
     .topbar {
-      position: sticky; top: 0; z-index: 5; height: 58px; padding: 0 20px;
+      position: sticky; top: 0; z-index: 5;
+      height: 58px; padding: 0 20px;
       display: flex; align-items: center; justify-content: space-between;
       background: color-mix(in srgb, var(--bg) 90%, transparent);
       backdrop-filter: blur(18px);
@@ -122,8 +133,10 @@
     .brand-mark { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 9px; color: white; background: var(--red); }
     .top-actions { display: flex; gap: 8px; }
     .round-button {
-      width: 35px; height: 35px; display: grid; place-items: center;
-      border: 1px solid var(--line); border-radius: 50%; background: var(--card);
+      width: 35px; height: 35px;
+      display: grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 50%;
+      background: var(--card);
     }
     .content { padding: 17px 19px 28px; }
     .page { display: none; animation: rise .3s ease both; }
@@ -136,6 +149,7 @@
     .section-head h2 { margin: 0; font: 500 21px Georgia, serif; }
     .subtle-button { padding: 6px; border: 0; color: var(--red); background: transparent; font-size: 11px; font-weight: 700; }
 
+    /* Empty states */
     .empty-state {
       padding: 25px 19px;
       border: 1px solid var(--line);
@@ -145,22 +159,31 @@
       box-shadow: 0 8px 25px rgba(47,20,21,.04);
     }
     .empty-icon {
-      width: 48px; height: 48px; display: grid; place-items: center;
-      margin: 0 auto 12px; border-radius: 16px; color: var(--red);
-      background: var(--red-soft); font: 24px Georgia, serif;
+      width: 48px; height: 48px;
+      display: grid; place-items: center;
+      margin: 0 auto 12px;
+      border-radius: 16px; color: var(--red);
+      background: var(--red-soft);
+      font: 24px Georgia, serif;
     }
     .empty-state h2 { margin: 0 0 7px; font: 500 21px Georgia, serif; }
     .empty-state p { max-width: 280px; margin: 0 auto 16px; color: var(--muted); font-size: 11px; line-height: 1.55; }
 
+    /* Buttons */
     .primary-button, .secondary-button {
-      min-height: 41px; padding: 0 14px; border-radius: 9px; font-size: 11px; font-weight: 750;
+      min-height: 41px; padding: 0 14px;
+      border-radius: 9px; font-size: 11px; font-weight: 750;
     }
     .primary-button { border: 0; color: white; background: var(--red); }
     .secondary-button { border: 1px solid var(--line); color: var(--red); background: var(--card); }
 
+    /* Novel card */
     .novel-card {
-      position: relative; overflow: hidden; padding: 17px;
-      border-radius: 20px; color: #fff9f5;
+      position: relative;
+      overflow: hidden;
+      padding: 17px;
+      border-radius: 20px;
+      color: #fff9f5;
       background:
         radial-gradient(ellipse at 85% 5%, rgba(201,124,91,.25), transparent 32%),
         linear-gradient(145deg, #81202c, #5b1520 58%, #3c1018);
@@ -169,11 +192,13 @@
     .novel-top { color: #f0c9bd; font-size: 9px; font-weight: 800; letter-spacing: 1.5px; }
     .novel-main { min-height: 168px; display: flex; align-items: center; gap: 17px; padding: 14px 2px; }
     .novel-cover {
-      width: 108px; height: 151px; flex: 0 0 auto; padding: 10px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 108px; height: 151px; flex: 0 0 auto;
+      padding: 10px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; overflow: hidden;
       border: 1px solid rgba(245,215,177,.58); border-radius: 3px 7px 7px 3px;
-      color: #f8eadb; text-align: center; overflow: hidden;
-      background: repeating-linear-gradient(135deg, transparent 0 8px, rgba(223,173,128,.08) 8px 10px),
+      color: #f8eadb; text-align: center;
+      background:
+        repeating-linear-gradient(135deg, transparent 0 8px, rgba(223,173,128,.08) 8px 10px),
         radial-gradient(ellipse at center, #9d302e, #6b171e 65%, #321016);
       box-shadow: 6px 9px 17px rgba(24,5,9,.35);
     }
@@ -188,7 +213,8 @@
     .reading-data { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 13px; }
     .reading-stat { display: flex; align-items: center; gap: 8px; }
     .stat-icon {
-      width: 30px; height: 30px; display: grid; place-items: center;
+      width: 30px; height: 30px;
+      display: grid; place-items: center;
       border: 1px solid rgba(255,255,255,.15); border-radius: 9px;
       color: #f2c7a8; background: rgba(255,255,255,.07); font-size: 12px;
     }
@@ -201,14 +227,16 @@
     .continue-note { color: #e1c6bf; font-size: 9px; }
     .continue-button { min-height: 35px; padding: 0 11px; border: 0; border-radius: 9px; color: #5e1720; background: #f8e8d9; font-size: 10px; font-weight: 800; }
 
+    /* Novel list */
     .novel-list { display: grid; gap: 10px; }
     .novel-item {
       padding: 12px; display: flex; align-items: center; gap: 10px;
       border: 1px solid var(--line); border-radius: 13px; background: var(--card);
     }
     .mini-cover {
-      width: 44px; height: 59px; flex: 0 0 auto; display: grid; place-items: center;
-      padding: 5px; border-radius: 3px 5px 5px 3px; color: #f9e9db;
+      width: 44px; height: 59px; flex: 0 0 auto;
+      display: grid; place-items: center; padding: 5px;
+      border-radius: 3px 5px 5px 3px; color: #f9e9db;
       background: linear-gradient(145deg,#a94449,#45121b);
       box-shadow: 3px 4px 8px rgba(38,13,15,.18);
       font: 9px/1.1 Georgia, serif; text-align: center; overflow-wrap: anywhere;
@@ -217,23 +245,40 @@
     .novel-item-copy h3 { margin: 0 0 4px; font: 500 15px Georgia, serif; overflow-wrap: anywhere; }
     .novel-item-copy p { margin: 0; color: var(--muted); font-size: 9px; }
     .item-buttons { display: flex; gap: 5px; }
-    .tiny-button {
-      padding: 7px 8px; border: 1px solid var(--line); border-radius: 7px;
-      color: var(--red); background: var(--card); font-size: 9px; font-weight: 700;
-    }
+    .tiny-button { padding: 7px 8px; border: 1px solid var(--line); border-radius: 7px; color: var(--red); background: var(--card); font-size: 9px; font-weight: 700; }
 
+    /* Novel setup and chapter editor */
     .editor-card { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
     .field-label { display: block; margin: 14px 0 6px; color: var(--muted); font-size: 10px; font-weight: 700; }
+    .field-label span { font-weight: 400; }
     .editor-input, .editor-textarea {
       width: 100%; border: 1px solid var(--line); border-radius: 9px;
       outline: none; color: var(--ink); background: var(--bg);
     }
     .editor-input { padding: 11px; }
     .editor-input:focus, .editor-textarea:focus { border-color: var(--red); }
-    .editor-textarea { min-height: 260px; padding: 12px; resize: vertical; font: 15px/1.7 Georgia, serif; }
-    .editor-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 11px; }
+    .editor-textarea { min-height: 210px; padding: 12px; resize: vertical; font: 15px/1.7 Georgia, serif; }
+    .editor-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 13px; }
     .editor-actions button { width: 100%; }
+    .chapter-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+    .chapter-heading-row h2 { margin: 6px 0 0; font: 500 22px Georgia, serif; overflow-wrap: anywhere; }
+    .add-chapter-button {
+      width: 42px; height: 42px; flex: 0 0 auto;
+      border: 0; border-radius: 14px; color: white;
+      background: var(--red); box-shadow: 0 5px 14px rgba(75,18,27,.2);
+      font-size: 27px; line-height: 1;
+    }
+    .chapter-list { display: grid; gap: 9px; margin-bottom: 16px; }
+    .chapter-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--bg);
+    }
+    .chapter-row button { border: 0; background: transparent; color: var(--ink); text-align: left; }
+    .chapter-row strong { display: block; font-size: 12px; }
+    .chapter-row small { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; }
+    .chapter-row .delete-chapter { padding: 7px; color: var(--muted); font-size: 17px; }
 
+    /* Bottom tabs */
     .bottom-nav {
       position: fixed; z-index: 8; left: 50%; bottom: 0;
       width: min(100%, 480px); height: calc(68px + env(safe-area-inset-bottom));
@@ -252,8 +297,7 @@
     .nav-icon { font-size: 18px; line-height: 20px; }
 
     .toast {
-      position: fixed; z-index: 20; left: 50%;
-      bottom: calc(80px + env(safe-area-inset-bottom));
+      position: fixed; z-index: 20; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom));
       padding: 10px 14px; border-radius: 11px; color: white;
       background: #42131b; box-shadow: var(--shadow); font-size: 11px;
       opacity: 0; pointer-events: none; transform: translate(-50%,8px); transition: .2s;
@@ -277,7 +321,7 @@
       <div class="hero-copy">
         <div class="hero-kicker">A SINGLE-PLAYER NOVEL EXPERIENCE</div>
         <h1>Your story.<br>Your world.</h1>
-        <p>Write, read, and build a world of your own. Your novels stay yours, saved privately on your device.</p>
+        <p>Write, read, and build a world of your own. Your novels stay yours, saved privately in this browser.</p>
       </div>
     </div>
 
@@ -307,7 +351,7 @@
         </label>
 
         <button class="auth-submit" id="authSubmit" type="submit">Log in</button>
-        <p class="privacy-note">Your account and novels are stored in this browser. No public feed or other writers.</p>
+        <p class="privacy-note">Your novels stay in this browser. No public feed or other writers.</p>
       </form>
     </div>
   </section>
@@ -329,11 +373,17 @@
           <p>A space for your stories, your way.</p>
         </div>
 
-        <div class="section-head"><h2>Recently opened</h2><button class="subtle-button" data-go="library">My novels →</button></div>
+        <div class="section-head">
+          <h2>Recently opened</h2>
+          <button class="subtle-button" data-go="library">My novels →</button>
+        </div>
         <div id="recentNovelArea"></div>
 
         <section style="margin-top:25px">
-          <div class="section-head"><h2>Your bookshelf</h2><button class="subtle-button" data-go="write">＋ New novel</button></div>
+          <div class="section-head">
+            <h2>Your bookshelf</h2>
+            <button class="subtle-button" data-new-novel>＋ New novel</button>
+          </div>
           <div class="novel-list" id="homeNovelList"></div>
         </section>
       </section>
@@ -341,38 +391,65 @@
       <section class="page" id="page-write">
         <div class="greeting">
           <div class="eyebrow">A WORLD OF YOUR OWN</div>
-          <h1 id="editorHeading">Start a novel.</h1>
-          <p>Write for yourself. Your work stays in your account on this device.</p>
+          <h1 id="editorHeading">Create a novel.</h1>
+          <p id="editorSubtitle">Add your novel’s details first, then create chapters whenever you’re ready.</p>
         </div>
 
-        <form class="editor-card" id="novelForm">
-          <input type="hidden" id="novelId">
-          <label class="field-label" for="novelTitle">Novel title</label>
-          <input class="editor-input" id="novelTitle" maxlength="100" placeholder="Give your novel a name..." required>
+        <div class="editor-card">
+          <div id="novelDetails">
+            <div class="eyebrow">NOVEL DETAILS</div>
 
-          <label class="field-label" for="novelAuthor">Author credit (optional)</label>
-          <input class="editor-input" id="novelAuthor" maxlength="60" placeholder="Your pen name">
+            <label class="field-label" for="novelTitle">Novel title</label>
+            <input class="editor-input" id="novelTitle" maxlength="100" placeholder="Give your novel a name">
 
-          <label class="field-label" for="chapterTitle">Chapter title</label>
-          <input class="editor-input" id="chapterTitle" maxlength="100" placeholder="Chapter One">
+            <label class="field-label" for="novelAuthor">Author name</label>
+            <input class="editor-input" id="novelAuthor" maxlength="60" placeholder="Your name or pen name">
 
-          <label class="field-label" for="novelBody">Your writing</label>
-          <textarea class="editor-textarea" id="novelBody" placeholder="Begin anywhere. This story belongs to you..."></textarea>
+            <label class="field-label" for="novelDescription">About your novel</label>
+            <textarea class="editor-textarea" id="novelDescription" style="min-height:120px" placeholder="What is your story about?"></textarea>
 
-          <div class="editor-actions">
-            <button class="secondary-button" type="button" id="saveNovel">Save novel</button>
-            <button class="primary-button" type="submit">Save and read</button>
+            <button class="primary-button" id="saveNovelDetails" type="button" style="width:100%;margin-top:13px">
+              Save details and start writing
+            </button>
           </div>
-        </form>
+
+          <div id="chapterWorkspace" class="hidden">
+            <div class="chapter-heading-row">
+              <div>
+                <div class="eyebrow">YOUR CHAPTERS</div>
+                <h2 id="workspaceNovelTitle"></h2>
+              </div>
+              <button class="add-chapter-button" id="addChapter" type="button" aria-label="Add a chapter" title="Add a chapter">+</button>
+            </div>
+
+            <div class="chapter-list" id="chapterList"></div>
+
+            <div id="chapterEditor" class="hidden">
+              <label class="field-label" for="chapterTitle">Chapter title <span>(optional)</span></label>
+              <input class="editor-input" id="chapterTitle" maxlength="100" placeholder="Untitled chapter">
+
+              <label class="field-label" for="chapterBody">Your writing</label>
+              <textarea class="editor-textarea" id="chapterBody" placeholder="Start writing your chapter..."></textarea>
+
+              <div class="editor-actions">
+                <button class="secondary-button" id="cancelChapter" type="button">Cancel</button>
+                <button class="primary-button" id="saveChapter" type="button">Save chapter</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="page" id="page-library">
         <div class="greeting">
           <div class="eyebrow">ONLY THE STORIES YOU CREATE</div>
           <h1>Your bookshelf.</h1>
-          <p>Your novels are private to your Readster account in this browser.</p>
+          <p>Your novels are private to your account in this browser.</p>
         </div>
-        <div class="section-head"><h2>My novels</h2><button class="subtle-button" id="newNovelButton">＋ Create</button></div>
+        <div class="section-head">
+          <h2>My novels</h2>
+          <button class="subtle-button" data-new-novel>＋ Create</button>
+        </div>
         <div class="novel-list" id="libraryList"></div>
       </section>
 
@@ -380,13 +457,13 @@
         <div class="greeting">
           <div class="eyebrow">YOUR SINGLE-PLAYER STORY WORLD</div>
           <h1>Just you<br>and your stories.</h1>
-          <p>Readster is designed as a personal novel-writing experience. There are no public profiles, shared books, or social feed.</p>
+          <p>Readster is a personal novel-writing experience. There are no public profiles, shared books, or social feed.</p>
         </div>
         <div class="empty-state">
           <div class="empty-icon">✦</div>
           <h2>Your world stays yours.</h2>
           <p>Create novels, return to your latest chapter, and keep your writing in your own private space.</p>
-          <button class="primary-button" data-go="write">Write a novel</button>
+          <button class="primary-button" data-new-novel>Write a novel</button>
         </div>
       </section>
     </main>
@@ -408,13 +485,10 @@
     };
 
     let account = readJSON("readster_current_account", null);
-    let authMode = "login";
     let novels = [];
     let activeNovelId = "";
+    let activeChapterId = "";
     let readingSeconds = 0;
-
-    const accountKey = (email, suffix) =>
-      `readster:${email.toLowerCase()}:${suffix}`;
 
     function showToast(message) {
       const element = document.getElementById("toast");
@@ -424,11 +498,16 @@
       showToast.timer = setTimeout(() => element.classList.remove("show"), 2300);
     }
 
+    function accountKey(suffix) {
+      return `readster:${account.email.toLowerCase()}:${suffix}`;
+    }
+
     function loadAccountData() {
       if (!account) return;
-      novels = readJSON(accountKey(account.email, "novels"), []);
-      activeNovelId = localStorage.getItem(accountKey(account.email, "active")) || "";
-      readingSeconds = Number(localStorage.getItem(accountKey(account.email, "reading_time")) || 0);
+      novels = readJSON(accountKey("novels"), []);
+      activeNovelId = localStorage.getItem(accountKey("active")) || "";
+      readingSeconds = Number(localStorage.getItem(accountKey("reading_time")) || 0);
+
       if (!novels.some(novel => novel.id === activeNovelId)) {
         activeNovelId = novels[0]?.id || "";
       }
@@ -436,15 +515,15 @@
 
     function persistNovels() {
       if (!account) return;
-      localStorage.setItem(accountKey(account.email, "novels"), JSON.stringify(novels));
-      localStorage.setItem(accountKey(account.email, "active"), activeNovelId);
-      localStorage.setItem(accountKey(account.email, "reading_time"), String(readingSeconds));
+      localStorage.setItem(accountKey("novels"), JSON.stringify(novels));
+      localStorage.setItem(accountKey("active"), activeNovelId);
+      localStorage.setItem(accountKey("reading_time"), String(readingSeconds));
     }
 
     function escapeHTML(value = "") {
-      return String(value).replace(/[&<>"']/g, char => ({
+      return String(value).replace(/[&<>"']/g, character => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      })[char]);
+      })[character]);
     }
 
     function getActiveNovel() {
@@ -452,11 +531,12 @@
     }
 
     function coverMarkup(novel) {
-      return `<div class="novel-cover">
-        <span class="cover-ornament">✦ ❧ ✦</span>
-        <span class="cover-title">${escapeHTML(novel.title)}</span>
-        <span class="cover-author">${escapeHTML(novel.author || "YOUR NOVEL")}</span>
-      </div>`;
+      return `
+        <div class="novel-cover">
+          <span class="cover-ornament">✦ ❧ ✦</span>
+          <span class="cover-title">${escapeHTML(novel.title)}</span>
+          <span class="cover-author">${escapeHTML(novel.author || "YOUR NOVEL")}</span>
+        </div>`;
     }
 
     function renderHome() {
@@ -468,21 +548,21 @@
           <div class="empty-state">
             <div class="empty-icon">✎</div>
             <h2>Your first novel starts here.</h2>
-            <p>When you create a novel, it will appear here. Readster won't show sample or other people's books.</p>
-            <button class="primary-button" data-go="write">Create your first novel</button>
+            <p>Only novels you create appear here. Add your novel details, then start writing chapters.</p>
+            <button class="primary-button" data-new-novel>Create your first novel</button>
           </div>`;
         document.getElementById("homeNovelList").innerHTML = `
           <div class="novel-item">
-            <div class="novel-item-copy"><h3>Your bookshelf is empty</h3><p>Your own novels will appear here.</p></div>
+            <div class="novel-item-copy"><h3>Your bookshelf is empty</h3><p>Your novels will appear here.</p></div>
           </div>`;
         return;
       }
 
-      const duration = readingSeconds < 60
-        ? `${readingSeconds} sec`
-        : `${Math.floor(readingSeconds / 60)} min`;
-      const chapter = Math.max(1, Number(novel.chapter) || 1);
+      const minutes = Math.floor(readingSeconds / 60);
+      const timeLabel = minutes ? `${minutes} min` : `${readingSeconds} sec`;
+      const chapterNumber = Math.max(1, Number(novel.activeChapterNumber) || 1);
       const progress = Math.max(0, Math.min(100, Number(novel.progress) || 0));
+      const currentChapter = novel.chapters.find(chapter => chapter.id === novel.activeChapterId);
 
       recentArea.innerHTML = `
         <article class="novel-card">
@@ -497,13 +577,19 @@
           </div>
           <div class="divider"></div>
           <div class="reading-data">
-            <div class="reading-stat"><span class="stat-icon">◷</span><span><small>Time reading</small><strong>${duration}</strong></span></div>
-            <div class="reading-stat"><span class="stat-icon">▤</span><span><small>Current chapter</small><strong>Chapter ${chapter}</strong></span></div>
+            <div class="reading-stat">
+              <span class="stat-icon">◷</span>
+              <span><small>Time writing</small><strong>${timeLabel}</strong></span>
+            </div>
+            <div class="reading-stat">
+              <span class="stat-icon">▤</span>
+              <span><small>Current chapter</small><strong>Chapter ${chapterNumber}</strong></span>
+            </div>
           </div>
-          <div class="progress-meta"><span>Your progress</span><span>${progress}%</span></div>
+          <div class="progress-meta"><span>Writing progress</span><span>${progress}%</span></div>
           <div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>
           <div class="continue-row">
-            <span class="continue-note">${escapeHTML(novel.chapterTitle || "Your story is waiting.")}</span>
+            <span class="continue-note">${escapeHTML(currentChapter?.title || "Your story is waiting.")}</span>
             <button class="continue-button" data-continue="${novel.id}">Continue writing →</button>
           </div>
         </article>`;
@@ -512,26 +598,30 @@
         .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
         .slice(0, 3);
 
-      document.getElementById("homeNovelList").innerHTML = recentNovels.map(item => `
-        <article class="novel-item">
-          <div class="mini-cover">${escapeHTML(item.title)}</div>
-          <div class="novel-item-copy">
-            <h3>${escapeHTML(item.title)}</h3>
-            <p>Chapter ${Math.max(1, Number(item.chapter) || 1)} · ${escapeHTML(item.chapterTitle || "Chapter One")}</p>
-          </div>
-          <button class="tiny-button" data-open="${item.id}">Open</button>
-        </article>`).join("");
+      document.getElementById("homeNovelList").innerHTML = recentNovels.map(item => {
+        const activeNumber = Math.max(1, Number(item.activeChapterNumber) || 1);
+        return `
+          <article class="novel-item">
+            <div class="mini-cover">${escapeHTML(item.title)}</div>
+            <div class="novel-item-copy">
+              <h3>${escapeHTML(item.title)}</h3>
+              <p>${item.chapters.length} ${item.chapters.length === 1 ? "chapter" : "chapters"} · Current: ${activeNumber}</p>
+            </div>
+            <button class="tiny-button" data-open-novel="${item.id}">Open</button>
+          </article>`;
+      }).join("");
     }
 
     function renderLibrary() {
       const list = document.getElementById("libraryList");
+
       if (!novels.length) {
         list.innerHTML = `
           <div class="empty-state">
             <div class="empty-icon">▤</div>
             <h2>Your bookshelf is empty.</h2>
-            <p>Start a novel and it will be saved privately to this browser.</p>
-            <button class="primary-button" data-go="write">Create a novel</button>
+            <p>Create a novel and it will be saved privately in this browser.</p>
+            <button class="primary-button" data-new-novel>Create a novel</button>
           </div>`;
         return;
       }
@@ -543,88 +633,190 @@
             <div class="mini-cover">${escapeHTML(novel.title)}</div>
             <div class="novel-item-copy">
               <h3>${escapeHTML(novel.title)}</h3>
-              <p>Chapter ${Math.max(1, Number(novel.chapter) || 1)} · ${escapeHTML(novel.chapterTitle || "Chapter One")}</p>
+              <p>${novel.chapters.length} ${novel.chapters.length === 1 ? "chapter" : "chapters"} · ${escapeHTML(novel.author || "Your novel")}</p>
             </div>
             <div class="item-buttons">
-              <button class="tiny-button" data-open="${novel.id}">Open</button>
-              <button class="tiny-button" data-delete="${novel.id}" aria-label="Delete novel">×</button>
+              <button class="tiny-button" data-open-novel="${novel.id}">Open</button>
+              <button class="tiny-button" data-delete-novel="${novel.id}" aria-label="Delete novel">×</button>
             </div>
           </article>`).join("");
     }
 
-    function resetEditor() {
-      document.getElementById("novelId").value = "";
+    function createEmptyNovel() {
+      activeNovelId = "";
+      activeChapterId = "";
+
+      document.getElementById("editorHeading").textContent = "Create a novel.";
+      document.getElementById("editorSubtitle").textContent =
+        "Add your novel’s details first, then create chapters whenever you’re ready.";
+      document.getElementById("novelDetails").classList.remove("hidden");
+      document.getElementById("chapterWorkspace").classList.add("hidden");
+
       document.getElementById("novelTitle").value = "";
       document.getElementById("novelAuthor").value = "";
+      document.getElementById("novelDescription").value = "";
       document.getElementById("chapterTitle").value = "";
-      document.getElementById("novelBody").value = "";
-      document.getElementById("editorHeading").textContent = "Start a novel.";
+      document.getElementById("chapterBody").value = "";
     }
 
-    function editNovel(novel) {
-      document.getElementById("novelId").value = novel.id;
-      document.getElementById("novelTitle").value = novel.title || "";
-      document.getElementById("novelAuthor").value = novel.author || "";
-      document.getElementById("chapterTitle").value = novel.chapterTitle || "";
-      document.getElementById("novelBody").value = novel.body || "";
-      document.getElementById("editorHeading").textContent = "Keep writing.";
-      goTo("write");
+    function openNovel(novel) {
+      activeNovelId = novel.id;
+      activeChapterId = novel.activeChapterId || "";
+
+      document.getElementById("editorHeading").textContent = "Your novel.";
+      document.getElementById("editorSubtitle").textContent =
+        "Add a chapter with the + button. Chapter titles are optional.";
+      document.getElementById("novelDetails").classList.add("hidden");
+      document.getElementById("chapterWorkspace").classList.remove("hidden");
+      document.getElementById("workspaceNovelTitle").textContent = novel.title;
+      document.getElementById("chapterEditor").classList.add("hidden");
+
+      renderChapterList();
     }
 
-    function saveNovel(openAfter) {
+    function saveNovelDetails() {
       const title = document.getElementById("novelTitle").value.trim();
+
       if (!title) {
-        showToast("Add a title for your novel first.");
+        showToast("Enter a title for your novel first.");
         document.getElementById("novelTitle").focus();
         return;
       }
 
-      const editingId = document.getElementById("novelId").value;
-      const id = editingId || `novel-${Date.now()}`;
-      const previous = novels.find(novel => novel.id === id);
-
       const novel = {
-        id,
+        id: `novel-${Date.now()}`,
         title,
         author: document.getElementById("novelAuthor").value.trim(),
-        chapterTitle: document.getElementById("chapterTitle").value.trim() || "Chapter One",
-        body: document.getElementById("novelBody").value,
-        chapter: previous?.chapter || 1,
-        progress: previous?.progress || 0,
+        description: document.getElementById("novelDescription").value.trim(),
+        chapters: [],
+        activeChapterId: "",
+        activeChapterNumber: 1,
+        progress: 0,
         updatedAt: Date.now()
       };
 
-      const index = novels.findIndex(item => item.id === id);
-      if (index >= 0) novels[index] = novel;
-      else novels.unshift(novel);
-
-      activeNovelId = id;
+      novels.unshift(novel);
+      activeNovelId = novel.id;
       persistNovels();
       renderHome();
       renderLibrary();
+      openNovel(novel);
+      showToast("Novel details saved. Add a chapter with +.");
+    }
 
-      if (openAfter) {
-        editNovel(novel);
-        showToast("Your novel is saved privately on this device.");
-      } else {
-        showToast("Novel saved.");
+    function renderChapterList() {
+      const novel = novels.find(item => item.id === activeNovelId);
+      const list = document.getElementById("chapterList");
+
+      if (!novel || !novel.chapters.length) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">✎</div>
+            <h2>No chapters yet</h2>
+            <p>Tap the + button to create your first chapter. You can leave its title blank.</p>
+          </div>`;
+        return;
       }
+
+      list.innerHTML = novel.chapters.map((chapter, index) => {
+        const title = chapter.title.trim() || `Chapter ${index + 1}`;
+        const wordCount = chapter.body.trim()
+          ? chapter.body.trim().split(/\s+/).length
+          : 0;
+
+        return `
+          <div class="chapter-row">
+            <button type="button" data-edit-chapter="${chapter.id}">
+              <strong>${escapeHTML(title)}</strong>
+              <small>${wordCount} ${wordCount === 1 ? "word" : "words"}</small>
+            </button>
+            <button class="delete-chapter" type="button"
+                    data-delete-chapter="${chapter.id}" aria-label="Delete chapter">×</button>
+          </div>`;
+      }).join("");
+    }
+
+    function startNewChapter() {
+      const novel = novels.find(item => item.id === activeNovelId);
+      if (!novel) return;
+
+      activeChapterId = "";
+      document.getElementById("chapterTitle").value = "";
+      document.getElementById("chapterBody").value = "";
+      document.getElementById("chapterEditor").classList.remove("hidden");
+      document.getElementById("chapterTitle").focus();
+    }
+
+    function editChapter(chapterId) {
+      const novel = novels.find(item => item.id === activeNovelId);
+      const chapter = novel?.chapters.find(item => item.id === chapterId);
+      if (!chapter) return;
+
+      activeChapterId = chapter.id;
+      document.getElementById("chapterTitle").value = chapter.title || "";
+      document.getElementById("chapterBody").value = chapter.body || "";
+      document.getElementById("chapterEditor").classList.remove("hidden");
+      document.getElementById("chapterTitle").focus();
+    }
+
+    function saveChapter() {
+      const novel = novels.find(item => item.id === activeNovelId);
+      if (!novel) return;
+
+      const title = document.getElementById("chapterTitle").value.trim();
+      const body = document.getElementById("chapterBody").value;
+      let chapter = novel.chapters.find(item => item.id === activeChapterId);
+
+      if (chapter) {
+        chapter.title = title;
+        chapter.body = body;
+      } else {
+        chapter = {
+          id: `chapter-${Date.now()}`,
+          title,
+          body
+        };
+        novel.chapters.push(chapter);
+        activeChapterId = chapter.id;
+      }
+
+      novel.activeChapterId = chapter.id;
+      novel.activeChapterNumber = novel.chapters.findIndex(item => item.id === chapter.id) + 1;
+      novel.updatedAt = Date.now();
+
+      const totalWords = novel.chapters.reduce((total, item) => {
+        return total + (item.body.trim() ? item.body.trim().split(/\s+/).length : 0);
+      }, 0);
+
+      novel.progress = Math.min(100, Math.round(totalWords / 30));
+
+      persistNovels();
+      renderChapterList();
+      renderHome();
+      renderLibrary();
+      document.getElementById("chapterEditor").classList.add("hidden");
+      showToast("Chapter saved.");
     }
 
     function goTo(page) {
       document.querySelectorAll(".page").forEach(section => section.classList.remove("active"));
       document.getElementById(`page-${page}`).classList.add("active");
+
       document.querySelectorAll(".nav-button").forEach(button => {
         button.classList.toggle("active", button.dataset.page === page);
       });
+
       if (page === "library") renderLibrary();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function showApp() {
+    function enterApp() {
       document.getElementById("authScreen").classList.add("hidden");
       document.getElementById("app").classList.remove("hidden");
-      document.getElementById("welcomeName").textContent = account.name.split(" ")[0];
+
+      const firstName = account.name.trim().split(/\s+/)[0] || "Writer";
+      document.getElementById("welcomeName").textContent = firstName;
+
       loadAccountData();
       renderHome();
       renderLibrary();
@@ -634,14 +826,17 @@
       document.querySelectorAll(".auth-tab").forEach(button => {
         button.classList.toggle("active", button.dataset.mode === mode);
       });
+
       document.getElementById("authForm").dataset.mode = mode;
       const signup = mode === "signup";
+
       document.getElementById("nameField").classList.toggle("hidden", !signup);
-      document.getElementById("authHeading").textContent = signup ? "Create your account" : "Welcome back";
-      document.getElementById("authDescription").textContent = signup
-        ? "Make your own private writing room."
-        : "Sign in to return to your personal writing room.";
-      document.getElementById("authSubmit").textContent = signup ? "Create account" : "Log in";
+      document.getElementById("authHeading").textContent =
+        signup ? "Create your account" : "Welcome back";
+      document.getElementById("authDescription").textContent =
+        signup ? "Make your own private writing room." : "Sign in to return to your personal writing room.";
+      document.getElementById("authSubmit").textContent =
+        signup ? "Create account" : "Log in";
     }
 
     document.querySelectorAll(".auth-tab").forEach(button => {
@@ -658,40 +853,50 @@
 
       if (mode === "signup") {
         const name = document.getElementById("authName").value.trim();
-        if (!name) return showToast("Enter a name to continue.");
-        if (accounts[email]) return showToast("That email already has a local account.");
+
+        if (!name) {
+          showToast("Enter your name to continue.");
+          return;
+        }
+        if (accounts[email]) {
+          showToast("An account with that email already exists here.");
+          return;
+        }
 
         accounts[email] = { name, password };
         localStorage.setItem("readster_accounts", JSON.stringify(accounts));
         account = { name, email };
       } else {
-        if (!accounts[email]) return showToast("No account found. Try signing up first.");
-        if (accounts[email].password !== password) return showToast("That password doesn't match.");
+        if (!accounts[email]) {
+          showToast("No local account found. Try signing up first.");
+          return;
+        }
+        if (accounts[email].password !== password) {
+          showToast("That password doesn't match.");
+          return;
+        }
+
         account = { name: accounts[email].name, email };
       }
 
       localStorage.setItem("readster_current_account", JSON.stringify(account));
-      showApp();
+      enterApp();
     });
 
     document.querySelectorAll(".nav-button").forEach(button => {
       button.addEventListener("click", () => {
-        if (button.dataset.page === "write") resetEditor();
+        if (button.dataset.page === "write") createEmptyNovel();
         goTo(button.dataset.page);
       });
     });
 
-    document.getElementById("newNovelButton").addEventListener("click", () => {
-      resetEditor();
-      goTo("write");
-    });
+    document.getElementById("saveNovelDetails").addEventListener("click", saveNovelDetails);
+    document.getElementById("addChapter").addEventListener("click", startNewChapter);
+    document.getElementById("saveChapter").addEventListener("click", saveChapter);
 
-    document.getElementById("novelForm").addEventListener("submit", event => {
-      event.preventDefault();
-      saveNovel(true);
+    document.getElementById("cancelChapter").addEventListener("click", () => {
+      document.getElementById("chapterEditor").classList.add("hidden");
     });
-
-    document.getElementById("saveNovel").addEventListener("click", () => saveNovel(false));
 
     document.getElementById("themeToggle").addEventListener("click", () => {
       document.body.classList.toggle("dark");
@@ -703,6 +908,9 @@
     document.getElementById("logoutButton").addEventListener("click", () => {
       localStorage.removeItem("readster_current_account");
       account = null;
+      novels = [];
+      activeNovelId = "";
+
       document.getElementById("app").classList.add("hidden");
       document.getElementById("authScreen").classList.remove("hidden");
       document.getElementById("authForm").reset();
@@ -710,27 +918,25 @@
     });
 
     document.addEventListener("click", event => {
-      const goButton = event.target.closest("[data-go]");
-      if (goButton) {
-        if (goButton.dataset.go === "write") resetEditor();
-        goTo(goButton.dataset.go);
+      const newNovelButton = event.target.closest("[data-new-novel]");
+      if (newNovelButton) {
+        createEmptyNovel();
+        goTo("write");
       }
 
-      const openButton = event.target.closest("[data-open]");
+      const goButton = event.target.closest("[data-go]");
+      if (goButton) goTo(goButton.dataset.go);
+
+      const openButton = event.target.closest("[data-open-novel]");
       if (openButton) {
-        const novel = novels.find(item => item.id === openButton.dataset.open);
+        const novel = novels.find(item => item.id === openButton.dataset.openNovel);
         if (!novel) return;
+
         activeNovelId = novel.id;
         novel.updatedAt = Date.now();
         persistNovels();
-        renderHome();
-        editNovel(novel);
-      }
-
-      const editButton = event.target.closest("[data-edit]");
-      if (editButton) {
-        const novel = novels.find(item => item.id === editButton.dataset.edit);
-        if (novel) editNovel(novel);
+        openNovel(novel);
+        goTo("write");
       }
 
       const continueButton = event.target.closest("[data-continue]");
@@ -740,17 +946,38 @@
 
         activeNovelId = novel.id;
         readingSeconds += 60;
-        novel.progress = Math.min(100, (Number(novel.progress) || 0) + 1);
         novel.updatedAt = Date.now();
         persistNovels();
         renderHome();
-        editNovel(novel);
+        openNovel(novel);
+        goTo("write");
       }
 
-      const deleteButton = event.target.closest("[data-delete]");
-      if (deleteButton) {
-        const novel = novels.find(item => item.id === deleteButton.dataset.delete);
-        if (!novel || !confirm(`Delete "${novel.title}" from this account on this device?`)) return;
+      const editButton = event.target.closest("[data-edit-chapter]");
+      if (editButton) editChapter(editButton.dataset.editChapter);
+
+      const deleteChapterButton = event.target.closest("[data-delete-chapter]");
+      if (deleteChapterButton) {
+        const novel = novels.find(item => item.id === activeNovelId);
+        if (!novel || !confirm("Delete this chapter?")) return;
+
+        novel.chapters = novel.chapters.filter(chapter => chapter.id !== deleteChapterButton.dataset.deleteChapter);
+        if (novel.activeChapterId === deleteChapterButton.dataset.deleteChapter) {
+          novel.activeChapterId = "";
+          novel.activeChapterNumber = 1;
+        }
+
+        novel.updatedAt = Date.now();
+        persistNovels();
+        renderChapterList();
+        renderHome();
+        showToast("Chapter deleted.");
+      }
+
+      const deleteNovelButton = event.target.closest("[data-delete-novel]");
+      if (deleteNovelButton) {
+        const novel = novels.find(item => item.id === deleteNovelButton.dataset.deleteNovel);
+        if (!novel || !confirm(`Delete "${novel.title}" and its chapters?`)) return;
 
         novels = novels.filter(item => item.id !== novel.id);
         if (activeNovelId === novel.id) activeNovelId = novels[0]?.id || "";
@@ -766,9 +993,7 @@
       document.getElementById("themeToggle").textContent = "☀";
     }
 
-    if (account) {
-      showApp();
-    }
+    if (account) enterApp();
   </script>
 </body>
 </html>
