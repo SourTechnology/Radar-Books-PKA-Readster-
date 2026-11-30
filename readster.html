@@ -49,7 +49,6 @@
     button { color: inherit; cursor: pointer; }
     .hidden { display: none !important; }
 
-    /* Authentication */
     .auth-screen {
       width: 100%; max-width: 480px; min-height: 100dvh;
       margin: 0 auto; display: flex; flex-direction: column;
@@ -98,7 +97,6 @@
     }
     .privacy-note { margin: 13px 0 0 !important; text-align: center; font-size: 9px !important; }
 
-    /* App layout */
     .app {
       width: 100%; max-width: 480px; min-height: 100dvh;
       margin: 0 auto; padding-bottom: calc(80px + env(safe-area-inset-bottom));
@@ -128,13 +126,13 @@
     .section-head h2 { margin: 0; font: 500 21px Georgia, serif; }
     .subtle-button { padding: 6px; border: 0; color: var(--red); background: transparent; font-size: 11px; font-weight: 700; }
 
-    /* Shared buttons, empty states */
     .primary-button, .secondary-button {
       min-height: 41px; padding: 0 14px; border-radius: 9px;
       font-size: 11px; font-weight: 750;
     }
     .primary-button { border: 0; color: white; background: var(--red); }
     .secondary-button { border: 1px solid var(--line); color: var(--red); background: var(--card); }
+    .publish-button { border: 0; color: #381d08; background: linear-gradient(135deg, #f0d39a, #c99d5e); }
     .empty-state {
       padding: 25px 19px; border: 1px solid var(--line);
       border-radius: 18px; background: var(--card); text-align: center;
@@ -148,7 +146,6 @@
     .empty-state h2 { margin: 0 0 7px; font: 500 21px Georgia, serif; }
     .empty-state p { max-width: 280px; margin: 0 auto 16px; color: var(--muted); font-size: 11px; line-height: 1.55; }
 
-    /* Book preview */
     .novel-card {
       padding: 17px; border-radius: 20px; color: #fff9f5;
       background:
@@ -192,7 +189,39 @@
     .continue-note { color: #e1c6bf; font-size: 9px; }
     .continue-button { min-height: 35px; padding: 0 11px; border: 0; border-radius: 9px; color: #5e1720; background: #f8e8d9; font-size: 10px; font-weight: 800; }
 
-    /* Book lists and search */
+    .finished-section { margin-top: 25px; }
+    .finished-hero {
+      position: relative; overflow: hidden; padding: 19px; border-radius: 19px;
+      color: #fff8eb; background:
+        radial-gradient(circle at 88% 15%, rgba(236,204,143,.3), transparent 28%),
+        linear-gradient(145deg, #253b32, #17251f 70%, #101a16);
+      box-shadow: 0 15px 32px rgba(14,35,25,.18);
+    }
+    .finished-hero::after { content: "✦"; position: absolute; right: 18px; top: 10px; color: rgba(245,220,169,.23); font: 88px Georgia,serif; }
+    .finished-hero .eyebrow { color: #e4c990; }
+    .finished-hero h2 { position: relative; z-index: 1; margin: 9px 0 6px; font: 500 25px/1.05 Georgia,serif; }
+    .finished-hero p { position: relative; z-index: 1; max-width: 285px; margin: 0 0 14px; color: #d5ddd3; font-size: 10px; line-height: 1.5; }
+    .finished-list { display: grid; gap: 11px; margin-top: 12px; }
+    .finished-book {
+      padding: 12px; display: flex; align-items: center; gap: 12px;
+      border: 1px solid var(--line); border-radius: 13px; background: var(--card);
+    }
+    .finished-book-cover {
+      width: 56px; height: 76px; flex: 0 0 auto; padding: 6px;
+      display: grid; place-items: center; border: 1px solid rgba(216,185,135,.65);
+      border-radius: 3px 6px 6px 3px; color: #fff1da;
+      background: linear-gradient(145deg,#a17a45,#47351f 72%,#251d15);
+      box-shadow: 4px 5px 10px rgba(30,20,11,.2);
+      font: 11px/1.08 Georgia,serif; text-align:center; overflow-wrap:anywhere;
+    }
+    .finished-book-copy { min-width: 0; flex: 1; }
+    .finished-book-copy h3 { margin: 0 0 4px; font: 500 16px Georgia,serif; overflow-wrap:anywhere; }
+    .finished-book-copy p { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.45; }
+    .read-finished {
+      min-height: 34px; padding: 0 10px; border: 0; border-radius: 8px;
+      color: #2b2418; background: #e3c685; font-size: 10px; font-weight: 800;
+    }
+
     .search-box {
       width: 100%; min-height: 43px; margin: 0 0 13px; padding: 0 13px;
       border: 1px solid var(--line); border-radius: 11px;
@@ -217,7 +246,6 @@
     .item-buttons { display: flex; gap: 5px; }
     .tiny-button { padding: 7px 8px; border: 1px solid var(--line); border-radius: 7px; color: var(--red); background: var(--card); font-size: 9px; font-weight: 700; }
 
-    /* Book details */
     .detail-card {
       margin-bottom: 18px; padding: 17px;
       border: 1px solid var(--line); border-radius: 15px; background: var(--card);
@@ -231,7 +259,6 @@
     .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; }
     .tag { padding: 5px 8px; border-radius: 20px; color: var(--red); background: var(--red-soft); font-size: 9px; }
 
-    /* Editor */
     .editor-card { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
     .field-label { display: block; margin: 14px 0 6px; color: var(--muted); font-size: 10px; font-weight: 700; }
     .field-label span { font-weight: 400; }
@@ -264,7 +291,6 @@
     .editor-actions button { width: 100%; }
     .save-indicator { color: var(--muted); font-size: 9px; }
 
-    /* Reader */
     .reader-card {
       padding: 20px 18px; border: 1px solid var(--line);
       border-radius: 16px; background: var(--card);
@@ -274,10 +300,13 @@
     .reader-chapter-label { color: var(--muted); font-size: 9px; text-align: center; }
     .reader-title { margin: 0 0 19px; font: 500 27px/1.1 Georgia, serif; text-align: center; overflow-wrap: anywhere; }
     .reader-body { font: 17px/1.85 Georgia, serif; white-space: pre-wrap; overflow-wrap: anywhere; }
-    .reader-body p { margin: 0 0 1em; }
     .reader-empty { color: var(--muted); text-align: center; font: 14px/1.6 Georgia, serif; }
+    .reader-finished-banner {
+      margin: 0 0 18px; padding: 10px 12px; border-radius: 10px;
+      color: #6b4d19; background: #f4ebd5; font-size: 10px; text-align: center;
+    }
+    body.dark .reader-finished-banner { color: #f3dda9; background: #43351b; }
 
-    /* Profile */
     .profile-card {
       padding: 20px; margin-bottom: 22px; border: 1px solid var(--line);
       border-radius: 18px; background: var(--card); text-align: center;
@@ -304,7 +333,6 @@
     }
     .profile-form textarea { min-height: 75px; resize: vertical; }
 
-    /* Bottom navigation */
     .bottom-nav {
       position: fixed; z-index: 8; left: 50%; bottom: 0;
       width: min(100%, 480px); height: calc(68px + env(safe-area-inset-bottom));
@@ -396,6 +424,17 @@
           <button class="subtle-button" data-go="library">My novels →</button>
         </div>
         <div id="recentNovelArea"></div>
+
+        <section class="finished-section">
+          <div class="finished-hero">
+            <div class="eyebrow">THE FINISHED COLLECTION</div>
+            <h2>Books ready to read.</h2>
+            <p>Finish a novel to add it here. Open any completed book to read every chapter in sequence.</p>
+            <button class="continue-button" data-new-novel>＋ Start a new story</button>
+          </div>
+          <div class="finished-list" id="finishedBooksList"></div>
+        </section>
+
         <section style="margin-top:25px">
           <div class="section-head">
             <h2>Your bookshelf</h2>
@@ -414,9 +453,13 @@
 
         <div class="editor-card">
           <div id="novelDetails">
-            <div class="eyebrow">NOVEL DETAILS</div>
+            <div class="eyebrow">BUILD YOUR BOOK</div>
+
             <label class="field-label" for="novelTitle">Novel title</label>
             <input class="editor-input" id="novelTitle" maxlength="100" placeholder="Give your novel a name">
+
+            <label class="field-label" for="novelSubtitle">Subtitle <span>(optional)</span></label>
+            <input class="editor-input" id="novelSubtitle" maxlength="120" placeholder="A second line for your cover">
 
             <label class="field-label" for="novelAuthor">Author name</label>
             <input class="editor-input" id="novelAuthor" maxlength="60" placeholder="Your name or pen name">
@@ -427,7 +470,15 @@
               <option>Fantasy</option><option>Romance</option><option>Mystery</option>
               <option>Science fiction</option><option>Thriller</option><option>Horror</option>
               <option>Adventure</option><option>Historical fiction</option>
-              <option>Contemporary</option><option>Other</option>
+              <option>Contemporary</option><option>Literary fiction</option><option>Other</option>
+            </select>
+
+            <label class="field-label" for="novelMood">Story mood</label>
+            <select class="editor-input" id="novelMood">
+              <option value="">Choose a mood</option>
+              <option>Hopeful</option><option>Cozy</option><option>Dark</option>
+              <option>Funny</option><option>Romantic</option><option>Suspenseful</option>
+              <option>Bittersweet</option><option>Epic</option>
             </select>
 
             <label class="field-label" for="novelRating">Age rating</label>
@@ -440,13 +491,21 @@
             <label class="field-label" for="novelLanguage">Language</label>
             <input class="editor-input" id="novelLanguage" maxlength="40" placeholder="For example, English">
 
+            <label class="field-label" for="novelAudience">Intended audience <span>(optional)</span></label>
+            <input class="editor-input" id="novelAudience" maxlength="80" placeholder="For example, young adult">
+
             <label class="field-label" for="novelTags">Tags</label>
-            <input class="editor-input" id="novelTags" maxlength="160" placeholder="Magic, found family, slow burn">
+            <input class="editor-input" id="novelTags" maxlength="200" placeholder="Magic, found family, slow burn">
 
             <label class="field-label" for="novelDescription">Synopsis</label>
-            <textarea class="editor-textarea" id="novelDescription" maxlength="1500"
+            <textarea class="editor-textarea" id="novelDescription" maxlength="2000"
                       style="min-height:150px"
                       placeholder="Introduce the story, its characters, and what’s at stake..."></textarea>
+
+            <label class="field-label" for="novelNotes">Private notes <span>(only you can see these)</span></label>
+            <textarea class="editor-textarea" id="novelNotes" maxlength="1500"
+                      style="min-height:100px"
+                      placeholder="Ideas, reminders, or background details for yourself..."></textarea>
 
             <button class="primary-button" id="saveNovelDetails" type="button" style="width:100%;margin-top:13px">
               Save details and start writing
@@ -487,17 +546,30 @@
                 <button class="primary-button" id="saveChapter" type="button">Save chapter</button>
               </div>
             </div>
+
+            <div class="publish-panel">
+              <div class="section-head" style="margin-top:18px">
+                <h2>When your story is ready</h2>
+              </div>
+              <p style="color:var(--muted);font-size:10px;line-height:1.5;margin:0 0 10px">
+                Mark this novel finished to add it to your Home reading collection. You can unfinish it later.
+              </p>
+              <button class="primary-button publish-button" id="finishNovel" type="button" style="width:100%">
+                ✓ Finish and publish to my reading collection
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
       <section class="page" id="page-reader">
         <div class="greeting">
-          <div class="eyebrow">YOUR PRIVATE READING SPACE</div>
+          <div class="eyebrow" id="readerEyebrow">YOUR PRIVATE READING SPACE</div>
           <h1 id="readerBookTitle">Your book.</h1>
           <p id="readerBookAuthor"></p>
         </div>
         <div class="reader-card">
+          <div class="reader-finished-banner hidden" id="readerFinishedBanner">✦ A finished book from your collection ✦</div>
           <div class="reader-controls">
             <button id="previousChapter" type="button">← Previous</button>
             <span class="reader-chapter-label" id="readerChapterLabel">Chapter</span>
@@ -581,6 +653,7 @@
     let activeNovelId = "";
     let activeChapterId = "";
     let readerChapterIndex = 0;
+    let readerMode = "normal";
     let autosaveTimer;
 
     function showToast(message) {
@@ -600,7 +673,8 @@
       novels = readJSON(accountKey("novels"), []).map(novel => ({
         ...novel,
         chapters: Array.isArray(novel.chapters) ? novel.chapters : [],
-        tags: Array.isArray(novel.tags) ? novel.tags : []
+        tags: Array.isArray(novel.tags) ? novel.tags : [],
+        finished: Boolean(novel.finished)
       }));
       activeNovelId = localStorage.getItem(accountKey("active")) || "";
       if (!novels.some(novel => novel.id === activeNovelId)) activeNovelId = novels[0]?.id || "";
@@ -647,15 +721,44 @@
 
     function bookSearchText(novel) {
       return [
-        novel.title, novel.author, novel.genre, novel.rating, novel.language,
-        novel.description, ...(novel.tags || []),
+        novel.title, novel.subtitle, novel.author, novel.genre, novel.mood,
+        novel.rating, novel.language, novel.audience, novel.description,
+        novel.notes, ...(novel.tags || []),
         ...(novel.chapters || []).map(chapter => `${chapter.title} ${chapter.body}`)
       ].join(" ").toLowerCase();
+    }
+
+    function renderFinishedBooks() {
+      const finished = novels.filter(novel => novel.finished);
+      const area = document.getElementById("finishedBooksList");
+
+      if (!finished.length) {
+        area.innerHTML = `<div class="empty-state">
+          <div class="empty-icon">✦</div>
+          <h2>Your finished collection is waiting.</h2>
+          <p>When your novel is ready, use its Finish button. It will appear here as a complete book you can read from beginning to end.</p>
+        </div>`;
+        return;
+      }
+
+      area.innerHTML = finished.map(novel => {
+        const wordCount = novel.chapters.reduce((sum, chapter) => sum + wordTotal(chapter.body), 0);
+        return `<article class="finished-book">
+          <div class="finished-book-cover">${escapeHTML(novel.title)}</div>
+          <div class="finished-book-copy">
+            <h3>${escapeHTML(novel.title)}</h3>
+            <p>${escapeHTML(novel.author || "By you")} · ${novel.chapters.length} chapters · ${wordCount.toLocaleString()} words</p>
+            <p>${escapeHTML(novel.genre || "Finished novel")}</p>
+          </div>
+          <button class="read-finished" data-read-finished="${novel.id}">Read</button>
+        </article>`;
+      }).join("");
     }
 
     function renderHome() {
       const novel = novels.find(item => item.id === activeNovelId) || novels[0];
       const area = document.getElementById("recentNovelArea");
+      renderFinishedBooks();
 
       if (!novel) {
         area.innerHTML = `<div class="empty-state">
@@ -672,9 +775,10 @@
       const chapter = novel.chapters.find(item => item.id === novel.activeChapterId);
       const words = novel.chapters.reduce((sum, item) => sum + wordTotal(item.body), 0);
       const progress = Math.min(100, Math.round(words / 30));
+      const finishedBadge = novel.finished ? " · FINISHED" : "";
 
       area.innerHTML = `<article class="novel-card">
-        <div class="novel-top">YOUR NOVEL · PRIVATE</div>
+        <div class="novel-top">YOUR NOVEL${finishedBadge} · PRIVATE</div>
         <div class="novel-main">${coverMarkup(novel)}
           <div class="novel-copy"><small>Recently opened</small>
             <h2>${escapeHTML(novel.title)}</h2>
@@ -686,11 +790,11 @@
           <div class="reading-stat"><span class="stat-icon">▤</span><span><small>Current chapter</small><strong>Chapter ${chapterNumber}</strong></span></div>
           <div class="reading-stat"><span class="stat-icon">✎</span><span><small>Words written</small><strong>${words.toLocaleString()}</strong></span></div>
         </div>
-        <div class="progress-meta"><span>Writing progress</span><span>${progress}%</span></div>
-        <div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>
+        <div class="progress-meta"><span>${novel.finished ? "Finished book" : "Writing progress"}</span><span>${novel.finished ? "Complete" : `${progress}%`}</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${novel.finished ? 100 : progress}%"></div></div>
         <div class="continue-row">
           <span class="continue-note">${escapeHTML(chapter?.title || "Your story is waiting.")}</span>
-          <button class="continue-button" data-continue="${novel.id}">Continue writing →</button>
+          <button class="continue-button" data-continue="${novel.id}">${novel.finished ? "Open book →" : "Continue writing →"}</button>
         </div>
       </article>`;
 
@@ -699,7 +803,7 @@
         <article class="novel-item">
           <div class="mini-cover">${escapeHTML(item.title)}</div>
           <div class="novel-item-copy"><h3>${escapeHTML(item.title)}</h3>
-            <p>${item.chapters.length} ${item.chapters.length === 1 ? "chapter" : "chapters"}${item.genre ? ` · ${escapeHTML(item.genre)}` : ""}</p>
+            <p>${item.finished ? "Finished" : `${item.chapters.length} ${item.chapters.length === 1 ? "chapter" : "chapters"}`}${item.genre ? ` · ${escapeHTML(item.genre)}` : ""}</p>
           </div>
           <button class="tiny-button" data-open-novel="${item.id}">Open</button>
         </article>`).join("");
@@ -715,8 +819,8 @@
       return [...items].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).map(novel => `
         <article class="novel-item">
           <div class="mini-cover">${escapeHTML(novel.title)}</div>
-          <div class="novel-item-copy"><h3>${escapeHTML(novel.title)}</h3>
-            <p>${novel.chapters.length} ${novel.chapters.length === 1 ? "chapter" : "chapters"}${novel.genre ? ` · ${escapeHTML(novel.genre)}` : ""}</p>
+          <div class="novel-item-copy"><h3>${escapeHTML(novel.title)}${novel.finished ? " ✦" : ""}</h3>
+            <p>${novel.finished ? "Finished" : `${novel.chapters.length} ${novel.chapters.length === 1 ? "chapter" : "chapters"}`}${novel.genre ? ` · ${escapeHTML(novel.genre)}` : ""}</p>
           </div>
           <div class="item-buttons">
             <button class="tiny-button" data-open-novel="${novel.id}">Open</button>
@@ -748,15 +852,18 @@
       activeNovelId = "";
       activeChapterId = "";
       document.getElementById("editorHeading").textContent = "Create a novel.";
-      document.getElementById("editorSubtitle").textContent = "Add your novel’s details first, then create chapters whenever you’re ready.";
+      document.getElementById("editorSubtitle").textContent = "Set up your book, then start building its chapters.";
       document.getElementById("novelDetails").classList.remove("hidden");
       document.getElementById("chapterWorkspace").classList.add("hidden");
 
-      ["novelTitle", "novelAuthor", "novelLanguage", "novelTags", "novelDescription"].forEach(id => {
+      [
+        "novelTitle", "novelSubtitle", "novelAuthor", "novelLanguage",
+        "novelAudience", "novelTags", "novelDescription", "novelNotes"
+      ].forEach(id => document.getElementById(id).value = "");
+
+      ["novelGenre", "novelMood", "novelRating"].forEach(id => {
         document.getElementById(id).value = "";
       });
-      document.getElementById("novelGenre").value = "";
-      document.getElementById("novelRating").value = "";
     }
 
     function saveNovelDetails() {
@@ -770,15 +877,21 @@
       const novel = {
         id: `novel-${Date.now()}`,
         title,
+        subtitle: document.getElementById("novelSubtitle").value.trim(),
         author: document.getElementById("novelAuthor").value.trim(),
         genre: document.getElementById("novelGenre").value,
+        mood: document.getElementById("novelMood").value,
         rating: document.getElementById("novelRating").value,
         language: document.getElementById("novelLanguage").value.trim(),
+        audience: document.getElementById("novelAudience").value.trim(),
         tags: document.getElementById("novelTags").value.split(",").map(tag => tag.trim()).filter(Boolean),
         description: document.getElementById("novelDescription").value.trim(),
+        notes: document.getElementById("novelNotes").value.trim(),
         chapters: [],
         activeChapterId: "",
         activeChapterNumber: 1,
+        finished: false,
+        publishedAt: null,
         updatedAt: Date.now()
       };
 
@@ -794,12 +907,15 @@
     function openNovel(novel) {
       activeNovelId = novel.id;
       activeChapterId = novel.activeChapterId || "";
-      document.getElementById("editorHeading").textContent = "Your novel.";
+      document.getElementById("editorHeading").textContent = novel.finished ? "Your finished novel." : "Your novel.";
       document.getElementById("editorSubtitle").textContent = "Write and manage your chapters here.";
       document.getElementById("novelDetails").classList.add("hidden");
       document.getElementById("chapterWorkspace").classList.remove("hidden");
       document.getElementById("workspaceNovelTitle").textContent = novel.title;
       document.getElementById("chapterEditor").classList.add("hidden");
+      document.getElementById("finishNovel").textContent = novel.finished
+        ? "↶ Unfinish this novel"
+        : "✓ Finish and publish to my reading collection";
       renderChapterList();
       persistNovels();
     }
@@ -814,16 +930,21 @@
       document.getElementById("bookInfoCard").innerHTML = `
         <div class="detail-card">
           <h2 class="detail-title">${escapeHTML(novel.title)}</h2>
+          ${novel.subtitle ? `<p style="margin:-7px 0 15px;color:var(--muted);font:italic 13px Georgia,serif">${escapeHTML(novel.subtitle)}</p>` : ""}
           <div class="detail-grid">
             <div class="detail-item"><small>Author</small><strong>${escapeHTML(novel.author || "Not specified")}</strong></div>
             <div class="detail-item"><small>Genre</small><strong>${escapeHTML(novel.genre || "Not specified")}</strong></div>
+            <div class="detail-item"><small>Story mood</small><strong>${escapeHTML(novel.mood || "Not specified")}</strong></div>
             <div class="detail-item"><small>Age rating</small><strong>${escapeHTML(novel.rating || "Not specified")}</strong></div>
             <div class="detail-item"><small>Language</small><strong>${escapeHTML(novel.language || "Not specified")}</strong></div>
+            <div class="detail-item"><small>Audience</small><strong>${escapeHTML(novel.audience || "Not specified")}</strong></div>
             <div class="detail-item"><small>Chapters</small><strong>${novel.chapters.length}</strong></div>
             <div class="detail-item"><small>Words</small><strong>${words.toLocaleString()}</strong></div>
+            <div class="detail-item"><small>Status</small><strong>${novel.finished ? "Finished" : "In progress"}</strong></div>
           </div>
           <div class="detail-description">${escapeHTML(novel.description || "No synopsis added.")}</div>
           ${tags.length ? `<div class="tag-row">${tags.map(tag => `<span class="tag">${escapeHTML(tag)}</span>`).join("")}</div>` : ""}
+          ${novel.notes ? `<div class="detail-description"><strong>Private notes</strong><br>${escapeHTML(novel.notes)}</div>` : ""}
         </div>`;
       goTo("bookinfo");
     }
@@ -920,21 +1041,67 @@
       renderChapterList();
       renderAll();
       document.getElementById("saveIndicator").textContent = "Saved";
-      showToast("Chapter saved.");
     }
 
-    function openReader(chapterIndex) {
+    function finishNovel() {
       const novel = activeNovel();
       if (!novel) return;
 
-      if (typeof chapterIndex === "number") readerChapterIndex = chapterIndex;
-      else {
+      if (!novel.chapters.length) {
+        showToast("Add at least one chapter before finishing your novel.");
+        return;
+      }
+
+      if (novel.finished) {
+        novel.finished = false;
+        novel.publishedAt = null;
+        novel.updatedAt = Date.now();
+        persistNovels();
+        openNovel(novel);
+        renderAll();
+        showToast("Novel moved back to your works in progress.");
+        return;
+      }
+
+      const unsavedTitle = document.getElementById("chapterTitle").value.trim();
+      const unsavedBody = document.getElementById("chapterBody").value;
+      const chapterEditorVisible = !document.getElementById("chapterEditor").classList.contains("hidden");
+
+      if (chapterEditorVisible && (unsavedTitle || unsavedBody.trim())) {
+        saveChapter();
+      }
+
+      novel.finished = true;
+      novel.publishedAt = Date.now();
+      novel.updatedAt = Date.now();
+      persistNovels();
+      openNovel(novel);
+      renderAll();
+      showToast("Finished! Your book is now on the Home reading shelf.");
+    }
+
+    function openReader(chapterIndex, mode = "normal") {
+      const novel = activeNovel();
+      if (!novel) return;
+
+      readerMode = mode;
+      if (typeof chapterIndex === "number") {
+        readerChapterIndex = chapterIndex;
+      } else {
         const currentIndex = novel.chapters.findIndex(item => item.id === novel.activeChapterId);
         readerChapterIndex = Math.max(0, currentIndex);
       }
 
       document.getElementById("readerBookTitle").textContent = novel.title;
-      document.getElementById("readerBookAuthor").textContent = novel.author ? `By ${novel.author}` : "";
+      document.getElementById("readerBookAuthor").textContent = [
+        novel.subtitle,
+        novel.author ? `By ${novel.author}` : ""
+      ].filter(Boolean).join(" · ");
+      document.getElementById("readerEyebrow").textContent =
+        mode === "finished" ? "THE FINISHED COLLECTION" : "YOUR PRIVATE READING SPACE";
+      document.getElementById("readerFinishedBanner").classList.toggle("hidden", mode !== "finished");
+      document.getElementById("readerBack").textContent =
+        mode === "finished" ? "Back to Home" : "Back to editor";
       renderReaderChapter();
       goTo("reader");
     }
@@ -1054,11 +1221,18 @@
     document.getElementById("saveNovelDetails").addEventListener("click", saveNovelDetails);
     document.getElementById("addChapter").addEventListener("click", startNewChapter);
     document.getElementById("saveChapter").addEventListener("click", saveChapter);
+    document.getElementById("finishNovel").addEventListener("click", finishNovel);
     document.getElementById("editBookDetails").addEventListener("click", () => showBookInfo(activeNovel()));
     document.getElementById("openReader").addEventListener("click", () => openReader());
-    document.getElementById("readerBack").addEventListener("click", () => goTo("write"));
+    document.getElementById("readerBack").addEventListener("click", () => {
+      if (readerMode === "finished") goTo("home");
+      else goTo("write");
+    });
     document.getElementById("readerBookInfo").addEventListener("click", () => showBookInfo(activeNovel()));
-    document.getElementById("infoBack").addEventListener("click", () => { openNovel(activeNovel()); goTo("write"); });
+    document.getElementById("infoBack").addEventListener("click", () => {
+      openNovel(activeNovel());
+      goTo("write");
+    });
     document.getElementById("infoRead").addEventListener("click", () => openReader());
 
     document.getElementById("previousChapter").addEventListener("click", () => {
@@ -1133,7 +1307,20 @@
       const continueButton = event.target.closest("[data-continue]");
       if (continueButton) {
         const novel = novels.find(item => item.id === continueButton.dataset.continue);
-        if (novel) { openNovel(novel); goTo("write"); }
+        if (novel) {
+          openNovel(novel);
+          if (novel.finished) openReader(undefined, "finished");
+          else goTo("write");
+        }
+      }
+
+      const finishedButton = event.target.closest("[data-read-finished]");
+      if (finishedButton) {
+        const novel = novels.find(item => item.id === finishedButton.dataset.readFinished);
+        if (novel) {
+          openNovel(novel);
+          openReader(0, "finished");
+        }
       }
 
       const infoButton = event.target.closest("[data-info-novel]");
