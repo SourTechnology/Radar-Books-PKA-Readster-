@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171116">
+  <title>Making Money with Readster</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #171116;
+      --panel: #21191f;
+      --panel-light: #2c2128;
+      --text: #fff8f4;
+      --muted: #c1b3ba;
+      --line: #493942;
+      --red: #bd4655;
+      --gold: #e6c487;
+      --green: #91c6a1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 80% 0%, #8c34401b, transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font: 15px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    a { color: var(--gold); }
+    button { font: inherit; cursor: pointer; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px max(20px, calc((100% - 1080px) / 2));
+      border-bottom: 1px solid #ffffff12;
+      background: #171116eF;
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 700 21px Georgia, serif;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--red);
+      color: white;
+      font-size: 18px;
+    }
+
+    .back-link {
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+    }
+
+    .back-link:hover { color: white; }
+
+    main {
+      width: min(100% - 36px, 980px);
+      margin: auto;
+      padding: 56px 0 70px;
+    }
+
+    .hero {
+      padding: clamp(24px, 6vw, 54px);
+      border: 1px solid #e6c48735;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 88% 8%, #e6c48722, transparent 30%),
+        linear-gradient(135deg, #49232c, #26191f 70%);
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
+
+    h1 {
+      max-width: 680px;
+      margin: 12px 0;
+      font-size: clamp(36px, 7vw, 62px);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -1.7px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: #e0d1d3;
+      font-size: 14px;
+    }
+
+    .notice {
+      margin-top: 18px;
+      padding: 13px 15px;
+      border: 1px solid #e6c48738;
+      border-radius: 11px;
+      color: #f0dfbd;
+      background: #e6c4870c;
+      font-size: 12px;
+    }
+
+    .intro {
+      max-width: 700px;
+      margin: 35px 0 20px;
+      color: var(--muted);
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .option {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: linear-gradient(145deg, var(--panel), #1c151a);
+    }
+
+    .option-label {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      color: var(--gold);
+      background: #e6c48715;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+    }
+
+    .option h2 {
+      margin: 13px 0 8px;
+      font-size: 27px;
+      font-weight: 500;
+    }
+
+    .option > p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .option h3 {
+      margin: 22px 0 8px;
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    .steps {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .steps li {
+      display: grid;
+      grid-template-columns: 27px 1fr;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .step-number {
+      display: grid;
+      width: 25px;
+      height: 25px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .steps strong { color: var(--text); }
+
+    .consider {
+      margin-top: 18px;
+      padding: 13px;
+      border-left: 2px solid var(--gold);
+      border-radius: 0 9px 9px 0;
+      color: var(--muted);
+      background: #ffffff06;
+      font-size: 11px;
+    }
+
+    .bottom-section {
+      margin-top: 34px;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel);
+    }
+
+    .bottom-section h2 {
+      margin: 0 0 7px;
+      font-size: 23px;
+      font-weight: 500;
+    }
+
+    .bottom-section p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .faq-list { margin-top: 16px; }
+
+    details {
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    summary {
+      color: var(--text);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    details p {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    footer {
+      padding: 20px;
+      color: #988a91;
+      text-align: center;
+      font-size: 10px;
+    }
+
+    @media (max-width: 690px) {
+      .options { grid-template-columns: 1fr; }
+      main { padding-top: 30px; }
+      .topbar { padding-inline: 18px; }
+    }
+
+    @media print {
+      :root { color-scheme: light; }
+      body { color: #171116; background: white; }
+      .topbar { position: static; background: white; }
+      .hero, .option, .bottom-section { color: #171116; background: white; }
+      .hero p, .option > p, .steps li, .consider, .bottom-section p { color: #444; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">R</span> Readster Studio</div>
+    <a class="back-link" href="https://sourtechnology.github.io/Readster/readster.html">← Back to studio</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">A CREATOR’S GUIDE</div>
+      <h1>Make your stories work for you.</h1>
+      <p>
+        Readster helps you create and prepare your novels. To earn money from a book,
+        choose how you want to publish it: manage the publishing yourself, or work with
+        a publishing studio.
+      </p>
+      <div class="notice">
+        Readster Studio is a writing tool. It does not currently distribute books, process sales,
+        or guarantee publication or income. The options below are general routes you can pursue.
+      </div>
+    </section>
+
+    <p class="intro">
+      Both routes can help you bring a book to market. The right choice depends on how much
+      control, support, time, and upfront work you want to take on.
+    </p>
+
+    <section class="options" aria-label="Publishing options">
+      <article class="option">
+        <span class="option-label">You manage the process</span>
+        <h2>Self-publish</h2>
+        <p>
+          You prepare and release the book yourself through a publishing platform or your
+          own sales channels. You stay in charge of the decisions and receive revenue according
+          to each platform’s terms.
+        </p>
+
+        <h3>Typical steps</h3>
+        <ol class="steps">
+          <li><span class="step-number">1</span><span><strong>Finish the manuscript.</strong> Revise it, proofread it, and prepare a clean final file.</span></li>
+          <li><span class="step-number">2</span><span><strong>Prepare the book package.</strong> Create a cover, book description, author information, and the formatting required by your chosen platform.</span></li>
+          <li><span class="step-number">3</span><span><strong>Choose where to sell.</strong> Compare retailers and distribution services. Review their fees, royalty terms, territories, and exclusivity rules.</span></li>
+          <li><span class="step-number">4</span><span><strong>Set your price and release.</strong> Follow the platform’s upload and review process, then check that your listing looks right.</span></li>
+          <li><span class="step-number">5</span><span><strong>Promote and maintain it.</strong> Share your book with readers, collect feedback, and update the files when needed.</span></li>
+        </ol>
+
+        <div class="consider">
+          <strong>Consider:</strong> You keep more control, but you are responsible for editing,
+          design, formatting, platform choices, marketing, and keeping track of sales and costs.
+        </div>
+      </article>
+
+      <article class="option">
+        <span class="option-label">You work with a publishing partner</span>
+        <h2>Studio publish</h2>
+        <p>
+          You submit a polished proposal or manuscript to a publishing studio or company.
+          If they accept it, they may provide editorial, design, production, or distribution
+          support under an agreement.
+        </p>
+
+        <h3>Typical steps</h3>
+        <ol class="steps">
+          <li><span class="step-number">1</span><span><strong>Research studios.</strong> Look for publishers that work with your genre and clearly explain their submission process.</span></li>
+          <li><span class="step-number">2</span><span><strong>Prepare a submission.</strong> Follow their guidelines. They may ask for a synopsis, sample chapters, a full manuscript, or a proposal.</span></li>
+          <li><span class="step-number">3</span><span><strong>Review any offer carefully.</strong> Read the contract, rights granted, payment terms, services, costs, and termination clauses before signing.</span></li>
+          <li><span class="step-number">4</span><span><strong>Collaborate on production.</strong> If accepted, work with the studio through editing, cover design, formatting, and release planning.</span></li>
+          <li><span class="step-number">5</span><span><strong>Understand your payments.</strong> Check how and when royalties or other payments are calculated and reported.</span></li>
+        </ol>
+
+        <div class="consider">
+          <strong>Consider:</strong> A reputable partner may offer professional support, but acceptance
+          is not guaranteed. Services, rights, costs, and earnings vary by publisher and contract.
+        </div>
+      </article>
+    </section>
+
+    <section class="bottom-section">
+      <h2>Before you choose</h2>
+      <p>
+        Compare the actual costs and terms, keep copies of your work and agreements, and be cautious
+        of anyone promising guaranteed sales or asking for money without clearly explaining what you
+        will receive. Publishing income is unpredictable; no route guarantees earnings.
+      </p>
+
+      <div class="faq-list">
+        <details>
+          <summary>Does Readster publish or sell my book?</summary>
+          <p>
+            No. This guide explains general publishing paths. Readster Studio is a writing workspace;
+            books saved or marked as published inside the app are not automatically listed for sale
+            or distributed.
+          </p>
+        </details>
+        <details>
+          <summary>Can I use both routes?</summary>
+          <p>
+            You can explore different routes for different books, but check the rights and exclusivity
+            terms of every agreement before publishing a title elsewhere.
+          </p>
+        </details>
+        <details>
+          <summary>Which route earns more?</summary>
+          <p>
+            There is no universal answer. Costs, contract terms, pricing, audience, sales, and each
+            platform’s rules all affect your outcome. Estimate expenses and compare written terms
+            rather than relying on income promises.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>Readster Studio · Informational guide, not financial or legal advice.</footer>
+
+  <script>
+    // Open a matching section when the page is linked with #self-publish or #studio-publish.
+    const section = location.hash.slice(1);
+    if (section) {
+      const target = document.getElementById(section);
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
