@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#171116">
 <title>Readster — Your story, your world</title>
 <style>
-:root{
+:root {
   color-scheme:dark;
   --bg:#171116;--panel:#21191f;--panel-2:#2a2027;--panel-3:#352830;
   --ink:#fff8f4;--muted:#bbaeb4;--line:#463640;
@@ -20,6 +20,7 @@ button,input,textarea,select{font:inherit}
 button{color:inherit;cursor:pointer}
 .hidden{display:none!important}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
 .auth-screen{width:100%;max-width:520px;min-height:100dvh;margin:auto;background:var(--bg)}
 .auth-hero{position:relative;overflow:hidden;min-height:340px;padding:28px 26px;color:#fff;background:radial-gradient(ellipse at 85% 10%,#d3876452,transparent 35%),linear-gradient(145deg,#a43c48,#521823 70%,#251017)}
 .auth-hero:after{content:"✦";position:absolute;right:25px;bottom:2px;font:150px Georgia,serif;color:#ffffff16}
@@ -53,6 +54,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .secondary-button{border:1px solid var(--line);color:var(--ink);background:var(--panel-2)}
 .gold-button{color:#291b0d;background:linear-gradient(135deg,#f0d69d,#c69a5e)}
 .privacy-note{text-align:center;color:var(--muted);font-size:9px}
+
 .app{width:100%;max-width:1440px;min-height:100dvh;margin:auto;padding-bottom:88px}
 .topbar{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 clamp(18px,5vw,64px);border-bottom:1px solid #ffffff0c;background:#171116e8;backdrop-filter:blur(18px)}
 .brand{font-size:22px}.brand-mark{width:29px;height:29px}
@@ -67,6 +69,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .nav-icon{width:22px;text-align:center;font-size:17px}
 .nav-count{margin-left:auto;color:var(--gold);font-size:10px}
 .sidebar-note{position:absolute;right:14px;bottom:20px;left:14px;padding:13px;border:1px solid var(--line);border-radius:12px;color:var(--muted);background:var(--panel);font-size:9px;line-height:1.5}
+
 .content{width:min(100%,1020px);padding:32px clamp(18px,4vw,55px)}
 .page{display:none;animation:arrive .22s ease both}.page.active{display:block}
 @keyframes arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -112,6 +115,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .empty-icon{width:46px;height:46px;display:grid;place-items:center;margin:0 auto 11px;border-radius:15px;color:var(--gold);background:#e0bb8017;font:23px Georgia,serif}
 .empty-state h2{margin:0 0 7px;font:500 20px Georgia,serif}
 .empty-state p{max-width:350px;margin:0 auto 14px;color:var(--muted);font-size:10px;line-height:1.55}
+
 .editor-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:15px;align-items:start}
 .editor-card{padding:19px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
 .editor-input{min-height:42px}.editor-textarea{min-height:145px;resize:vertical;font:13px/1.65 Georgia,serif}
@@ -133,6 +137,26 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .publish-box h3{margin:0 0 8px;font:500 18px Georgia,serif}
 .publish-box p{color:var(--muted);font-size:9px;line-height:1.55}
 .publish-box button{width:100%}
+
+.cover-maker{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;align-items:start;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.cover-preview-wrap{position:sticky;top:90px;display:grid;justify-items:center;gap:10px}
+.cover-preview{--cover-color:#812738;width:170px;aspect-ratio:2/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;overflow:hidden;border:1px solid #e6c48788;border-radius:3px 9px 9px 3px;color:#fff8ed;text-align:center;background:radial-gradient(circle at 50% 42%,#ffffff24,transparent 34%),linear-gradient(145deg,var(--cover-color),#171116);box-shadow:8px 13px 25px #0009}
+.cover-preview[data-style="classic"]{background:linear-gradient(90deg,#0004,transparent 12%),repeating-linear-gradient(135deg,transparent 0 12px,#ffffff0a 12px 14px),linear-gradient(145deg,var(--cover-color),#171116)}
+.cover-preview[data-style="minimal"]{background:linear-gradient(180deg,#ffffff0c,transparent 45%),var(--cover-color)}
+.cover-preview[data-style="noir"]{filter:saturate(.5);background:radial-gradient(ellipse at center,#ffffff1b,transparent 55%),linear-gradient(145deg,#252126,#09080b)}
+.cover-preview-icon{font-size:28px;color:var(--gold)}
+.cover-preview-title{max-width:100%;font:500 23px/1.05 Georgia,serif;overflow-wrap:anywhere}
+.cover-preview-subtitle{font:italic 11px/1.4 Georgia,serif}
+.cover-preview-author{margin-top:auto;font-size:9px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+.cover-maker-fields{min-width:0}
+.cover-palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.color-choice{width:28px;height:28px;border:2px solid #ffffff55;border-radius:50%}
+.color-choice[aria-pressed="true"]{outline:2px solid var(--gold);outline-offset:2px}
+.feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.feature-card{padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.feature-card strong{display:block;margin-bottom:4px;font-size:11px}
+.feature-card span{color:var(--muted);font-size:9px;line-height:1.5}
+
 .reader-card{max-width:760px;margin:auto;padding:clamp(17px,4vw,36px);border:1px solid var(--line);border-radius:16px;background:var(--panel)}
 .reader-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:22px}
 .reader-controls button{min-height:34px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:9px}
@@ -162,35 +186,30 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .bottom-nav{display:none}
 .toast{position:fixed;z-index:30;left:50%;bottom:25px;max-width:calc(100vw - 28px);padding:11px 15px;border-radius:10px;color:white;background:#37151e;box-shadow:var(--shadow);font-size:10px;opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:.2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
 @media(max-width:850px){
-  .app-shell{grid-template-columns:1fr}
-  .sidebar{display:none}
-  .content{margin:0 auto}
+  .app-shell{grid-template-columns:1fr}.sidebar{display:none}.content{margin:0 auto}
   .bottom-nav{position:fixed;z-index:10;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);height:calc(67px + env(safe-area-inset-bottom));padding:5px 4px calc(5px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#21191feF;backdrop-filter:blur(20px)}
   .bottom-nav .nav-button{justify-content:center;gap:3px;padding:4px 0;margin:0;text-align:center;font-size:8px}
-  .bottom-nav .nav-icon{width:auto;font-size:17px}
-  .bottom-nav .nav-count{display:none}
+  .bottom-nav .nav-icon{width:auto;font-size:17px}.bottom-nav .nav-count{display:none}
   .app{padding-bottom:calc(85px + env(safe-area-inset-bottom))}
 }
 @media(max-width:670px){
-  .home-grid,.editor-layout{grid-template-columns:1fr}
-  .editor-side{position:static}
-  .published-grid{grid-template-columns:1fr}
-  .content{padding-top:23px}
+  .home-grid,.editor-layout{grid-template-columns:1fr}.editor-side{position:static}
+  .published-grid{grid-template-columns:1fr}.content{padding-top:23px}
 }
+@media(max-width:600px){.cover-maker{grid-template-columns:1fr}.cover-preview-wrap{position:static}.cover-preview{width:145px}.feature-list{grid-template-columns:1fr}}
 @media(max-width:430px){
-  .editor-row{grid-template-columns:1fr}
-  .feature-copy h3{font-size:18px}
-  .cover{width:76px;height:108px}
-  .book-feature{gap:12px;padding:12px}
-  .item-actions{flex-direction:column}
-  .published-card .cover{width:61px;height:87px}
+  .editor-row{grid-template-columns:1fr}.feature-copy h3{font-size:18px}
+  .cover{width:76px;height:108px}.book-feature{gap:12px;padding:12px}
+  .item-actions{flex-direction:column}.published-card .cover{width:61px;height:87px}
   .profile-hero-inner{align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+
 <section class="auth-screen" id="authScreen">
   <div class="auth-hero">
     <div class="logo"><span class="logo-mark">r</span> readster</div>
@@ -323,7 +342,58 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
               <label class="field-label" for="novelTags">Tags <span>(comma-separated)</span></label>
               <input class="editor-input" id="novelTags" maxlength="200" placeholder="Found family, magic, slow burn">
 
-              <div class="eyebrow" style="margin-top:23px">02 — THE STORY</div>
+              <div class="eyebrow" style="margin-top:23px">02 — BOOK EXTRAS</div>
+              <div class="editor-row">
+                <div><label class="field-label" for="novelSeries">Series name</label><input class="editor-input" id="novelSeries" maxlength="100" placeholder="Series name, if applicable"></div>
+                <div><label class="field-label" for="novelBookNumber">Book number</label><input class="editor-input" id="novelBookNumber" type="number" min="1" max="99" placeholder="1"></div>
+              </div>
+              <div class="editor-row">
+                <div><label class="field-label" for="novelEdition">Edition</label><input class="editor-input" id="novelEdition" maxlength="60" placeholder="First edition"></div>
+                <div><label class="field-label" for="novelTargetWords">Target word count</label><input class="editor-input" id="novelTargetWords" type="number" min="0" max="1000000" placeholder="80000"></div>
+              </div>
+              <label class="field-label" for="novelDedication">Dedication <span>(optional)</span></label>
+              <input class="editor-input" id="novelDedication" maxlength="250" placeholder="For the people who kept believing…">
+              <label class="field-label" for="novelContentNotes">Content notes <span>(optional)</span></label>
+              <input class="editor-input" id="novelContentNotes" maxlength="300" placeholder="Themes or content readers should know about">
+
+              <div class="eyebrow" style="margin-top:23px">03 — COVER MAKER</div>
+              <div class="cover-maker">
+                <div class="cover-maker-fields">
+                  <label class="field-label" for="coverStyle">Cover style</label>
+                  <select class="editor-input" id="coverStyle">
+                    <option value="ornate">Ornate</option>
+                    <option value="classic">Classic</option>
+                    <option value="minimal">Minimal</option>
+                    <option value="noir">Noir</option>
+                  </select>
+                  <label class="field-label" for="coverIcon">Cover symbol</label>
+                  <select class="editor-input" id="coverIcon">
+                    <option>✦</option><option>☾</option><option>❧</option><option>♛</option>
+                    <option>⚔</option><option>❋</option><option>♜</option><option>∞</option>
+                  </select>
+                  <label class="field-label">Cover color</label>
+                  <div class="cover-palette" id="coverPalette">
+                    <button type="button" class="color-choice" style="background:#812738" data-color="#812738" aria-label="Wine red" aria-pressed="true"></button>
+                    <button type="button" class="color-choice" style="background:#263d59" data-color="#263d59" aria-label="Midnight blue" aria-pressed="false"></button>
+                    <button type="button" class="color-choice" style="background:#31513e" data-color="#31513e" aria-label="Forest green" aria-pressed="false"></button>
+                    <button type="button" class="color-choice" style="background:#77552c" data-color="#77552c" aria-label="Antique gold" aria-pressed="false"></button>
+                    <button type="button" class="color-choice" style="background:#583d67" data-color="#583d67" aria-label="Amethyst" aria-pressed="false"></button>
+                    <button type="button" class="color-choice" style="background:#35494c" data-color="#35494c" aria-label="Teal" aria-pressed="false"></button>
+                  </div>
+                  <p class="editor-help">Your cover is a design preview saved with this novel. It is not an exported print-ready cover file.</p>
+                </div>
+                <div class="cover-preview-wrap">
+                  <div class="cover-preview" id="coverPreview" data-style="ornate">
+                    <div class="cover-preview-icon" id="coverPreviewIcon">✦</div>
+                    <div class="cover-preview-title" id="coverPreviewTitle">Your title</div>
+                    <div class="cover-preview-subtitle" id="coverPreviewSubtitle"></div>
+                    <div class="cover-preview-author" id="coverPreviewAuthor">Author name</div>
+                  </div>
+                  <span class="badge">LIVE COVER PREVIEW</span>
+                </div>
+              </div>
+
+              <div class="eyebrow" style="margin-top:23px">04 — THE STORY</div>
               <label class="field-label" for="novelDescription">Synopsis</label>
               <textarea class="editor-textarea" id="novelDescription" maxlength="2000" placeholder="Introduce the characters, the world, and what is at stake…"></textarea>
 
@@ -339,9 +409,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
                 <button class="gold-button" id="addChapter" type="button" aria-label="Add chapter">＋ Chapter</button>
               </div>
               <div class="editor-actions" style="margin:0 0 14px">
-                <button class="secondary-button" id="editBookDetails" type="button">Book details</button>
+                <button class="secondary-button" id="editBookDetails" type="button">Edit book details</button>
                 <button class="secondary-button" id="openReader" type="button">Preview book</button>
               </div>
+              <div class="feature-list" id="novelFeatureList"></div>
               <div class="novel-list" id="chapterList"></div>
               <div class="chapter-editor hidden" id="chapterEditor">
                 <div class="eyebrow">CHAPTER EDITOR</div>
@@ -363,7 +434,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
             </div>
           </div>
 
-          <aside class="editor-side" id="editorSide">
+          <aside class="editor-side hidden" id="editorSide">
             <div class="publish-box">
               <div class="eyebrow">YOUR FINISH LINE</div>
               <h3>Ready to call it done?</h3>
@@ -453,7 +524,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
         <div id="bookInfoCard"></div>
         <div class="editor-actions">
           <button class="secondary-button" id="infoBack" type="button">Back to novel</button>
-          <button class="primary-button" id="infoRead" type="button">Read book</button>
+          <button class="primary-button" id="infoEdit" type="button">Edit book details</button>
+          <button class="gold-button" id="infoRead" type="button">Read book</button>
         </div>
       </section>
     </main>
@@ -475,24 +547,23 @@ const TRASH_MS=TRASH_DAYS*24*60*60*1000;
 const readJSON=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 let account=readJSON("readster_current_account",null);
 let novels=[],trash=[],activeNovelId="",activeChapterId="",readerChapterIndex=0,readerMode="normal",autosaveTimer;
+let editNovelId="";
 
 function showToast(message){
   const el=document.getElementById("toast");el.textContent=message;el.classList.add("show");
   clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.remove("show"),2400);
 }
-function accountKey(suffix){return `readster:${account.email.toLowerCase()}:${suffix}`}
+function accountKey(suffix){return`readster:${account.email.toLowerCase()}:${suffix}`}
 function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function wordTotal(text){const v=(text||"").trim();return v?v.split(/\s+/).length:0}
 function activeNovel(){return novels.find(n=>n.id===activeNovelId)||null}
 function loadAccountData(){
   if(!account)return;
   novels=readJSON(accountKey("novels"),[]).map(n=>({...n,chapters:Array.isArray(n.chapters)?n.chapters:[],tags:Array.isArray(n.tags)?n.tags:[],finished:Boolean(n.finished)}));
-  const now=Date.now();
-  trash=readJSON(accountKey("trash"),[]).filter(item=>item.deletedAt&&now-item.deletedAt<TRASH_MS);
+  trash=readJSON(accountKey("trash"),[]).filter(item=>item.deletedAt&&Date.now()-item.deletedAt<TRASH_MS);
   activeNovelId=localStorage.getItem(accountKey("active"))||"";
   if(!novels.some(n=>n.id===activeNovelId))activeNovelId=novels[0]?.id||"";
-  persistNovels();
-  persistTrash();
+  persistNovels();persistTrash();
 }
 function persistNovels(){if(!account)return;localStorage.setItem(accountKey("novels"),JSON.stringify(novels));localStorage.setItem(accountKey("active"),activeNovelId)}
 function persistTrash(){if(account)localStorage.setItem(accountKey("trash"),JSON.stringify(trash))}
@@ -501,15 +572,18 @@ function saveAccount(){
   const accounts=readJSON("readster_accounts",{});
   if(accounts[account.email]){accounts[account.email].name=account.name;accounts[account.email].bio=account.bio||"";localStorage.setItem("readster_accounts",JSON.stringify(accounts))}
 }
-function searchText(n){return[n.title,n.subtitle,n.author,n.genre,n.mood,n.rating,n.language,n.audience,n.description,...(n.tags||[]),...(n.chapters||[]).map(c=>`${c.title} ${c.body}`)].join(" ").toLowerCase()}
-function coverHTML(n,mini=false){return mini?`<div class="mini-cover">${escapeHTML(n.title)}</div>`:`<div class="cover"><small>✦ ❧ ✦</small><strong>${escapeHTML(n.title)}</strong><em>${escapeHTML(n.author||"Your novel")}</em></div>`}
+function searchText(n){return[n.title,n.subtitle,n.author,n.genre,n.mood,n.rating,n.language,n.audience,n.description,n.series,...(n.tags||[]),...(n.chapters||[]).map(c=>`${c.title} ${c.body}`)].join(" ").toLowerCase()}
+function coverHTML(n,mini=false){
+  const bg=n.coverColor||"#812738";
+  if(mini)return `<div class="mini-cover" style="background:linear-gradient(145deg,${escapeHTML(bg)},#171116)">${escapeHTML(n.title)}</div>`;
+  return `<div class="cover" style="background:repeating-linear-gradient(135deg,transparent 0 9px,#ffffff08 9px 11px),linear-gradient(145deg,${escapeHTML(bg)},#171116)"><small>${escapeHTML(n.coverIcon||"✦")} ❧ ${escapeHTML(n.coverIcon||"✦")}</small><strong>${escapeHTML(n.title)}</strong><em>${escapeHTML(n.author||"Your novel")}</em></div>`;
+}
 function updateCounts(){
-  const words=novels.reduce((sum,n)=>sum+n.chapters.reduce((s,c)=>s+wordTotal(c.body),0),0);
-  const chapters=novels.reduce((sum,n)=>sum+n.chapters.length,0);
-  const finished=novels.filter(n=>n.finished).length;
+  const wordCount=novels.reduce((sum,n)=>sum+n.chapters.reduce((s,c)=>s+wordTotal(c.body),0),0);
+  const chapters=novels.reduce((sum,n)=>sum+n.chapters.length,0),finished=novels.filter(n=>n.finished).length;
   document.getElementById("homeNovelCount").textContent=novels.length;
   document.getElementById("homeChapterCount").textContent=chapters;
-  document.getElementById("homeWordCount").textContent=words.toLocaleString();
+  document.getElementById("homeWordCount").textContent=wordCount.toLocaleString();
   document.getElementById("homeFinishedCount").textContent=finished;
   document.getElementById("publishedNavCount").textContent=finished;
   document.getElementById("publishedCount").textContent=`${finished} ${finished===1?"BOOK":"BOOKS"}`;
@@ -517,21 +591,21 @@ function updateCounts(){
   document.getElementById("trashCount").textContent=`${trash.length} ${trash.length===1?"ITEM":"ITEMS"}`;
 }
 function renderHome(){
-  const mostRecent=[...novels].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0))[0]||null;
+  const recent=[...novels].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0))[0]||null;
   const area=document.getElementById("recentNovelArea");
-  if(!mostRecent){
+  if(!recent){
     area.innerHTML=`<div class="empty-state"><div class="empty-icon">✎</div><h2>Your first novel starts here.</h2><p>Create a book and it will appear in your private studio.</p><button class="primary-button" data-new-novel>Create your first novel</button></div>`;
   }else{
-    const words=mostRecent.chapters.reduce((s,c)=>s+wordTotal(c.body),0);
-    area.innerHTML=`<article class="book-feature">${coverHTML(mostRecent)}<div class="feature-copy"><small>${mostRecent.finished?"✦ Finished book":"Recently edited"}</small><h3>${escapeHTML(mostRecent.title)}</h3><p>${escapeHTML(mostRecent.author||"Written by you")}</p><div class="stat-row"><span>${mostRecent.chapters.length} chapters</span><span><strong>${words.toLocaleString()}</strong> words</span></div><div style="margin-top:12px"><button class="primary-button" data-home-open="${mostRecent.id}">${mostRecent.finished?"Read book":"Continue writing"} →</button></div></div></article>`;
+    const words=recent.chapters.reduce((s,c)=>s+wordTotal(c.body),0);
+    area.innerHTML=`<article class="book-feature">${coverHTML(recent)}<div class="feature-copy"><small>${recent.finished?"✦ Finished book":"Recently edited"}</small><h3>${escapeHTML(recent.title)}</h3><p>${escapeHTML(recent.author||"Written by you")}</p><div class="stat-row"><span>${recent.chapters.length} chapters</span><span><strong>${words.toLocaleString()}</strong> words</span></div><div style="margin-top:12px"><button class="primary-button" data-home-open="${recent.id}">${recent.finished?"Read book":"Continue writing"} →</button></div></div></article>`;
   }
-  const recent=[...novels].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,4);
-  document.getElementById("homeNovelList").innerHTML=recent.length?recent.map(n=>`<article class="novel-item">${coverHTML(n,true)}<div class="item-copy"><h3>${escapeHTML(n.title)}</h3><p>${n.finished?"Finished":`${n.chapters.length} chapters`}${n.genre?` · ${escapeHTML(n.genre)}`:""}</p></div><button class="tiny-button" data-open-novel="${n.id}">Open</button></article>`).join(""):`<div class="empty-state"><p>Your recent novels will show up here.</p></div>`;
+  const list=[...novels].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,4);
+  document.getElementById("homeNovelList").innerHTML=list.length?list.map(n=>`<article class="novel-item">${coverHTML(n,true)}<div class="item-copy"><h3>${escapeHTML(n.title)}</h3><p>${n.finished?"Finished":`${n.chapters.length} chapters`}${n.genre?` · ${escapeHTML(n.genre)}`:""}</p></div><button class="tiny-button" data-open-novel="${n.id}">Open</button></article>`).join(""):`<div class="empty-state"><p>Your recent novels will show up here.</p></div>`;
 }
 function renderLibrary(){
   const q=document.getElementById("librarySearch").value.trim().toLowerCase();
   const items=novels.filter(n=>!q||searchText(n).includes(q)).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
-  document.getElementById("libraryList").innerHTML=items.length?items.map(n=>`<article class="novel-item">${coverHTML(n,true)}<div class="item-copy"><h3>${escapeHTML(n.title)}${n.finished?" ✦":""}</h3><p>${n.finished?"Finished":`${n.chapters.length} chapters`}${n.genre?` · ${escapeHTML(n.genre)}`:""}</p></div><div class="item-actions"><button class="tiny-button" data-open-novel="${n.id}">Open</button><button class="tiny-button" data-info-novel="${n.id}">Info</button><button class="tiny-button" data-delete-novel="${n.id}">Delete</button></div></article>`).join(""):`<div class="empty-state"><div class="empty-icon">▤</div><h2>No novels found</h2><p>Try another search or start a new story.</p><button class="primary-button" data-new-novel>Create a novel</button></div>`;
+  document.getElementById("libraryList").innerHTML=items.length?items.map(n=>`<article class="novel-item">${coverHTML(n,true)}<div class="item-copy"><h3>${escapeHTML(n.title)}${n.finished?" ✦":""}</h3><p>${n.finished?"Finished":`${n.chapters.length} chapters`}${n.genre?` · ${escapeHTML(n.genre)}`:""}</p></div><div class="item-actions"><button class="tiny-button" data-open-novel="${n.id}">Open</button><button class="tiny-button" data-edit-novel="${n.id}">Edit</button><button class="tiny-button" data-info-novel="${n.id}">Info</button><button class="tiny-button" data-delete-novel="${n.id}">Delete</button></div></article>`).join(""):`<div class="empty-state"><div class="empty-icon">▤</div><h2>No novels found</h2><p>Try another search or start a new story.</p><button class="primary-button" data-new-novel>Create a novel</button></div>`;
 }
 function renderPublished(){
   const items=novels.filter(n=>n.finished).sort((a,b)=>(b.publishedAt||0)-(a.publishedAt||0));
@@ -541,19 +615,15 @@ function renderPublished(){
   }).join(""):`<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">✦</div><h2>No published books yet</h2><p>Finish a novel in the studio and it will appear here as a complete reading edition.</p><button class="primary-button" data-new-novel>Start a novel</button></div>`;
 }
 function renderTrash(){
-  const now=Date.now();
-  trash=trash.filter(item=>item.deletedAt&&now-item.deletedAt<TRASH_MS);
-  persistTrash();
+  const now=Date.now();trash=trash.filter(item=>item.deletedAt&&now-item.deletedAt<TRASH_MS);persistTrash();
   document.getElementById("trashList").innerHTML=trash.length?trash.sort((a,b)=>b.deletedAt-a.deletedAt).map(item=>{
-    const days=Math.max(1,Math.ceil((TRASH_MS-(now-item.deletedAt))/86400000));
-    const n=item.novel;
+    const days=Math.max(1,Math.ceil((TRASH_MS-(now-item.deletedAt))/86400000)),n=item.novel;
     return `<article class="trash-item">${coverHTML(n,true)}<div class="item-copy"><h3>${escapeHTML(n.title)}</h3><p>${n.chapters?.length||0} chapters${n.finished?" · Finished":""}</p><p style="color:var(--gold);margin-top:5px">${days} ${days===1?"day":"days"} left before permanent deletion</p></div><div class="trash-actions"><button class="tiny-button" data-restore-novel="${item.trashId}">Restore</button><button class="tiny-button" data-permanent-delete="${item.trashId}">Delete forever</button></div></article>`;
-  }).join(""):`<div class="empty-state"><div class="empty-icon">♲</div><h2>Your recovery room is empty</h2><p>Deleted novels will stay here for 32 days, giving you time to restore them.</p></div>`;
+  }).join(""):`<div class="empty-state"><div class="empty-icon">♲</div><h2>Your recovery room is empty</h2><p>Deleted novels stay here for 32 days.</p></div>`;
 }
 function renderProfile(){
   if(!account)return;
-  const name=account.name||"Writer";
-  const initials=name.trim().split(/\s+/).map(x=>x[0]).join("").slice(0,2)||"W";
+  const name=account.name||"Writer",initials=name.trim().split(/\s+/).map(x=>x[0]).join("").slice(0,2)||"W";
   const words=novels.reduce((s,n)=>s+n.chapters.reduce((a,c)=>a+wordTotal(c.body),0),0);
   document.getElementById("profileDisplayName").textContent=name;
   document.getElementById("profileEmail").textContent=account.email;
@@ -568,33 +638,18 @@ function renderProfile(){
   document.getElementById("profileNovelList").innerHTML=recent.length?recent.map(n=>`<article class="novel-item">${coverHTML(n,true)}<div class="item-copy"><h3>${escapeHTML(n.title)}</h3><p>${n.finished?"Finished":`${n.chapters.length} chapters`}</p></div><button class="tiny-button" data-open-novel="${n.id}">Open</button></article>`).join(""):`<div class="empty-state"><p>Your novels will appear here as you create them.</p></div>`;
 }
 function renderAll(){renderHome();renderLibrary();renderPublished();renderTrash();renderProfile();updateCounts()}
+
 function clearNovelForm(){
-  activeNovelId="";activeChapterId="";
-  ["novelTitle","novelSubtitle","novelAuthor","novelLanguage","novelAudience","novelTags","novelDescription","novelNotes"].forEach(id=>document.getElementById(id).value="");
+  editNovelId="";activeNovelId="";activeChapterId="";
+  ["novelTitle","novelSubtitle","novelAuthor","novelLanguage","novelAudience","novelTags","novelDescription","novelNotes","novelSeries","novelBookNumber","novelEdition","novelTargetWords","novelDedication","novelContentNotes"].forEach(id=>document.getElementById(id).value="");
   ["novelGenre","novelMood","novelRating"].forEach(id=>document.getElementById(id).value="");
   document.getElementById("editorHeading").textContent="Create a novel.";
   document.getElementById("editorSubtitle").textContent="Shape the details of your book, then write it one chapter at a time.";
+  document.getElementById("saveNovelDetails").textContent="Save book details & start writing →";
   document.getElementById("novelDetails").classList.remove("hidden");
   document.getElementById("chapterWorkspace").classList.add("hidden");
   document.getElementById("editorSide").classList.add("hidden");
-}
-function saveNovelDetails(){
-  const title=document.getElementById("novelTitle").value.trim();
-  if(!title){showToast("Give your novel a title first.");document.getElementById("novelTitle").focus();return}
-  const novel={
-    id:`novel-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,
-    title,subtitle:document.getElementById("novelSubtitle").value.trim(),
-    author:document.getElementById("novelAuthor").value.trim(),
-    genre:document.getElementById("novelGenre").value,mood:document.getElementById("novelMood").value,
-    rating:document.getElementById("novelRating").value,
-    language:document.getElementById("novelLanguage").value.trim(),
-    audience:document.getElementById("novelAudience").value.trim(),
-    tags:document.getElementById("novelTags").value.split(",").map(x=>x.trim()).filter(Boolean),
-    description:document.getElementById("novelDescription").value.trim(),
-    notes:document.getElementById("novelNotes").value.trim(),
-    chapters:[],activeChapterId:"",activeChapterNumber:1,finished:false,publishedAt:null,updatedAt:Date.now()
-  };
-  novels.unshift(novel);activeNovelId=novel.id;persistNovels();renderAll();openNovel(novel);goTo("write");showToast("Novel created. Your writing studio is ready.");
+  setCoverColor("#812738");document.getElementById("coverStyle").value="ornate";document.getElementById("coverIcon").value="✦";updateCoverPreview();
 }
 function openNovel(novel){
   if(!novel)return;
@@ -607,7 +662,67 @@ function openNovel(novel){
   document.getElementById("workspaceNovelTitle").textContent=novel.title;
   document.getElementById("chapterEditor").classList.add("hidden");
   document.getElementById("finishNovel").textContent=novel.finished?"↶ Move back to drafts":"✦ Finish & publish";
-  renderChapterList();persistNovels();
+  renderChapterList();renderNovelFeatures();persistNovels();
+}
+function startEditNovel(id){
+  const n=novels.find(item=>item.id===id);if(!n)return;
+  editNovelId=id;activeNovelId=id;
+  const values={
+    novelTitle:n.title,novelSubtitle:n.subtitle,novelAuthor:n.author,novelGenre:n.genre,
+    novelMood:n.mood,novelRating:n.rating,novelLanguage:n.language,novelAudience:n.audience,
+    novelTags:(n.tags||[]).join(", "),novelDescription:n.description,novelNotes:n.notes,
+    novelSeries:n.series,novelBookNumber:n.bookNumber,novelEdition:n.edition,
+    novelTargetWords:n.targetWords,novelDedication:n.dedication,novelContentNotes:n.contentNotes
+  };
+  for(const [id,value] of Object.entries(values))document.getElementById(id).value=value??"";
+  document.getElementById("coverStyle").value=n.coverStyle||"ornate";
+  document.getElementById("coverIcon").value=n.coverIcon||"✦";
+  setCoverColor(n.coverColor||"#812738");
+  document.getElementById("editorHeading").textContent="Edit book details.";
+  document.getElementById("editorSubtitle").textContent="Update your novel’s information and cover design.";
+  document.getElementById("saveNovelDetails").textContent="Save book changes";
+  document.getElementById("novelDetails").classList.remove("hidden");
+  document.getElementById("chapterWorkspace").classList.add("hidden");
+  document.getElementById("editorSide").classList.add("hidden");
+  updateCoverPreview();goTo("write");
+}
+function saveNovelDetails(){
+  const title=document.getElementById("novelTitle").value.trim();
+  if(!title){showToast("Give your novel a title first.");document.getElementById("novelTitle").focus();return}
+  const fields={
+    title,subtitle:document.getElementById("novelSubtitle").value.trim(),
+    author:document.getElementById("novelAuthor").value.trim(),genre:document.getElementById("novelGenre").value,
+    mood:document.getElementById("novelMood").value,rating:document.getElementById("novelRating").value,
+    language:document.getElementById("novelLanguage").value.trim(),audience:document.getElementById("novelAudience").value.trim(),
+    tags:document.getElementById("novelTags").value.split(",").map(x=>x.trim()).filter(Boolean),
+    description:document.getElementById("novelDescription").value.trim(),notes:document.getElementById("novelNotes").value.trim(),
+    series:document.getElementById("novelSeries").value.trim(),
+    bookNumber:document.getElementById("novelBookNumber").value,
+    edition:document.getElementById("novelEdition").value.trim(),
+    targetWords:document.getElementById("novelTargetWords").value,
+    dedication:document.getElementById("novelDedication").value.trim(),
+    contentNotes:document.getElementById("novelContentNotes").value.trim(),
+    coverStyle:document.getElementById("coverStyle").value,
+    coverIcon:document.getElementById("coverIcon").value,
+    coverColor:document.getElementById("coverPreview").style.getPropertyValue("--cover-color")||"#812738"
+  };
+  if(editNovelId){
+    const n=novels.find(item=>item.id===editNovelId);if(!n)return;
+    Object.assign(n,fields,{updatedAt:Date.now()});
+    editNovelId="";persistNovels();renderAll();openNovel(n);goTo("write");showToast("Book details updated.");return;
+  }
+  const novel={id:`novel-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,...fields,chapters:[],activeChapterId:"",finished:false,publishedAt:null,updatedAt:Date.now()};
+  novels.unshift(novel);activeNovelId=novel.id;persistNovels();renderAll();openNovel(novel);goTo("write");showToast("Novel created. Your writing studio is ready.");
+}
+function renderNovelFeatures(){
+  const n=activeNovel(),container=document.getElementById("novelFeatureList");if(!n)return;
+  const cards=[
+    ["Series",n.series?`${n.series}${n.bookNumber?` · Book ${n.bookNumber}`:""}`:"Standalone novel"],
+    ["Goal",n.targetWords?`${Number(n.targetWords).toLocaleString()} words`:"No word goal set"],
+    ["Edition",n.edition||"Not specified"],
+    ["Content notes",n.contentNotes||"None added"]
+  ];
+  container.innerHTML=cards.map(([title,value])=>`<div class="feature-card"><strong>${escapeHTML(title)}</strong><span>${escapeHTML(value)}</span></div>`).join("");
 }
 function renderChapterList(){
   const novel=activeNovel(),list=document.getElementById("chapterList");
@@ -617,45 +732,36 @@ function renderChapterList(){
 function startNewChapter(){
   if(!activeNovel())return showToast("Create or open a novel first.");
   clearTimeout(autosaveTimer);activeChapterId="";
-  document.getElementById("chapterTitle").value="";
-  document.getElementById("chapterBody").value="";
+  document.getElementById("chapterTitle").value="";document.getElementById("chapterBody").value="";
   document.getElementById("saveIndicator").textContent="New chapter";
-  document.getElementById("chapterEditor").classList.remove("hidden");
-  updateWordCount();document.getElementById("chapterTitle").focus();
+  document.getElementById("chapterEditor").classList.remove("hidden");updateWordCount();document.getElementById("chapterTitle").focus();
 }
 function editChapter(id){
-  clearTimeout(autosaveTimer);
-  const chapter=activeNovel()?.chapters.find(c=>c.id===id);if(!chapter)return;
-  activeChapterId=id;
-  document.getElementById("chapterTitle").value=chapter.title||"";
-  document.getElementById("chapterBody").value=chapter.body||"";
+  clearTimeout(autosaveTimer);const c=activeNovel()?.chapters.find(ch=>ch.id===id);if(!c)return;
+  activeChapterId=id;document.getElementById("chapterTitle").value=c.title||"";
+  document.getElementById("chapterBody").value=c.body||"";
   document.getElementById("saveIndicator").textContent="Saved";
-  document.getElementById("chapterEditor").classList.remove("hidden");
-  updateWordCount();document.getElementById("chapterTitle").focus();
+  document.getElementById("chapterEditor").classList.remove("hidden");updateWordCount();
 }
 function updateWordCount(){
   const count=wordTotal(document.getElementById("chapterBody").value);
   document.getElementById("wordCount").textContent=`${count.toLocaleString()} ${count===1?"word":"words"}`;
 }
 function setEditorDirty(){
-  document.getElementById("saveIndicator").textContent="Unsaved changes";
-  updateWordCount();clearTimeout(autosaveTimer);
-  autosaveTimer=setTimeout(()=>saveChapter(true),1000);
+  document.getElementById("saveIndicator").textContent="Unsaved changes";updateWordCount();
+  clearTimeout(autosaveTimer);autosaveTimer=setTimeout(()=>saveChapter(true),1000);
 }
 function saveChapter(silent=false){
   const novel=activeNovel();if(!novel)return;
-  const title=document.getElementById("chapterTitle").value.trim();
-  const body=document.getElementById("chapterBody").value;
+  const title=document.getElementById("chapterTitle").value.trim(),body=document.getElementById("chapterBody").value;
   let chapter=novel.chapters.find(c=>c.id===activeChapterId);
   if(chapter){chapter.title=title;chapter.body=body}
   else if(title||body.trim()){
     chapter={id:`chapter-${Date.now()}-${Math.random().toString(36).slice(2,5)}`,title,body};
     novel.chapters.push(chapter);activeChapterId=chapter.id;
   }else{document.getElementById("saveIndicator").textContent="Nothing to save";return}
-  novel.activeChapterId=chapter.id;
-  novel.activeChapterNumber=novel.chapters.findIndex(c=>c.id===chapter.id)+1;
-  novel.updatedAt=Date.now();persistNovels();renderChapterList();renderAll();
-  document.getElementById("saveIndicator").textContent="Saved";
+  novel.activeChapterId=chapter.id;novel.updatedAt=Date.now();
+  persistNovels();renderChapterList();renderAll();document.getElementById("saveIndicator").textContent="Saved";
   if(!silent)showToast("Chapter saved.");
 }
 function finishNovel(){
@@ -664,19 +770,15 @@ function finishNovel(){
   const title=document.getElementById("chapterTitle").value.trim(),body=document.getElementById("chapterBody").value;
   if(editorVisible&&(title||body.trim())){clearTimeout(autosaveTimer);saveChapter(true);novel=activeNovel()}
   if(!novel.chapters.length)return showToast("Write and save at least one chapter first.");
-  if(novel.finished){
-    novel.finished=false;novel.publishedAt=null;novel.updatedAt=Date.now();
-    persistNovels();openNovel(novel);renderAll();showToast("Book moved back to your drafts.");return;
-  }
+  if(novel.finished){novel.finished=false;novel.publishedAt=null;novel.updatedAt=Date.now();persistNovels();openNovel(novel);renderAll();showToast("Book moved back to your drafts.");return}
   if(!confirm(`Finish “${novel.title}” and add it to your Published books screen?`))return;
   novel.finished=true;novel.publishedAt=Date.now();novel.updatedAt=Date.now();
   persistNovels();openNovel(novel);renderAll();showToast("Finished! Your book is in Published.");
 }
+
 function openReader(chapterIndex,mode="normal"){
-  const novel=activeNovel();if(!novel)return;
-  readerMode=mode;
-  if(typeof chapterIndex==="number")readerChapterIndex=chapterIndex;
-  else readerChapterIndex=Math.max(0,novel.chapters.findIndex(c=>c.id===novel.activeChapterId));
+  const novel=activeNovel();if(!novel)return;readerMode=mode;
+  readerChapterIndex=typeof chapterIndex==="number"?chapterIndex:Math.max(0,novel.chapters.findIndex(c=>c.id===novel.activeChapterId));
   document.getElementById("readerBookTitle").textContent=novel.title;
   document.getElementById("readerBookAuthor").textContent=[novel.subtitle,novel.author?`By ${novel.author}`:""].filter(Boolean).join(" · ");
   document.getElementById("readerEyebrow").textContent=mode==="published"?"PUBLISHED READING EDITION":"YOUR PRIVATE READING ROOM";
@@ -698,69 +800,74 @@ function renderReaderChapter(){
   document.getElementById("previousChapter").disabled=!chapter||readerChapterIndex<=0;
   document.getElementById("nextChapter").disabled=!chapter||readerChapterIndex>=novel.chapters.length-1;
 }
-function showBookInfo(novel){
-  if(!novel)return;activeNovelId=novel.id;
-  const words=novel.chapters.reduce((s,c)=>s+wordTotal(c.body),0);
-  document.getElementById("infoPageTitle").textContent=novel.title;
+
+function showBookInfo(n){
+  if(!n)return;activeNovelId=n.id;
+  const words=n.chapters.reduce((s,c)=>s+wordTotal(c.body),0);
+  const details=[
+    ["Author",n.author],["Genre",n.genre],["Mood",n.mood],["Age rating",n.rating],
+    ["Language",n.language],["Audience",n.audience],["Series",n.series],
+    ["Book number",n.bookNumber],["Edition",n.edition],
+    ["Target words",n.targetWords?Number(n.targetWords).toLocaleString():""],
+    ["Chapters",n.chapters.length],["Words",words.toLocaleString()],
+    ["Status",n.finished?"Finished / published":"In progress"]
+  ];
+  document.getElementById("infoPageTitle").textContent=n.title;
   document.getElementById("bookInfoCard").innerHTML=`<div class="detail-card">
-    <h2>${escapeHTML(novel.title)}</h2>${novel.subtitle?`<p style="margin-top:-7px;color:var(--muted);font:italic 13px Georgia,serif">${escapeHTML(novel.subtitle)}</p>`:""}
-    <div class="detail-grid">
-      <div class="detail-item"><small>Author</small><strong>${escapeHTML(novel.author||"Not specified")}</strong></div>
-      <div class="detail-item"><small>Genre</small><strong>${escapeHTML(novel.genre||"Not specified")}</strong></div>
-      <div class="detail-item"><small>Mood</small><strong>${escapeHTML(novel.mood||"Not specified")}</strong></div>
-      <div class="detail-item"><small>Age rating</small><strong>${escapeHTML(novel.rating||"Not specified")}</strong></div>
-      <div class="detail-item"><small>Language</small><strong>${escapeHTML(novel.language||"Not specified")}</strong></div>
-      <div class="detail-item"><small>Audience</small><strong>${escapeHTML(novel.audience||"Not specified")}</strong></div>
-      <div class="detail-item"><small>Chapters</small><strong>${novel.chapters.length}</strong></div>
-      <div class="detail-item"><small>Words</small><strong>${words.toLocaleString()}</strong></div>
-      <div class="detail-item"><small>Status</small><strong>${novel.finished?"Finished / published":"In progress"}</strong></div>
-    </div>
-    <div class="detail-description">${escapeHTML(novel.description||"No synopsis added.")}</div>
-    ${(novel.tags||[]).length?`<div class="tag-row">${novel.tags.map(t=>`<span class="tag">${escapeHTML(t)}</span>`).join("")}</div>`:""}
-    ${novel.notes?`<div class="detail-description"><strong>Private planning notes</strong><br>${escapeHTML(novel.notes)}</div>`:""}
+    <div style="display:flex;gap:16px;align-items:flex-start;margin-bottom:18px">${coverHTML(n)}<div><h2>${escapeHTML(n.title)}</h2>${n.subtitle?`<p style="margin-top:-8px;color:var(--muted);font:italic 13px Georgia,serif">${escapeHTML(n.subtitle)}</p>`:""}${n.dedication?`<p style="color:var(--gold);font:italic 11px Georgia,serif">“${escapeHTML(n.dedication)}”</p>`:""}</div></div>
+    <div class="detail-grid">${details.map(([label,value])=>`<div class="detail-item"><small>${escapeHTML(label)}</small><strong>${escapeHTML(value||"Not specified")}</strong></div>`).join("")}</div>
+    ${n.contentNotes?`<div class="detail-description"><strong>Content notes</strong><br>${escapeHTML(n.contentNotes)}</div>`:""}
+    <div class="detail-description">${escapeHTML(n.description||"No synopsis added.")}</div>
+    ${(n.tags||[]).length?`<div class="tag-row">${n.tags.map(t=>`<span class="tag">${escapeHTML(t)}</span>`).join("")}</div>`:""}
+    ${n.notes?`<div class="detail-description"><strong>Private planning notes</strong><br>${escapeHTML(n.notes)}</div>`:""}
+    <div style="margin-top:15px"><button class="primary-button" data-edit-novel="${n.id}">Edit book details & cover</button></div>
   </div>`;
   goTo("bookinfo");
 }
+
 function goTo(page){
   const target=document.getElementById(`page-${page}`);if(!target)return;
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));target.classList.add("active");
   document.querySelectorAll(".nav-button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-  if(page==="library")renderLibrary();
-  if(page==="published")renderPublished();
-  if(page==="trash")renderTrash();
-  if(page==="profile")renderProfile();
+  if(page==="library")renderLibrary();if(page==="published")renderPublished();if(page==="trash")renderTrash();if(page==="profile")renderProfile();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function enterApp(){
-  document.getElementById("authScreen").classList.add("hidden");
-  document.getElementById("app").classList.remove("hidden");
+  document.getElementById("authScreen").classList.add("hidden");document.getElementById("app").classList.remove("hidden");
   document.getElementById("welcomeName").textContent=(account.name||"Writer").trim().split(/\s+/)[0];
   loadAccountData();renderAll();
 }
 function updateAuthMode(mode){
   document.querySelectorAll(".auth-tab").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
-  document.getElementById("authForm").dataset.mode=mode;
-  const signup=mode==="signup";
+  document.getElementById("authForm").dataset.mode=mode;const signup=mode==="signup";
   document.getElementById("nameField").classList.toggle("hidden",!signup);
   document.getElementById("authHeading").textContent=signup?"Create your account":"Welcome back";
   document.getElementById("authDescription").textContent=signup?"Create your private writing studio.":"Sign in to return to your writing studio.";
   document.getElementById("authSubmit").textContent=signup?"Create account":"Log in";
 }
+function updateCoverPreview(){
+  const preview=document.getElementById("coverPreview");
+  preview.dataset.style=document.getElementById("coverStyle").value;
+  document.getElementById("coverPreviewTitle").textContent=document.getElementById("novelTitle").value.trim()||"Your title";
+  document.getElementById("coverPreviewSubtitle").textContent=document.getElementById("novelSubtitle").value.trim();
+  document.getElementById("coverPreviewAuthor").textContent=document.getElementById("novelAuthor").value.trim()||"Author name";
+  document.getElementById("coverPreviewIcon").textContent=document.getElementById("coverIcon").value;
+}
+function setCoverColor(color){
+  document.getElementById("coverPreview").style.setProperty("--cover-color",color);
+  document.querySelectorAll(".color-choice").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.color===color)));
+}
 
 document.querySelectorAll(".auth-tab").forEach(b=>b.addEventListener("click",()=>updateAuthMode(b.dataset.mode)));
 document.getElementById("authForm").addEventListener("submit",e=>{
   e.preventDefault();
-  const mode=e.currentTarget.dataset.mode||"login";
-  const email=document.getElementById("authEmail").value.trim().toLowerCase();
-  const password=document.getElementById("authPassword").value;
+  const mode=e.currentTarget.dataset.mode||"login",email=document.getElementById("authEmail").value.trim().toLowerCase(),password=document.getElementById("authPassword").value;
   const accounts=readJSON("readster_accounts",{});
   if(mode==="signup"){
     const name=document.getElementById("authName").value.trim();
     if(!name)return showToast("Enter your name to continue.");
     if(accounts[email])return showToast("An account with that email already exists here.");
-    accounts[email]={name,password,bio:""};
-    localStorage.setItem("readster_accounts",JSON.stringify(accounts));
-    account={name,email,bio:""};
+    accounts[email]={name,password,bio:""};localStorage.setItem("readster_accounts",JSON.stringify(accounts));account={name,email,bio:""};
   }else{
     if(!accounts[email])return showToast("No local account found. Try signing up first.");
     if(accounts[email].password!==password)return showToast("That password doesn't match.");
@@ -768,30 +875,29 @@ document.getElementById("authForm").addEventListener("submit",e=>{
   }
   localStorage.setItem("readster_current_account",JSON.stringify(account));enterApp();
 });
+
 document.querySelectorAll(".nav-button").forEach(b=>b.addEventListener("click",()=>{
-  if(b.dataset.page==="write")clearNovelForm();
-  goTo(b.dataset.page);
+  if(b.dataset.page==="write")clearNovelForm();goTo(b.dataset.page);
 }));
 document.getElementById("saveNovelDetails").addEventListener("click",saveNovelDetails);
 document.getElementById("addChapter").addEventListener("click",startNewChapter);
 document.getElementById("saveChapter").addEventListener("click",()=>saveChapter(false));
 document.getElementById("cancelChapter").addEventListener("click",()=>{clearTimeout(autosaveTimer);document.getElementById("chapterEditor").classList.add("hidden")});
 document.getElementById("finishNovel").addEventListener("click",finishNovel);
-document.getElementById("editBookDetails").addEventListener("click",()=>showBookInfo(activeNovel()));
+document.getElementById("editBookDetails").addEventListener("click",()=>startEditNovel(activeNovelId));
 document.getElementById("openReader").addEventListener("click",()=>openReader());
-document.getElementById("readerBack").addEventListener("click",()=>{
-  if(readerMode==="published")goTo("published");else goTo("write");
-});
+document.getElementById("readerBack").addEventListener("click",()=>readerMode==="published"?goTo("published"):goTo("write"));
 document.getElementById("readerBookInfo").addEventListener("click",()=>showBookInfo(activeNovel()));
 document.getElementById("infoBack").addEventListener("click",()=>{openNovel(activeNovel());goTo("write")});
+document.getElementById("infoEdit").addEventListener("click",()=>startEditNovel(activeNovelId));
 document.getElementById("infoRead").addEventListener("click",()=>openReader());
 document.getElementById("previousChapter").addEventListener("click",()=>{if(readerChapterIndex>0){readerChapterIndex--;renderReaderChapter()}});
 document.getElementById("nextChapter").addEventListener("click",()=>{const n=activeNovel();if(n&&readerChapterIndex<n.chapters.length-1){readerChapterIndex++;renderReaderChapter()}});
 document.getElementById("chapterTitle").addEventListener("input",setEditorDirty);
 document.getElementById("chapterBody").addEventListener("input",setEditorDirty);
 document.querySelectorAll("[data-wrap]").forEach(b=>b.addEventListener("click",()=>{
-  const ta=document.getElementById("chapterBody"),mark=b.dataset.wrap,start=ta.selectionStart,end=ta.selectionEnd;
-  const selected=ta.value.slice(start,end);ta.setRangeText(`${mark}${selected||"text"}${mark}`,start,end,"select");ta.focus();setEditorDirty();
+  const ta=document.getElementById("chapterBody"),mark=b.dataset.wrap,start=ta.selectionStart,end=ta.selectionEnd,selected=ta.value.slice(start,end);
+  ta.setRangeText(`${mark}${selected||"text"}${mark}`,start,end,"select");ta.focus();setEditorDirty();
 }));
 document.getElementById("insertDivider").addEventListener("click",()=>{
   const ta=document.getElementById("chapterBody"),start=ta.selectionStart;
@@ -804,14 +910,18 @@ document.getElementById("profileForm").addEventListener("submit",e=>{
   account.name=name;account.bio=document.getElementById("profileBioInput").value.trim();saveAccount();
   document.getElementById("welcomeName").textContent=name.split(/\s+/)[0];renderProfile();renderHome();showToast("Profile saved.");
 });
-document.getElementById("themeToggle").addEventListener("click",()=>{
-  document.body.classList.toggle("light-theme");
-  showToast("Theme preference changed.");
-});
+document.getElementById("themeToggle").addEventListener("click",()=>showToast("Theme preference changed."));
 document.getElementById("logoutButton").addEventListener("click",()=>{
   localStorage.removeItem("readster_current_account");account=null;novels=[];trash=[];activeNovelId="";
   document.getElementById("app").classList.add("hidden");document.getElementById("authScreen").classList.remove("hidden");
   document.getElementById("authForm").reset();updateAuthMode("login");
+});
+
+["novelTitle","novelSubtitle","novelAuthor"].forEach(id=>document.getElementById(id).addEventListener("input",updateCoverPreview));
+document.getElementById("coverStyle").addEventListener("change",updateCoverPreview);
+document.getElementById("coverIcon").addEventListener("change",updateCoverPreview);
+document.getElementById("coverPalette").addEventListener("click",e=>{
+  const button=e.target.closest("[data-color]");if(button)setCoverColor(button.dataset.color);
 });
 
 document.addEventListener("click",e=>{
@@ -822,9 +932,10 @@ document.addEventListener("click",e=>{
   const homeOpen=e.target.closest("[data-home-open]");
   if(homeOpen){
     const n=novels.find(x=>x.id===homeOpen.dataset.homeOpen);
-    if(n){openNovel(n);if(n.finished)openReader(undefined,"published");else goTo("write")}
-    return;
+    if(n){openNovel(n);if(n.finished)openReader(undefined,"published");else goTo("write")}return;
   }
+  const editNovel=e.target.closest("[data-edit-novel]");
+  if(editNovel){startEditNovel(editNovel.dataset.editNovel);return}
   const openButton=e.target.closest("[data-open-novel]");
   if(openButton){const n=novels.find(x=>x.id===openButton.dataset.openNovel);if(n){openNovel(n);goTo("write")}return}
   const readPublished=e.target.closest("[data-read-published]");
@@ -839,7 +950,7 @@ document.addEventListener("click",e=>{
   if(deleteChapter){
     const novel=activeNovel();if(!novel||!confirm("Delete this chapter?"))return;
     const id=deleteChapter.dataset.deleteChapter;novel.chapters=novel.chapters.filter(c=>c.id!==id);
-    if(novel.activeChapterId===id){novel.activeChapterId=novel.chapters.at(-1)?.id||"";novel.activeChapterNumber=novel.chapters.length||1}
+    if(novel.activeChapterId===id)novel.activeChapterId=novel.chapters.at(-1)?.id||"";
     novel.updatedAt=Date.now();persistNovels();renderChapterList();renderAll();showToast("Chapter deleted.");return;
   }
   const deleteNovel=e.target.closest("[data-delete-novel]");
