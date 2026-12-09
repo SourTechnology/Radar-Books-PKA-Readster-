@@ -30,11 +30,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .splash.is-gone{opacity:0;visibility:hidden;pointer-events:none}
 .splash-inner{text-align:center;animation:splashIn .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes splashIn{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:none}}
-.radar-mark{
-  position:relative;width:86px;height:86px;margin:0 auto 22px;border:1px solid #ffab7c66;
-  border-radius:50%;background:radial-gradient(circle,#ff795e26 1px,transparent 2px),#171b27;
-  box-shadow:0 0 60px #ff795e1c;
-}
+.radar-mark{position:relative;width:86px;height:86px;margin:0 auto 22px;border:1px solid #ffab7c66;border-radius:50%;background:radial-gradient(circle,#ff795e26 1px,transparent 2px),#171b27;box-shadow:0 0 60px #ff795e1c}
 .radar-mark:before,.radar-mark:after{content:"";position:absolute;border:1px solid #ffab7c3d;border-radius:50%;inset:15px}
 .radar-mark:after{inset:30px;background:var(--accent);box-shadow:0 0 25px var(--accent)}
 .radar-sweep{position:absolute;top:50%;left:50%;width:36px;height:1px;transform-origin:left center;background:linear-gradient(90deg,#ffab7c,transparent);animation:sweep 2.4s linear infinite}
@@ -58,15 +54,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .auth-tab.active{color:white;background:var(--panel-3);font-weight:800}
 .field{display:block;margin:13px 0}
 .field span,.field-label{display:block;margin:0 0 7px;color:var(--muted);font-size:10px;font-weight:750}
-.field input,.input,.textarea,.select{
-  width:100%;min-height:42px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;
-  color:var(--ink);background:#111520;outline:none;
-}
+.field input,.input,.textarea,.select{width:100%;min-height:42px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:#111520;outline:none}
 .field input:focus,.input:focus,.textarea:focus,.select:focus{border-color:var(--accent-2)}
 .textarea{min-height:110px;resize:vertical;line-height:1.65}
-.primary,.secondary,.quiet,.danger{
-  min-height:40px;padding:0 14px;border:1px solid transparent;border-radius:10px;font-size:10px;font-weight:800;
-}
+.primary,.secondary,.quiet,.danger{min-height:40px;padding:0 14px;border:1px solid transparent;border-radius:10px;font-size:10px;font-weight:800}
 .primary{color:#fff;background:linear-gradient(135deg,var(--accent),#d74f51)}
 .primary:hover{filter:brightness(1.08)}
 .secondary{border-color:var(--line);color:var(--ink);background:var(--panel-2)}
@@ -76,11 +67,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .privacy{margin-top:14px;text-align:center;color:var(--muted);font-size:9px}
 
 .app{min-height:100dvh;padding-bottom:30px}
-.topbar{
-  position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
-  height:70px;padding:0 clamp(16px,4vw,55px);border-bottom:1px solid #ffffff0e;
-  background:#10131deF;backdrop-filter:blur(18px);
-}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;height:70px;padding:0 clamp(16px,4vw,55px);border-bottom:1px solid #ffffff0e;background:#10131def;backdrop-filter:blur(18px)}
 .wordmark{display:flex;align-items:center;gap:10px;font:700 20px Georgia,serif}
 .wordmark small{display:block;margin-top:3px;color:var(--muted);font:700 7px Inter,sans-serif;letter-spacing:1.3px;text-transform:uppercase}
 .wordmark .brand-symbol{width:31px;height:31px;border-radius:10px}
@@ -88,7 +75,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .icon-button{width:37px;height:37px;border:1px solid var(--line);border-radius:50%;background:var(--panel);font-size:14px}
 .account-chip{display:flex;align-items:center;gap:8px;margin-left:5px;padding:5px 10px 5px 5px;border:1px solid var(--line);border-radius:30px;color:var(--muted);font-size:10px}
 .account-avatar{display:grid;width:26px;height:26px;place-items:center;border-radius:50%;color:white;background:#69445a;font-size:10px;font-weight:800}
-
 .workspace{display:grid;grid-template-columns:225px minmax(0,1fr);width:min(1440px,100%);margin:auto}
 .sidebar{position:sticky;top:70px;height:calc(100dvh - 70px);padding:25px 15px;border-right:1px solid #ffffff0c}
 .side-caption{padding:0 11px 11px;color:#768096;font-size:9px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase}
@@ -98,7 +84,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .nav-icon{width:21px;text-align:center;font-size:16px}
 .nav-count{margin-left:auto;color:var(--gold);font-size:9px}
 .sidebar-footer{position:absolute;right:14px;bottom:18px;left:14px;padding:12px;border:1px solid var(--line);border-radius:11px;color:var(--muted);background:var(--panel);font-size:9px;line-height:1.55}
-
 .main{width:min(100%,1050px);padding:30px clamp(17px,4vw,50px)}
 .page{display:none;animation:pageIn .24s ease both}
 .page.active{display:block}
@@ -107,12 +92,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .page-heading h1{margin:7px 0 6px;font:500 clamp(33px,5vw,49px)/1 Georgia,serif;letter-spacing:-1.5px}
 .page-heading p{max-width:580px;margin:0;color:var(--muted);font-size:11px;line-height:1.6}
 .heading-actions{display:flex;flex-wrap:wrap;gap:8px}
-
-.welcome-hero{
-  position:relative;overflow:hidden;min-height:245px;padding:clamp(22px,5vw,40px);
-  border:1px solid #ffab7c38;border-radius:22px;
-  background:radial-gradient(circle at 85% 17%,#ffab7c21,transparent 28%),linear-gradient(125deg,#322534,#1b202e 73%);
-}
+.welcome-hero{position:relative;overflow:hidden;min-height:245px;padding:clamp(22px,5vw,40px);border:1px solid #ffab7c38;border-radius:22px;background:radial-gradient(circle at 85% 17%,#ffab7c21,transparent 28%),linear-gradient(125deg,#322534,#1b202e 73%)}
 .welcome-hero:after{content:"◉";position:absolute;right:35px;top:-32px;color:#ffab7c0d;font:230px Georgia,serif}
 .welcome-hero>*{position:relative;z-index:1}
 .welcome-hero h1{max-width:610px;margin:12px 0;font:500 clamp(32px,5vw,51px)/.98 Georgia,serif;letter-spacing:-1.4px}
@@ -135,11 +115,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .small-button{padding:7px 9px;border:1px solid var(--line);border-radius:7px;color:var(--ink);background:var(--panel-2);font-size:9px;font-weight:750}
 .book-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .book-card{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-.book-art{
-  --book-color:#75404c;position:relative;display:flex;min-height:208px;flex-direction:column;align-items:center;justify-content:center;
-  gap:10px;padding:20px;color:white;text-align:center;
-  background:radial-gradient(circle at 50% 40%,#ffffff20,transparent 38%),linear-gradient(145deg,var(--book-color),#11131d);
-}
+.book-art{--book-color:#75404c;position:relative;display:flex;min-height:208px;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;color:white;text-align:center;background:radial-gradient(circle at 50% 40%,#ffffff20,transparent 38%),linear-gradient(145deg,var(--book-color),#11131d)}
 .book-art[data-style="classic"]{background:repeating-linear-gradient(135deg,transparent 0 10px,#ffffff0b 10px 12px),linear-gradient(145deg,var(--book-color),#11131d)}
 .book-art[data-style="minimal"]{background:linear-gradient(180deg,#ffffff12,transparent 50%),var(--book-color)}
 .book-art[data-style="noir"]{filter:saturate(.55);background:radial-gradient(ellipse at center,#ffffff24,transparent 50%),linear-gradient(145deg,#30303a,#090a0f)}
@@ -151,15 +127,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .book-card-body h3{margin:0 0 5px;font:500 16px Georgia,serif}
 .book-card-body p{min-height:28px;margin:0;color:var(--muted);font-size:9px;line-height:1.5}
 .book-card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
-
 .empty-state{padding:27px 18px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
 .empty-state h2{margin:0 0 7px;color:var(--ink);font:500 20px Georgia,serif}
 .empty-state p{max-width:400px;margin:0 auto 15px;font-size:10px;line-height:1.6}
-
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
 .search{max-width:360px}
 .search input{width:100%;min-height:39px;padding:0 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--panel);font-size:10px}
-
 .editor-page{width:min(100%,1150px);margin:auto;padding:22px clamp(14px,3vw,34px) 45px}
 .editor-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
 .editor-topline-left{display:flex;align-items:center;gap:10px}
@@ -174,19 +147,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .editor-section{padding:0 0 20px;margin:0 0 19px;border-bottom:1px solid var(--line)}
 .editor-section:last-child{margin-bottom:0;border-bottom:0}
 .editor-section h2{margin:0 0 14px;font:500 19px Georgia,serif}
-.editor-section > p{margin:-7px 0 14px;color:var(--muted);font-size:9px}
+.editor-section>p{margin:-7px 0 14px;color:var(--muted);font-size:9px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .form-field{margin:0 0 12px}
 .form-field:last-child{margin-bottom:0}
 .title-field{font-size:12px}
 .cover-editor{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:17px;align-items:start}
 .cover-preview-wrap{position:sticky;top:90px;display:grid;justify-items:center;gap:9px}
-.cover-preview{
-  --book-color:#75404c;width:160px;aspect-ratio:2/3;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:11px;padding:17px;overflow:hidden;border:1px solid #efd29b66;border-radius:3px 8px 8px 3px;color:white;text-align:center;
-  background:radial-gradient(circle at 50% 40%,#ffffff20,transparent 38%),linear-gradient(145deg,var(--book-color),#11131d);
-  box-shadow:8px 13px 25px #0008;
-}
+.cover-preview{--book-color:#75404c;width:160px;aspect-ratio:2/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;padding:17px;overflow:hidden;border:1px solid #efd29b66;border-radius:3px 8px 8px 3px;color:white;text-align:center;background:radial-gradient(circle at 50% 40%,#ffffff20,transparent 38%),linear-gradient(145deg,var(--book-color),#11131d);box-shadow:8px 13px 25px #0008}
 .cover-preview[data-style="classic"]{background:repeating-linear-gradient(135deg,transparent 0 10px,#ffffff0b 10px 12px),linear-gradient(145deg,var(--book-color),#11131d)}
 .cover-preview[data-style="minimal"]{background:linear-gradient(180deg,#ffffff12,transparent 50%),var(--book-color)}
 .cover-preview[data-style="noir"]{filter:saturate(.55);background:radial-gradient(ellipse at center,#ffffff24,transparent 50%),linear-gradient(145deg,#30303a,#090a0f)}
@@ -208,13 +176,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .chapter-compose{margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}
 .editor-actions{display:flex;flex-wrap:wrap;gap:8px}
 .editor-actions>*{flex:1}
-
 .reader{max-width:760px;margin:auto;padding:clamp(20px,5vw,42px);border:1px solid var(--line);border-radius:16px;background:var(--panel)}
 .reader-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:25px}
 .reader-nav button{min-height:34px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:9px}
 .reader h2{margin:0 0 22px;text-align:center;font:500 30px Georgia,serif}
 .reader-body{font:17px/1.9 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
-
 .profile-panel{padding:23px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#282636,#1a2030)}
 .profile-header{display:flex;align-items:center;gap:15px}
 .profile-avatar{display:grid;width:67px;height:67px;place-items:center;border:1px solid #efd29b66;border-radius:50%;background:#69445a;font:500 23px Georgia,serif}
@@ -223,17 +189,29 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .profile-stats{display:flex;gap:24px;margin-top:18px}
 .profile-stats strong{display:block;font:500 19px Georgia,serif}
 .profile-stats small{color:var(--muted);font-size:9px}
-
 .toast{position:fixed;z-index:110;left:50%;bottom:25px;max-width:calc(100vw - 28px);padding:11px 15px;border-radius:10px;color:white;background:#302033;box-shadow:var(--shadow);font-size:10px;opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:.2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .mobile-nav{display:none}
 
+.template-feed{height:min(72vh,780px);min-height:460px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:thin;scrollbar-color:var(--line) transparent;border:1px solid var(--line);border-radius:18px;background:var(--bg-soft)}
+.template-slide{--template-color:#75404c;min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,.75fr);align-items:center;gap:clamp(20px,5vw,55px);padding:clamp(22px,5vw,54px);scroll-snap-align:start;scroll-snap-stop:always;background:radial-gradient(circle at 80% 15%,#ffffff0a,transparent 35%),linear-gradient(145deg,var(--panel),var(--bg))}
+.template-copy .eyebrow{color:var(--gold)}
+.template-copy h2{margin:12px 0;font:500 clamp(28px,5vw,45px)/1 Georgia,serif}
+.template-copy p{max-width:480px;color:var(--muted);font-size:11px;line-height:1.7}
+.template-meta{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
+.template-meta span{padding:6px 9px;border:1px solid var(--line);border-radius:20px;color:var(--muted);font-size:9px}
+.template-art{min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:25px;border:1px solid #ffffff26;border-radius:8px 16px 16px 8px;color:white;text-align:center;background:radial-gradient(circle at 50% 40%,#ffffff26,transparent 42%),linear-gradient(145deg,var(--template-color),#11131d);box-shadow:10px 16px 32px #0008}
+.template-art span{color:var(--gold);font-size:32px}
+.template-art strong{font:500 clamp(24px,4vw,36px)/1.05 Georgia,serif}
+.template-art small{margin-top:25px;font-size:8px;font-weight:800;letter-spacing:1.6px}
+
 @media(max-width:900px){
   .workspace{grid-template-columns:1fr}
   .sidebar{display:none}
-  .mobile-nav{position:fixed;z-index:25;right:0;bottom:0;left:0;display:grid;grid-template-columns:repeat(5,1fr);height:calc(65px + env(safe-area-inset-bottom));padding:5px 3px calc(4px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#171b27ed;backdrop-filter:blur(18px)}
+  .mobile-nav{position:fixed;z-index:25;right:0;bottom:0;left:0;display:grid;grid-template-columns:repeat(6,1fr);height:calc(65px + env(safe-area-inset-bottom));padding:5px 3px calc(4px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#171b27ed;backdrop-filter:blur(18px)}
   .mobile-nav .nav-button{display:flex;flex-direction:column;justify-content:center;gap:3px;margin:0;padding:4px 0;text-align:center;font-size:8px}
-  .mobile-nav .nav-icon{width:auto;font-size:16px}.mobile-nav .nav-count{display:none}
+  .mobile-nav .nav-icon{width:auto;font-size:16px}
+  .mobile-nav .nav-count{display:none}
   .app{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   .editor-page{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
 }
@@ -243,6 +221,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   .book-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cover-preview-wrap{position:static}
   .page-heading{align-items:flex-start;flex-direction:column}
+  .template-slide{grid-template-columns:1fr;gap:18px}
+  .template-art{min-height:180px}
 }
 @media(max-width:480px){
   .topbar{height:62px;padding-inline:13px}
@@ -311,6 +291,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       <div class="side-caption">Your library</div>
       <button class="nav-button active" data-page="home"><span class="nav-icon">⌂</span>Overview</button>
       <button class="nav-button" data-page="library"><span class="nav-icon">▤</span>All books<span class="nav-count" id="bookNavCount">0</span></button>
+      <button class="nav-button" data-page="templates"><span class="nav-icon">▧</span>Templates</button>
       <button class="nav-button" data-page="finished"><span class="nav-icon">✦</span>Finished books<span class="nav-count" id="finishedNavCount">0</span></button>
       <button class="nav-button" data-page="profile"><span class="nav-icon">◉</span>Author profile</button>
       <div class="sidebar-footer"><strong style="color:var(--gold)">Private by design</strong><br>Your books live in this browser. The finished collection is not distributed or posted online.</div>
@@ -359,6 +340,17 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
         <div class="book-shelf" id="bookShelf"></div>
       </section>
 
+      <section class="page" id="page-templates">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">TEMPLATE RADAR</div>
+            <h1>Story starters.</h1>
+            <p>Scroll through novel templates. These are starter ideas—not books in your library.</p>
+          </div>
+        </div>
+        <div class="template-feed" id="templateFeed" aria-label="Novel templates"></div>
+      </section>
+
       <section class="page" id="page-finished">
         <div class="page-heading">
           <div><div class="eyebrow">THE FINISHED SHELF</div><h1>Finished books.</h1><p>Your completed books, ready to read in your personal Radar Books library.</p></div>
@@ -401,9 +393,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   <nav class="mobile-nav" aria-label="Main navigation">
     <button class="nav-button active" data-page="home"><span class="nav-icon">⌂</span>Home</button>
     <button class="nav-button" data-page="library"><span class="nav-icon">▤</span>Books</button>
+    <button class="nav-button" data-page="templates"><span class="nav-icon">▧</span>Templates</button>
     <button class="nav-button" data-page="finished"><span class="nav-icon">✦</span>Finished</button>
     <button class="nav-button" data-page="profile"><span class="nav-icon">◉</span>Profile</button>
-    <button class="nav-button" data-new-book><span class="nav-icon">＋</span>New book</button>
+    <button class="nav-button" data-new-book><span class="nav-icon">＋</span>New</button>
   </nav>
 </div>
 
@@ -438,7 +431,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
           </div>
         </div>
       </section>
-
       <section class="editor-section">
         <h2>Series & edition</h2>
         <div class="form-grid">
@@ -548,6 +540,33 @@ function currentBook(){return books.find(book=>book.id===currentBookId)||null}
 function bookWords(book){return(book.chapters||[]).reduce((sum,ch)=>sum+words(ch.body),0)}
 function initials(value="Writer"){return value.trim().split(/\s+/).map(part=>part[0]).join("").slice(0,2).toUpperCase()||"W"}
 
+const novelTemplates=[
+  {title:"The Last Starlight",subtitle:"A fantasy adventure",genre:"Fantasy",mood:"Epic",icon:"✦",color:"#75404c",description:"A vanished constellation. A reluctant mapmaker. A journey that could decide the fate of the world.",synopsis:"When the stars begin disappearing, a young mapmaker discovers that her family has been hiding a map to the last source of starlight.",tags:["Quest","Magic","Found family"]},
+  {title:"Murder at Midnight Tea",subtitle:"A cozy mystery",genre:"Mystery",mood:"Cozy",icon:"☾",color:"#446052",description:"A village full of secrets. A teashop full of suspects. One amateur sleuth determined to find the truth.",synopsis:"After a mysterious guest is found unconscious during the village’s annual midnight tea, a quick-witted bookseller investigates the secrets hiding behind familiar faces.",tags:["Small town","Amateur sleuth","Cozy"]},
+  {title:"Letters from the Coast",subtitle:"A second-chance romance",genre:"Romance",mood:"Hopeful",icon:"❧",color:"#8b5268",description:"Two old friends. One unfinished letter. A seaside town where old feelings find their way home.",synopsis:"Returning to her hometown to restore a family guesthouse, Mara finds a box of letters she never sent—and the person they were meant for is back in town.",tags:["Second chance","Small town","Slow burn"]},
+  {title:"Signal Beyond Earth",subtitle:"A science-fiction thriller",genre:"Science fiction",mood:"Suspenseful",icon:"∞",color:"#304d70",description:"A deep-space signal answers a question humanity has asked for centuries—and brings a new one.",synopsis:"A communications specialist aboard a remote research station receives a signal that appears to predict events before they happen. The crew must decide whether to answer.",tags:["Deep space","First contact","Suspense"]},
+  {title:"The House We Remember",subtitle:"A family drama",genre:"Literary fiction",mood:"Bittersweet",icon:"❋",color:"#866334",description:"A family comes together to empty an old house—and discovers that everyone remembers it differently.",synopsis:"After their grandmother’s passing, three siblings gather to sort through her home. A collection of journals changes how each understands their shared past.",tags:["Family","Memory","Coming home"]}
+];
+
+function renderTemplates(){
+  const feed=document.getElementById("templateFeed");
+  if(!feed)return;
+  feed.innerHTML=novelTemplates.map((template,index)=>`
+    <article class="template-slide" style="--template-color:${template.color}">
+      <div class="template-copy">
+        <div class="eyebrow">NOVEL STARTER ${String(index+1).padStart(2,"0")}</div>
+        <h2>${esc(template.title)}</h2>
+        <div class="template-meta"><span>${esc(template.genre)}</span><span>${esc(template.mood)}</span><span>${template.tags.length} prompts</span></div>
+        <p>${esc(template.description)}</p>
+        <button class="primary" data-use-template="${index}">Use this template →</button>
+      </div>
+      <div class="template-art" style="--template-color:${template.color}">
+        <span>${esc(template.icon)}</span><strong>${esc(template.title)}</strong>
+        <small>RADAR BOOKS · NOVEL STARTER</small>
+      </div>
+    </article>`).join("");
+}
+
 function bookCover(book){
   const color=esc(book.coverColor||"#75404c"),style=esc(book.coverStyle||"ornate"),icon=esc(book.coverIcon||"✦");
   return `<div class="book-art" data-style="${style}" style="--book-color:${color}"><span class="art-icon">${icon}</span><strong>${esc(book.title||"Untitled story")}</strong>${book.subtitle?`<em>${esc(book.subtitle)}</em>`:""}<small>${esc(book.author||"Author name")}</small></div>`;
@@ -609,6 +628,7 @@ function goTo(page){
   document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
   const pageEl=document.getElementById(`page-${page}`);if(pageEl)pageEl.classList.add("active");
   document.querySelectorAll(".nav-button[data-page]").forEach(btn=>btn.classList.toggle("active",btn.dataset.page===page));
+  if(page==="templates")renderTemplates();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function openEditor(id=null){
@@ -712,7 +732,6 @@ function finishBook(id){
   book.finished=!book.finished;book.updatedAt=Date.now();persist();renderBooks();
   toast(book.finished?"Added to your Finished Books shelf.":"Moved back to your drafts.");
 }
-
 function renderChapters(book){
   const list=document.getElementById("chapterList");
   if(!book||!book.chapters.length){list.innerHTML=`<div class="empty-state"><h2>Your manuscript starts here.</h2><p>Add a chapter to begin writing this book.</p></div>`;updateGoal();return}
@@ -770,7 +789,6 @@ function showReaderChapter(){
   document.getElementById("prevChapter").disabled=readerIndex<=0;
   document.getElementById("nextChapter").disabled=readerIndex>=book.chapters.length-1;
 }
-
 function updateCoverPreview(){
   const title=document.getElementById("bookTitle").value.trim()||"Untitled story";
   document.getElementById("previewTitle").textContent=title;
@@ -783,7 +801,6 @@ function setCoverColor(color){
   document.getElementById("coverPreview").style.setProperty("--book-color",color);
   document.querySelectorAll(".swatch").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.color===color)));
 }
-
 function enterApp(){
   document.getElementById("authScreen").classList.add("hidden");
   document.getElementById("app").classList.remove("hidden");
@@ -825,6 +842,25 @@ document.getElementById("authForm").addEventListener("submit",event=>{
 document.addEventListener("click",event=>{
   const newBook=event.target.closest("[data-new-book]");
   if(newBook){openEditor();return}
+
+  const useTemplate=event.target.closest("[data-use-template]");
+  if(useTemplate){
+    const template=novelTemplates[Number(useTemplate.dataset.useTemplate)];
+    if(!template)return;
+    openEditor();
+    document.getElementById("bookTitle").value=template.title;
+    document.getElementById("bookSubtitle").value=template.subtitle;
+    document.getElementById("bookGenre").value=template.genre;
+    document.getElementById("bookMood").value=template.mood;
+    document.getElementById("bookSynopsis").value=template.synopsis;
+    document.getElementById("bookTags").value=template.tags.join(", ");
+    document.getElementById("coverIcon").value=template.icon;
+    setCoverColor(template.color);
+    updateCoverPreview();updateGoal();
+    toast("Template loaded into a new draft. Save it to add it to your library.");
+    return;
+  }
+
   const pageButton=event.target.closest("[data-page]");
   if(pageButton){goTo(pageButton.dataset.page);return}
   const goButton=event.target.closest("[data-go]");
