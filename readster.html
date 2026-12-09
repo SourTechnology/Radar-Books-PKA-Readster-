@@ -1,982 +1,913 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171116">
-<title>Readster — Your story, your world</title>
+<meta name="theme-color" content="#10131d">
+<title>Radar Books — Books On Our Radar</title>
 <style>
-:root {
+:root{
   color-scheme:dark;
-  --bg:#171116;--panel:#21191f;--panel-2:#2a2027;--panel-3:#352830;
-  --ink:#fff8f4;--muted:#bbaeb4;--line:#463640;
-  --red:#b43c4c;--red-bright:#d4515c;--gold:#e0bb80;--green:#94c7a5;
-  --shadow:0 22px 70px #09060a99;
+  --bg:#10131d;--bg-soft:#151925;--panel:#1b2030;--panel-2:#23293a;--panel-3:#2b3346;
+  --ink:#f6f5f1;--muted:#a6adbc;--line:#353d50;
+  --accent:#ff795e;--accent-2:#ffab7c;--gold:#efd29b;--green:#83d3ae;--blue:#719cff;
+  --shadow:0 20px 65px #05070db3;
+  --radius:18px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);scroll-behavior:smooth}
 body{min-width:320px;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 button,input,textarea,select{font:inherit}
 button{color:inherit;cursor:pointer}
-.hidden{display:none!important}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hidden{display:none!important}
 
-.auth-screen{width:100%;max-width:520px;min-height:100dvh;margin:auto;background:var(--bg)}
-.auth-hero{position:relative;overflow:hidden;min-height:340px;padding:28px 26px;color:#fff;background:radial-gradient(ellipse at 85% 10%,#d3876452,transparent 35%),linear-gradient(145deg,#a43c48,#521823 70%,#251017)}
-.auth-hero:after{content:"✦";position:absolute;right:25px;bottom:2px;font:150px Georgia,serif;color:#ffffff16}
-.logo,.brand{display:flex;align-items:center;gap:10px;font:700 24px Georgia,serif}
-.logo-mark,.brand-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;color:white;background:var(--red);font:700 19px Georgia,serif}
-.auth-hero .logo-mark{color:var(--red);background:#fff}
-.hero-copy{position:relative;z-index:1;margin-top:50px}
-.kicker,.eyebrow{font-size:9px;font-weight:850;letter-spacing:1.8px;color:var(--gold);text-transform:uppercase}
-.auth-hero .kicker{color:#f3cbb8}
-.hero-copy h1{margin:11px 0;font:500 43px/.98 Georgia,serif;letter-spacing:-1.5px}
-.hero-copy p{max-width:340px;color:#f1dadd;font-size:12px;line-height:1.65}
-.auth-body{padding:20px}
-.auth-card,.surface{border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:var(--shadow)}
-.auth-card{padding:24px}
-.auth-card h2{margin:0 0 7px;font:500 27px Georgia,serif}
-.auth-card>p{color:var(--muted);font-size:11px;line-height:1.5}
-.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;margin:18px 0;border-radius:10px;background:var(--panel-2)}
-.auth-tab{padding:10px;border:0;border-radius:8px;color:var(--muted);background:transparent;font-size:12px}
-.auth-tab.active{color:white;background:var(--red);font-weight:800}
+.splash{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 44%,#ff795e20,transparent 32%),#10131d;
+  transition:opacity .45s ease,visibility .45s ease;
+}
+.splash.is-gone{opacity:0;visibility:hidden;pointer-events:none}
+.splash-inner{text-align:center;animation:splashIn .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes splashIn{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:none}}
+.radar-mark{
+  position:relative;width:86px;height:86px;margin:0 auto 22px;border:1px solid #ffab7c66;
+  border-radius:50%;background:radial-gradient(circle,#ff795e26 1px,transparent 2px),#171b27;
+  box-shadow:0 0 60px #ff795e1c;
+}
+.radar-mark:before,.radar-mark:after{content:"";position:absolute;border:1px solid #ffab7c3d;border-radius:50%;inset:15px}
+.radar-mark:after{inset:30px;background:var(--accent);box-shadow:0 0 25px var(--accent)}
+.radar-sweep{position:absolute;top:50%;left:50%;width:36px;height:1px;transform-origin:left center;background:linear-gradient(90deg,#ffab7c,transparent);animation:sweep 2.4s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.splash h1{margin:0;font:500 clamp(38px,8vw,66px)/1 Georgia,serif;letter-spacing:-2px}
+.splash p{margin:12px 0 0;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.splash-status{margin-top:48px;color:var(--muted);font-size:10px;letter-spacing:1px}
+
+.auth-screen{width:min(100%,500px);min-height:100dvh;margin:auto;padding:22px}
+.auth-brand{display:flex;align-items:center;gap:11px;margin:9px 0 42px;font:700 21px Georgia,serif}
+.brand-symbol{display:grid;width:36px;height:36px;place-items:center;border:1px solid #ffab7c66;border-radius:12px;color:#fff;background:linear-gradient(145deg,var(--accent),#bd493d);font-size:18px}
+.auth-intro{margin-bottom:22px}
+.eyebrow{color:var(--accent-2);font-size:9px;font-weight:850;letter-spacing:1.8px;text-transform:uppercase}
+.auth-intro h1{margin:10px 0;font:500 clamp(38px,8vw,53px)/.98 Georgia,serif;letter-spacing:-1.8px}
+.auth-intro p{max-width:390px;color:var(--muted);font-size:12px;line-height:1.7}
+.auth-card{padding:23px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#202637,#171b26);box-shadow:var(--shadow)}
+.auth-card h2{margin:0 0 6px;font:500 25px Georgia,serif}
+.auth-card>p{color:var(--muted);font-size:11px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;margin:18px 0;border-radius:10px;background:var(--bg)}
+.auth-tab{padding:10px;border:0;border-radius:8px;color:var(--muted);background:transparent;font-size:11px}
+.auth-tab.active{color:white;background:var(--panel-3);font-weight:800}
 .field{display:block;margin:13px 0}
 .field span,.field-label{display:block;margin:0 0 7px;color:var(--muted);font-size:10px;font-weight:750}
-.field input,.editor-input,.editor-textarea,.profile-form input,.profile-form textarea,.profile-form select{
-  width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;outline:0;color:var(--ink);background:var(--bg)
+.field input,.input,.textarea,.select{
+  width:100%;min-height:42px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;
+  color:var(--ink);background:#111520;outline:none;
 }
-.field input:focus,.editor-input:focus,.editor-textarea:focus{border-color:var(--gold)}
-.auth-submit,.primary-button,.secondary-button,.gold-button{
-  min-height:42px;padding:0 15px;border:0;border-radius:10px;font-size:11px;font-weight:800
+.field input:focus,.input:focus,.textarea:focus,.select:focus{border-color:var(--accent-2)}
+.textarea{min-height:110px;resize:vertical;line-height:1.65}
+.primary,.secondary,.quiet,.danger{
+  min-height:40px;padding:0 14px;border:1px solid transparent;border-radius:10px;font-size:10px;font-weight:800;
 }
-.auth-submit,.primary-button{color:white;background:linear-gradient(135deg,var(--red-bright),#8b2537)}
-.auth-submit{width:100%}
-.secondary-button{border:1px solid var(--line);color:var(--ink);background:var(--panel-2)}
-.gold-button{color:#291b0d;background:linear-gradient(135deg,#f0d69d,#c69a5e)}
-.privacy-note{text-align:center;color:var(--muted);font-size:9px}
+.primary{color:#fff;background:linear-gradient(135deg,var(--accent),#d74f51)}
+.primary:hover{filter:brightness(1.08)}
+.secondary{border-color:var(--line);color:var(--ink);background:var(--panel-2)}
+.quiet{color:var(--muted);background:transparent}
+.danger{border-color:#7c3941;color:#ffaba7;background:#451e27}
+.full{width:100%}
+.privacy{margin-top:14px;text-align:center;color:var(--muted);font-size:9px}
 
-.app{width:100%;max-width:1440px;min-height:100dvh;margin:auto;padding-bottom:88px}
-.topbar{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 clamp(18px,5vw,64px);border-bottom:1px solid #ffffff0c;background:#171116e8;backdrop-filter:blur(18px)}
-.brand{font-size:22px}.brand-mark{width:29px;height:29px}
-.top-actions{display:flex;gap:9px}
-.round-button{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:var(--panel);font-size:16px}
-.app-shell{display:grid;grid-template-columns:218px minmax(0,1fr);max-width:1440px;margin:auto}
-.sidebar{position:sticky;top:68px;align-self:start;height:calc(100dvh - 68px);padding:25px 15px;border-right:1px solid #ffffff0c}
-.side-label{padding:0 12px 11px;color:var(--muted);font-size:9px;font-weight:850;letter-spacing:1.6px}
-.nav-button{width:100%;display:flex;align-items:center;gap:12px;padding:12px;margin:3px 0;border:1px solid transparent;border-radius:11px;color:var(--muted);background:transparent;text-align:left;font-size:11px;font-weight:700}
+.app{min-height:100dvh;padding-bottom:30px}
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  height:70px;padding:0 clamp(16px,4vw,55px);border-bottom:1px solid #ffffff0e;
+  background:#10131deF;backdrop-filter:blur(18px);
+}
+.wordmark{display:flex;align-items:center;gap:10px;font:700 20px Georgia,serif}
+.wordmark small{display:block;margin-top:3px;color:var(--muted);font:700 7px Inter,sans-serif;letter-spacing:1.3px;text-transform:uppercase}
+.wordmark .brand-symbol{width:31px;height:31px;border-radius:10px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-button{width:37px;height:37px;border:1px solid var(--line);border-radius:50%;background:var(--panel);font-size:14px}
+.account-chip{display:flex;align-items:center;gap:8px;margin-left:5px;padding:5px 10px 5px 5px;border:1px solid var(--line);border-radius:30px;color:var(--muted);font-size:10px}
+.account-avatar{display:grid;width:26px;height:26px;place-items:center;border-radius:50%;color:white;background:#69445a;font-size:10px;font-weight:800}
+
+.workspace{display:grid;grid-template-columns:225px minmax(0,1fr);width:min(1440px,100%);margin:auto}
+.sidebar{position:sticky;top:70px;height:calc(100dvh - 70px);padding:25px 15px;border-right:1px solid #ffffff0c}
+.side-caption{padding:0 11px 11px;color:#768096;font-size:9px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase}
+.nav-button{display:flex;align-items:center;gap:11px;width:100%;margin:3px 0;padding:12px;border:1px solid transparent;border-radius:10px;color:var(--muted);background:transparent;text-align:left;font-size:11px;font-weight:700}
 .nav-button:hover{background:var(--panel)}
-.nav-button.active{border-color:#b43c4c44;color:#fff;background:linear-gradient(100deg,#9d2b3d55,#6f263019)}
-.nav-icon{width:22px;text-align:center;font-size:17px}
-.nav-count{margin-left:auto;color:var(--gold);font-size:10px}
-.sidebar-note{position:absolute;right:14px;bottom:20px;left:14px;padding:13px;border:1px solid var(--line);border-radius:12px;color:var(--muted);background:var(--panel);font-size:9px;line-height:1.5}
+.nav-button.active{border-color:#ff795e24;color:#fff;background:linear-gradient(100deg,#ff795e22,#ff795e05)}
+.nav-icon{width:21px;text-align:center;font-size:16px}
+.nav-count{margin-left:auto;color:var(--gold);font-size:9px}
+.sidebar-footer{position:absolute;right:14px;bottom:18px;left:14px;padding:12px;border:1px solid var(--line);border-radius:11px;color:var(--muted);background:var(--panel);font-size:9px;line-height:1.55}
 
-.content{width:min(100%,1020px);padding:32px clamp(18px,4vw,55px)}
-.page{display:none;animation:arrive .22s ease both}.page.active{display:block}
-@keyframes arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.greeting{margin:8px 0 27px}
-.greeting h1{margin:8px 0 7px;font:500 clamp(32px,5vw,48px)/.98 Georgia,serif;letter-spacing:-1.4px}
-.greeting p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 13px}
-.section-head h2{margin:0;font:500 22px Georgia,serif}
-.subtle-button{padding:7px;border:0;color:var(--gold);background:transparent;font-size:10px;font-weight:800}
-.hero-panel{position:relative;overflow:hidden;padding:clamp(20px,4vw,34px);border:1px solid #e4bd8840;border-radius:20px;color:#fff9f3;background:radial-gradient(circle at 85% 10%,#e2b27133,transparent 28%),linear-gradient(135deg,#45202a,#28161f 66%,#1e151b);box-shadow:0 22px 55px #09060a80}
-.hero-panel:after{content:"✦";position:absolute;right:25px;top:0;color:#e3bf751e;font:130px Georgia,serif}
-.hero-panel>*{position:relative;z-index:1}
-.hero-panel h2{max-width:520px;margin:10px 0;font:500 clamp(27px,4vw,39px)/1.02 Georgia,serif}
-.hero-panel p{max-width:520px;color:#d4c2c1;font-size:11px;line-height:1.6}
-.hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
-.home-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr);gap:18px;margin-top:22px}
-.panel{padding:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,var(--panel),#1d161b)}
-.book-feature{display:flex;align-items:center;gap:17px;padding:17px;border:1px solid #ffffff12;border-radius:14px;background:linear-gradient(135deg,#34232a,#261b21)}
-.cover{width:92px;height:126px;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;border:1px solid #e5c18a77;border-radius:3px 7px 7px 3px;color:#fff2df;text-align:center;background:repeating-linear-gradient(135deg,transparent 0 9px,#ffffff08 9px 11px),linear-gradient(145deg,#9b343b,#421621);box-shadow:5px 9px 20px #09060988}
-.cover small{margin-bottom:8px;color:#edcf9e;font-size:8px}
-.cover strong{font:500 15px/1.07 Georgia,serif;overflow-wrap:anywhere}
-.cover em{margin-top:9px;font-size:7px;letter-spacing:1px;text-transform:uppercase}
-.feature-copy{min-width:0}.feature-copy small{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
-.feature-copy h3{margin:8px 0;font:500 22px Georgia,serif;overflow-wrap:anywhere}
-.feature-copy p{color:var(--muted);font-size:10px;line-height:1.45}
-.stat-row{display:flex;gap:20px;margin-top:12px;color:var(--muted);font-size:9px}.stat-row strong{color:var(--ink)}
-.novel-list,.finished-list,.trash-list{display:grid;gap:10px}
-.novel-item,.trash-item{display:flex;align-items:center;gap:11px;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-.mini-cover{width:43px;height:57px;flex:0 0 auto;display:grid;place-items:center;overflow:hidden;padding:5px;border-radius:3px 5px 5px 3px;color:#fff0df;background:linear-gradient(145deg,#a94449,#45121b);text-align:center;font:9px/1.1 Georgia,serif}
-.item-copy{min-width:0;flex:1}.item-copy h3{margin:0 0 4px;font:500 14px Georgia,serif;overflow-wrap:anywhere}.item-copy p{margin:0;color:var(--muted);font-size:9px;line-height:1.4}
-.item-actions{display:flex;flex-wrap:wrap;gap:5px}
-.tiny-button{padding:7px 9px;border:1px solid var(--line);border-radius:7px;color:var(--ink);background:var(--panel-2);font-size:9px;font-weight:750}
-.published-banner{padding:18px;border-radius:15px;background:radial-gradient(circle at 90% 10%,#e6c17b2c,transparent 34%),linear-gradient(135deg,#253a30,#17231d)}
-.published-banner h2{margin:8px 0;font:500 27px Georgia,serif}.published-banner p{max-width:500px;color:#cbd7ce;font-size:10px;line-height:1.5}
-.published-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.published-card{display:flex;gap:13px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-.published-card .cover{width:69px;height:96px}
-.published-card .cover strong{font-size:12px}
-.published-card-copy{min-width:0;flex:1}.published-card-copy h3{margin:2px 0 5px;font:500 17px Georgia,serif;overflow-wrap:anywhere}
-.published-card-copy p{color:var(--muted);font-size:9px;line-height:1.45}
-.badge{display:inline-block;padding:5px 7px;border-radius:20px;color:var(--gold);background:#e0bb801c;font-size:8px;font-weight:800;letter-spacing:.4px}
-.empty-state{padding:27px 18px;border:1px dashed var(--line);border-radius:15px;background:#ffffff03;text-align:center}
-.empty-icon{width:46px;height:46px;display:grid;place-items:center;margin:0 auto 11px;border-radius:15px;color:var(--gold);background:#e0bb8017;font:23px Georgia,serif}
-.empty-state h2{margin:0 0 7px;font:500 20px Georgia,serif}
-.empty-state p{max-width:350px;margin:0 auto 14px;color:var(--muted);font-size:10px;line-height:1.55}
+.main{width:min(100%,1050px);padding:30px clamp(17px,4vw,50px)}
+.page{display:none;animation:pageIn .24s ease both}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:7px 0 25px}
+.page-heading h1{margin:7px 0 6px;font:500 clamp(33px,5vw,49px)/1 Georgia,serif;letter-spacing:-1.5px}
+.page-heading p{max-width:580px;margin:0;color:var(--muted);font-size:11px;line-height:1.6}
+.heading-actions{display:flex;flex-wrap:wrap;gap:8px}
 
-.editor-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:15px;align-items:start}
-.editor-card{padding:19px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
-.editor-input{min-height:42px}.editor-textarea{min-height:145px;resize:vertical;font:13px/1.65 Georgia,serif}
-.editor-row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.editor-help{margin:6px 0;color:var(--muted);font-size:9px;line-height:1.45}
-.chapter-heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
-.chapter-heading-row h2{margin:6px 0 0;font:500 23px Georgia,serif;overflow-wrap:anywhere}
-.chapter-row{display:flex;align-items:center;gap:8px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-.chapter-row .chapter-main{flex:1;min-width:0;padding:0;border:0;background:transparent;text-align:left}
-.chapter-row strong{display:block;font-size:11px}.chapter-row small{display:block;margin-top:3px;color:var(--muted);font-size:9px}
-.chapter-editor{margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}
-.editor-toolbar{display:flex;gap:6px;margin:8px 0}
-.tool-button{min-height:30px;padding:0 9px;border:1px solid var(--line);border-radius:7px;color:var(--muted);background:var(--panel-2);font-size:10px}
-.editor-meta{display:flex;justify-content:space-between;margin-top:6px;color:var(--muted);font-size:9px}
-.editor-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.welcome-hero{
+  position:relative;overflow:hidden;min-height:245px;padding:clamp(22px,5vw,40px);
+  border:1px solid #ffab7c38;border-radius:22px;
+  background:radial-gradient(circle at 85% 17%,#ffab7c21,transparent 28%),linear-gradient(125deg,#322534,#1b202e 73%);
+}
+.welcome-hero:after{content:"◉";position:absolute;right:35px;top:-32px;color:#ffab7c0d;font:230px Georgia,serif}
+.welcome-hero>*{position:relative;z-index:1}
+.welcome-hero h1{max-width:610px;margin:12px 0;font:500 clamp(32px,5vw,51px)/.98 Georgia,serif;letter-spacing:-1.4px}
+.welcome-hero p{max-width:500px;color:#c3c1cb;font-size:11px;line-height:1.65}
+.hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);gap:18px;margin-top:23px}
+.panel{padding:17px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,var(--panel),#171b26)}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.section-title h2{margin:0;font:500 20px Georgia,serif}
+.text-link{padding:6px;border:0;color:var(--gold);background:transparent;font-size:10px;font-weight:800}
+.stat-line{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #ffffff0b;color:var(--muted);font-size:10px}
+.stat-line:last-child{border-bottom:0}
+.stat-line strong{color:var(--ink)}
+.book-row{display:flex;align-items:center;gap:12px;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+.book-mini{width:43px;height:58px;flex:0 0 auto;display:grid;place-items:center;overflow:hidden;padding:5px;border:1px solid #ffffff30;border-radius:3px 6px 6px 3px;color:white;background:linear-gradient(145deg,var(--book-color,#75404c),#13151e);text-align:center;font:9px/1.1 Georgia,serif}
+.book-row-copy{min-width:0;flex:1}
+.book-row-copy strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 13px Georgia,serif}
+.book-row-copy small{display:block;margin-top:5px;color:var(--muted);font-size:9px}
+.row-actions{display:flex;flex-wrap:wrap;gap:5px}
+.small-button{padding:7px 9px;border:1px solid var(--line);border-radius:7px;color:var(--ink);background:var(--panel-2);font-size:9px;font-weight:750}
+.book-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.book-card{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.book-art{
+  --book-color:#75404c;position:relative;display:flex;min-height:208px;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;padding:20px;color:white;text-align:center;
+  background:radial-gradient(circle at 50% 40%,#ffffff20,transparent 38%),linear-gradient(145deg,var(--book-color),#11131d);
+}
+.book-art[data-style="classic"]{background:repeating-linear-gradient(135deg,transparent 0 10px,#ffffff0b 10px 12px),linear-gradient(145deg,var(--book-color),#11131d)}
+.book-art[data-style="minimal"]{background:linear-gradient(180deg,#ffffff12,transparent 50%),var(--book-color)}
+.book-art[data-style="noir"]{filter:saturate(.55);background:radial-gradient(ellipse at center,#ffffff24,transparent 50%),linear-gradient(145deg,#30303a,#090a0f)}
+.book-art .art-icon{color:var(--gold);font-size:25px}
+.book-art strong{max-width:100%;font:500 23px/1.05 Georgia,serif;overflow-wrap:anywhere}
+.book-art em{font:italic 10px Georgia,serif}
+.book-art small{margin-top:auto;font-size:8px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.book-card-body{padding:13px}
+.book-card-body h3{margin:0 0 5px;font:500 16px Georgia,serif}
+.book-card-body p{min-height:28px;margin:0;color:var(--muted);font-size:9px;line-height:1.5}
+.book-card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+
+.empty-state{padding:27px 18px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
+.empty-state h2{margin:0 0 7px;color:var(--ink);font:500 20px Georgia,serif}
+.empty-state p{max-width:400px;margin:0 auto 15px;font-size:10px;line-height:1.6}
+
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.search{max-width:360px}
+.search input{width:100%;min-height:39px;padding:0 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--panel);font-size:10px}
+
+.editor-page{width:min(100%,1150px);margin:auto;padding:22px clamp(14px,3vw,34px) 45px}
+.editor-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.editor-topline-left{display:flex;align-items:center;gap:10px}
+.editor-title{margin:0;font:500 24px Georgia,serif}
+.editor-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.editor-main,.editor-aside-card{border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.editor-main{padding:clamp(17px,3vw,27px)}
+.editor-aside{position:sticky;top:87px;display:grid;gap:12px}
+.editor-aside-card{padding:16px}
+.editor-aside-card h3{margin:7px 0;font:500 18px Georgia,serif}
+.editor-aside-card p{color:var(--muted);font-size:9px;line-height:1.6}
+.editor-section{padding:0 0 20px;margin:0 0 19px;border-bottom:1px solid var(--line)}
+.editor-section:last-child{margin-bottom:0;border-bottom:0}
+.editor-section h2{margin:0 0 14px;font:500 19px Georgia,serif}
+.editor-section > p{margin:-7px 0 14px;color:var(--muted);font-size:9px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.form-field{margin:0 0 12px}
+.form-field:last-child{margin-bottom:0}
+.title-field{font-size:12px}
+.cover-editor{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:17px;align-items:start}
+.cover-preview-wrap{position:sticky;top:90px;display:grid;justify-items:center;gap:9px}
+.cover-preview{
+  --book-color:#75404c;width:160px;aspect-ratio:2/3;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:11px;padding:17px;overflow:hidden;border:1px solid #efd29b66;border-radius:3px 8px 8px 3px;color:white;text-align:center;
+  background:radial-gradient(circle at 50% 40%,#ffffff20,transparent 38%),linear-gradient(145deg,var(--book-color),#11131d);
+  box-shadow:8px 13px 25px #0008;
+}
+.cover-preview[data-style="classic"]{background:repeating-linear-gradient(135deg,transparent 0 10px,#ffffff0b 10px 12px),linear-gradient(145deg,var(--book-color),#11131d)}
+.cover-preview[data-style="minimal"]{background:linear-gradient(180deg,#ffffff12,transparent 50%),var(--book-color)}
+.cover-preview[data-style="noir"]{filter:saturate(.55);background:radial-gradient(ellipse at center,#ffffff24,transparent 50%),linear-gradient(145deg,#30303a,#090a0f)}
+.cover-preview-icon{color:var(--gold);font-size:26px}
+.cover-preview-title{font:500 22px/1.05 Georgia,serif;overflow-wrap:anywhere}
+.cover-preview-subtitle{font:italic 10px Georgia,serif}
+.cover-preview-author{margin-top:auto;font-size:8px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.palette{display:flex;flex-wrap:wrap;gap:9px;margin:8px 0}
+.swatch{width:27px;height:27px;border:2px solid #ffffff66;border-radius:50%}
+.swatch[aria-pressed="true"]{outline:2px solid var(--gold);outline-offset:2px}
+.editor-hint{color:var(--muted);font-size:9px;line-height:1.5}
+.word-progress{height:6px;margin-top:9px;overflow:hidden;border-radius:20px;background:#0d1019}
+.word-progress span{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .3s}
+.chapter-list{display:grid;gap:8px}
+.chapter-item{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.chapter-item button:first-child{flex:1;padding:0;border:0;background:transparent;text-align:left}
+.chapter-item strong{display:block;font-size:10px}
+.chapter-item small{display:block;margin-top:4px;color:var(--muted);font-size:9px}
+.chapter-compose{margin-top:13px;padding-top:13px;border-top:1px solid var(--line)}
+.editor-actions{display:flex;flex-wrap:wrap;gap:8px}
 .editor-actions>*{flex:1}
-.editor-side{position:sticky;top:88px}
-.publish-box{padding:16px;border:1px solid #dfbc7a40;border-radius:14px;background:linear-gradient(145deg,#30271f,#211b1b)}
-.publish-box h3{margin:0 0 8px;font:500 18px Georgia,serif}
-.publish-box p{color:var(--muted);font-size:9px;line-height:1.55}
-.publish-box button{width:100%}
 
-.cover-maker{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;align-items:start;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
-.cover-preview-wrap{position:sticky;top:90px;display:grid;justify-items:center;gap:10px}
-.cover-preview{--cover-color:#812738;width:170px;aspect-ratio:2/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;overflow:hidden;border:1px solid #e6c48788;border-radius:3px 9px 9px 3px;color:#fff8ed;text-align:center;background:radial-gradient(circle at 50% 42%,#ffffff24,transparent 34%),linear-gradient(145deg,var(--cover-color),#171116);box-shadow:8px 13px 25px #0009}
-.cover-preview[data-style="classic"]{background:linear-gradient(90deg,#0004,transparent 12%),repeating-linear-gradient(135deg,transparent 0 12px,#ffffff0a 12px 14px),linear-gradient(145deg,var(--cover-color),#171116)}
-.cover-preview[data-style="minimal"]{background:linear-gradient(180deg,#ffffff0c,transparent 45%),var(--cover-color)}
-.cover-preview[data-style="noir"]{filter:saturate(.5);background:radial-gradient(ellipse at center,#ffffff1b,transparent 55%),linear-gradient(145deg,#252126,#09080b)}
-.cover-preview-icon{font-size:28px;color:var(--gold)}
-.cover-preview-title{max-width:100%;font:500 23px/1.05 Georgia,serif;overflow-wrap:anywhere}
-.cover-preview-subtitle{font:italic 11px/1.4 Georgia,serif}
-.cover-preview-author{margin-top:auto;font-size:9px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
-.cover-maker-fields{min-width:0}
-.cover-palette{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.color-choice{width:28px;height:28px;border:2px solid #ffffff55;border-radius:50%}
-.color-choice[aria-pressed="true"]{outline:2px solid var(--gold);outline-offset:2px}
-.feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
-.feature-card{padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
-.feature-card strong{display:block;margin-bottom:4px;font-size:11px}
-.feature-card span{color:var(--muted);font-size:9px;line-height:1.5}
-
-.reader-card{max-width:760px;margin:auto;padding:clamp(17px,4vw,36px);border:1px solid var(--line);border-radius:16px;background:var(--panel)}
-.reader-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:22px}
-.reader-controls button{min-height:34px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:9px}
-.reader-title{margin:0 0 20px;text-align:center;font:500 29px Georgia,serif}
+.reader{max-width:760px;margin:auto;padding:clamp(20px,5vw,42px);border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.reader-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:25px}
+.reader-nav button{min-height:34px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:9px}
+.reader h2{margin:0 0 22px;text-align:center;font:500 30px Georgia,serif}
 .reader-body{font:17px/1.9 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
-.reader-empty{color:var(--muted);text-align:center;font:14px/1.6 Georgia,serif}
-.reader-badge{margin-bottom:17px;text-align:center}
-.profile-hero{position:relative;overflow:hidden;padding:25px;border:1px solid #d9b78038;border-radius:18px;background:radial-gradient(circle at 85% 5%,#e0bb802e,transparent 30%),linear-gradient(135deg,#43303a,#261b24)}
-.profile-hero-inner{display:flex;align-items:center;gap:18px}
-.profile-avatar{width:82px;height:82px;flex:0 0 auto;display:grid;place-items:center;border:2px solid #ebcb9566;border-radius:50%;color:#fff1dc;background:linear-gradient(145deg,#ba695f,#611b2a);font:500 28px Georgia,serif}
-.profile-hero h2{margin:0 0 5px;font:500 25px Georgia,serif}.profile-hero p{margin:0;color:var(--muted);font-size:10px}
-.profile-stats{display:flex;gap:23px;margin-top:19px}.profile-stat strong{display:block;font:500 20px Georgia,serif}.profile-stat small{color:var(--muted);font-size:9px}
-.profile-form{display:grid;gap:11px;margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-.profile-form label{color:var(--muted);font-size:10px;font-weight:750}
-.profile-form input,.profile-form textarea{display:block;margin-top:6px}.profile-form textarea{min-height:83px;resize:vertical}
-.detail-card{padding:17px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}
-.detail-card h2{margin:0 0 13px;font:500 23px Georgia,serif}
-.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.detail-item small{display:block;margin-bottom:4px;color:var(--muted);font-size:8px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
-.detail-item strong{font-size:10px;overflow-wrap:anywhere}
-.detail-description{margin-top:15px;padding-top:13px;border-top:1px solid var(--line);color:var(--muted);font:13px/1.6 Georgia,serif;white-space:pre-wrap}
-.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tag{padding:5px 8px;border-radius:20px;color:var(--gold);background:#e0bb8017;font-size:9px}
-.trash-note{padding:12px 14px;margin-bottom:14px;border:1px solid #e0bb8030;border-radius:11px;color:#e9d5ae;background:#e0bb800d;font-size:10px;line-height:1.5}
-.trash-item{align-items:flex-start}.trash-item .item-copy{padding-top:3px}
-.trash-actions{display:flex;gap:5px;flex-wrap:wrap}
-.bottom-nav{display:none}
-.toast{position:fixed;z-index:30;left:50%;bottom:25px;max-width:calc(100vw - 28px);padding:11px 15px;border-radius:10px;color:white;background:#37151e;box-shadow:var(--shadow);font-size:10px;opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:.2s}
-.toast.show{opacity:1;transform:translate(-50%,0)}
 
-@media(max-width:850px){
-  .app-shell{grid-template-columns:1fr}.sidebar{display:none}.content{margin:0 auto}
-  .bottom-nav{position:fixed;z-index:10;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);height:calc(67px + env(safe-area-inset-bottom));padding:5px 4px calc(5px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#21191feF;backdrop-filter:blur(20px)}
-  .bottom-nav .nav-button{justify-content:center;gap:3px;padding:4px 0;margin:0;text-align:center;font-size:8px}
-  .bottom-nav .nav-icon{width:auto;font-size:17px}.bottom-nav .nav-count{display:none}
-  .app{padding-bottom:calc(85px + env(safe-area-inset-bottom))}
+.profile-panel{padding:23px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#282636,#1a2030)}
+.profile-header{display:flex;align-items:center;gap:15px}
+.profile-avatar{display:grid;width:67px;height:67px;place-items:center;border:1px solid #efd29b66;border-radius:50%;background:#69445a;font:500 23px Georgia,serif}
+.profile-header h2{margin:0 0 5px;font:500 24px Georgia,serif}
+.profile-header p{margin:0;color:var(--muted);font-size:10px}
+.profile-stats{display:flex;gap:24px;margin-top:18px}
+.profile-stats strong{display:block;font:500 19px Georgia,serif}
+.profile-stats small{color:var(--muted);font-size:9px}
+
+.toast{position:fixed;z-index:110;left:50%;bottom:25px;max-width:calc(100vw - 28px);padding:11px 15px;border-radius:10px;color:white;background:#302033;box-shadow:var(--shadow);font-size:10px;opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-nav{display:none}
+
+@media(max-width:900px){
+  .workspace{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .mobile-nav{position:fixed;z-index:25;right:0;bottom:0;left:0;display:grid;grid-template-columns:repeat(5,1fr);height:calc(65px + env(safe-area-inset-bottom));padding:5px 3px calc(4px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#171b27ed;backdrop-filter:blur(18px)}
+  .mobile-nav .nav-button{display:flex;flex-direction:column;justify-content:center;gap:3px;margin:0;padding:4px 0;text-align:center;font-size:8px}
+  .mobile-nav .nav-icon{width:auto;font-size:16px}.mobile-nav .nav-count{display:none}
+  .app{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .editor-page{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
 }
-@media(max-width:670px){
-  .home-grid,.editor-layout{grid-template-columns:1fr}.editor-side{position:static}
-  .published-grid{grid-template-columns:1fr}.content{padding-top:23px}
+@media(max-width:680px){
+  .dashboard-grid,.editor-layout{grid-template-columns:1fr}
+  .editor-aside{position:static;grid-template-columns:1fr 1fr}
+  .book-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cover-preview-wrap{position:static}
+  .page-heading{align-items:flex-start;flex-direction:column}
 }
-@media(max-width:600px){.cover-maker{grid-template-columns:1fr}.cover-preview-wrap{position:static}.cover-preview{width:145px}.feature-list{grid-template-columns:1fr}}
-@media(max-width:430px){
-  .editor-row{grid-template-columns:1fr}.feature-copy h3{font-size:18px}
-  .cover{width:76px;height:108px}.book-feature{gap:12px;padding:12px}
-  .item-actions{flex-direction:column}.published-card .cover{width:61px;height:87px}
-  .profile-hero-inner{align-items:flex-start}
+@media(max-width:480px){
+  .topbar{height:62px;padding-inline:13px}
+  .account-chip span:last-child{display:none}
+  .main{padding:23px 14px}
+  .form-grid,.cover-editor{grid-template-columns:1fr}
+  .book-shelf{grid-template-columns:1fr 1fr;gap:9px}
+  .book-art{min-height:155px;padding:13px}
+  .book-art strong{font-size:18px}
+  .book-card-body{padding:10px}
+  .book-card-actions .small-button{flex:1}
+  .editor-aside{grid-template-columns:1fr}
+  .cover-preview{width:140px}
+  .row-actions{flex-direction:column}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
 
-<section class="auth-screen" id="authScreen">
-  <div class="auth-hero">
-    <div class="logo"><span class="logo-mark">r</span> readster</div>
-    <div class="hero-copy">
-      <div class="kicker">YOUR PRIVATE STORY STUDIO</div>
-      <h1>Your story.<br>Your world.</h1>
-      <p>Build a library of your own. Write your novels, finish your favorites, and settle in to read them.</p>
+<div class="splash" id="splash" aria-label="Radar Books loading screen">
+  <div class="splash-inner">
+    <div class="radar-mark"><span class="radar-sweep"></span></div>
+    <h1>Radar Books</h1>
+    <p>Books On Our Radar</p>
+    <div class="splash-status">TUNING IN TO YOUR NEXT STORY</div>
+  </div>
+</div>
+
+<section class="auth-screen hidden" id="authScreen">
+  <div class="auth-brand"><span class="brand-symbol">R</span> Radar Books</div>
+  <div class="auth-intro">
+    <div class="eyebrow">BOOKS ON OUR RADAR</div>
+    <h1>Your next story<br>starts here.</h1>
+    <p>A personal home for your books. Create a manuscript, design its cover, and build your own reading shelf.</p>
+  </div>
+  <form class="auth-card" id="authForm">
+    <h2 id="authHeading">Welcome back</h2>
+    <p id="authDescription">Sign in to return to your private book studio.</p>
+    <div class="auth-tabs">
+      <button class="auth-tab active" type="button" data-mode="login">Log in</button>
+      <button class="auth-tab" type="button" data-mode="signup">Sign up</button>
     </div>
-  </div>
-  <div class="auth-body">
-    <form class="auth-card" id="authForm">
-      <h2 id="authHeading">Welcome back</h2>
-      <p id="authDescription">Sign in to return to your writing studio.</p>
-      <div class="auth-tabs">
-        <button class="auth-tab active" type="button" data-mode="login">Log in</button>
-        <button class="auth-tab" type="button" data-mode="signup">Sign up</button>
-      </div>
-      <label class="field hidden" id="nameField"><span>Your name</span><input id="authName" autocomplete="name" placeholder="How should we greet you?"></label>
-      <label class="field"><span>Email address</span><input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
-      <label class="field"><span>Password</span><input id="authPassword" type="password" required minlength="4" autocomplete="current-password" placeholder="At least 4 characters"></label>
-      <button class="auth-submit" id="authSubmit" type="submit">Log in</button>
-      <p class="privacy-note">Your books stay saved in this browser.</p>
-    </form>
-  </div>
+    <label class="field hidden" id="nameField"><span>Your name</span><input id="authName" autocomplete="name" placeholder="How should we greet you?"></label>
+    <label class="field"><span>Email address</span><input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+    <label class="field"><span>Password</span><input id="authPassword" type="password" required minlength="4" autocomplete="current-password" placeholder="At least 4 characters"></label>
+    <button class="primary full" id="authSubmit" type="submit">Log in</button>
+    <p class="privacy">Your books are stored in this browser on this device.</p>
+  </form>
 </section>
 
 <div class="app hidden" id="app">
   <header class="topbar">
-    <div class="brand"><span class="brand-mark">r</span> readster</div>
+    <div class="wordmark"><span class="brand-symbol">R</span><div>Radar Books<small>Books On Our Radar</small></div></div>
     <div class="top-actions">
-      <button class="round-button" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">☼</button>
-      <button class="round-button" id="logoutButton" aria-label="Log out" title="Log out">↗</button>
+      <button class="icon-button" id="newBookTop" aria-label="Create a book" title="Create a book">＋</button>
+      <button class="icon-button" id="logoutButton" aria-label="Log out" title="Log out">↗</button>
+      <div class="account-chip"><span class="account-avatar" id="topAvatar">W</span><span id="topName">Writer</span></div>
     </div>
   </header>
 
-  <div class="app-shell">
+  <div class="workspace">
     <aside class="sidebar">
-      <div class="side-label">YOUR SPACE</div>
+      <div class="side-caption">Your library</div>
       <button class="nav-button active" data-page="home"><span class="nav-icon">⌂</span>Overview</button>
-      <button class="nav-button" data-page="write"><span class="nav-icon">✎</span>Novel studio</button>
-      <button class="nav-button" data-page="library"><span class="nav-icon">▤</span>My novels</button>
-      <button class="nav-button" data-page="published"><span class="nav-icon">✦</span>Published<span class="nav-count" id="publishedNavCount">0</span></button>
-      <button class="nav-button" data-page="trash"><span class="nav-icon">♲</span>Recently deleted<span class="nav-count" id="trashNavCount">0</span></button>
-      <button class="nav-button" data-page="profile"><span class="nav-icon">◉</span>Profile</button>
-      <div class="sidebar-note">Your writing is private and stored in this browser. Published books are only visible in your own Readster account.</div>
+      <button class="nav-button" data-page="library"><span class="nav-icon">▤</span>All books<span class="nav-count" id="bookNavCount">0</span></button>
+      <button class="nav-button" data-page="finished"><span class="nav-icon">✦</span>Finished books<span class="nav-count" id="finishedNavCount">0</span></button>
+      <button class="nav-button" data-page="profile"><span class="nav-icon">◉</span>Author profile</button>
+      <div class="sidebar-footer"><strong style="color:var(--gold)">Private by design</strong><br>Your books live in this browser. The finished collection is not distributed or posted online.</div>
     </aside>
 
-    <main class="content">
+    <main class="main">
       <section class="page active" id="page-home">
-        <div class="greeting">
-          <div class="eyebrow">YOUR PRIVATE STORY STUDIO</div>
-          <h1>Welcome back,<br><span id="welcomeName">Writer</span>.</h1>
-          <p>Your next favorite story is the one you create.</p>
-        </div>
-        <section class="hero-panel">
-          <div class="eyebrow">MAKE SOMETHING THAT LASTS</div>
-          <h2>A whole world begins with one page.</h2>
-          <p>Give your story a home, build it chapter by chapter, and move it to your finished collection when it’s ready.</p>
+        <section class="welcome-hero">
+          <div class="eyebrow">BOOKS ON OUR RADAR</div>
+          <h1>A great story deserves<br>a place of its own.</h1>
+          <p>Create a book, write chapter by chapter, and make a cover that feels like your world. Your library is yours to shape.</p>
           <div class="hero-actions">
-            <button class="gold-button" data-new-novel>＋ Create a novel</button>
-            <button class="secondary-button" data-go="published">Browse published books</button>
+            <button class="primary" data-new-book>＋ Create a book</button>
+            <button class="secondary" data-go="library">Explore my library</button>
           </div>
         </section>
-        <div class="home-grid">
+        <div class="dashboard-grid">
           <section>
-            <div class="section-head"><h2>Pick up where you left off</h2><button class="subtle-button" data-go="library">All novels →</button></div>
-            <div id="recentNovelArea"></div>
+            <div class="section-title"><h2>Recently updated</h2><button class="text-link" data-go="library">View all →</button></div>
+            <div id="recentBooks"></div>
           </section>
           <section>
-            <div class="section-head"><h2>Your studio</h2></div>
+            <div class="section-title"><h2>Your reading desk</h2></div>
             <div class="panel">
-              <div class="stat-row"><span>Novels</span><strong id="homeNovelCount">0</strong></div>
-              <div class="stat-row"><span>Chapters written</span><strong id="homeChapterCount">0</strong></div>
-              <div class="stat-row"><span>Words created</span><strong id="homeWordCount">0</strong></div>
-              <div class="stat-row"><span>Finished books</span><strong id="homeFinishedCount">0</strong></div>
+              <div class="stat-line"><span>Books</span><strong id="statBooks">0</strong></div>
+              <div class="stat-line"><span>Chapters</span><strong id="statChapters">0</strong></div>
+              <div class="stat-line"><span>Words written</span><strong id="statWords">0</strong></div>
+              <div class="stat-line"><span>Finished editions</span><strong id="statFinished">0</strong></div>
             </div>
             <div style="height:18px"></div>
-            <div class="section-head"><h2>Recently edited</h2></div>
-            <div class="novel-list" id="homeNovelList"></div>
+            <div class="section-title"><h2>Quick picks</h2></div>
+            <div class="chapter-list" id="quickBooks"></div>
           </section>
         </div>
-      </section>
-
-      <section class="page" id="page-write">
-        <div class="greeting">
-          <div class="eyebrow">THE NOVEL STUDIO</div>
-          <h1 id="editorHeading">Create a novel.</h1>
-          <p id="editorSubtitle">Shape the details of your book, then write it one chapter at a time.</p>
-        </div>
-        <div class="editor-layout">
-          <div class="editor-card">
-            <div id="novelDetails">
-              <div class="eyebrow">01 — BOOK IDENTITY</div>
-              <label class="field-label" for="novelTitle">Title</label>
-              <input class="editor-input" id="novelTitle" maxlength="100" placeholder="Your novel’s title">
-
-              <label class="field-label" for="novelSubtitle">Subtitle <span>(optional)</span></label>
-              <input class="editor-input" id="novelSubtitle" maxlength="120" placeholder="A subtitle or series name">
-
-              <div class="editor-row">
-                <div><label class="field-label" for="novelAuthor">Author / pen name</label><input class="editor-input" id="novelAuthor" maxlength="60" placeholder="Author name"></div>
-                <div><label class="field-label" for="novelGenre">Genre</label>
-                  <select class="editor-input" id="novelGenre">
-                    <option value="">Choose genre</option><option>Fantasy</option><option>Romance</option><option>Mystery</option>
-                    <option>Science fiction</option><option>Thriller</option><option>Horror</option><option>Adventure</option>
-                    <option>Historical fiction</option><option>Contemporary</option><option>Literary fiction</option><option>Other</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="editor-row">
-                <div><label class="field-label" for="novelMood">Story mood</label>
-                  <select class="editor-input" id="novelMood">
-                    <option value="">Choose mood</option><option>Hopeful</option><option>Cozy</option><option>Dark</option>
-                    <option>Funny</option><option>Romantic</option><option>Suspenseful</option><option>Bittersweet</option><option>Epic</option>
-                  </select>
-                </div>
-                <div><label class="field-label" for="novelRating">Age rating</label>
-                  <select class="editor-input" id="novelRating">
-                    <option value="">Choose rating</option><option>All ages</option><option>13+</option><option>16+</option><option>18+</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="editor-row">
-                <div><label class="field-label" for="novelLanguage">Language</label><input class="editor-input" id="novelLanguage" maxlength="40" placeholder="English"></div>
-                <div><label class="field-label" for="novelAudience">Intended audience</label><input class="editor-input" id="novelAudience" maxlength="80" placeholder="Young adult, adult…"></div>
-              </div>
-
-              <label class="field-label" for="novelTags">Tags <span>(comma-separated)</span></label>
-              <input class="editor-input" id="novelTags" maxlength="200" placeholder="Found family, magic, slow burn">
-
-              <div class="eyebrow" style="margin-top:23px">02 — BOOK EXTRAS</div>
-              <div class="editor-row">
-                <div><label class="field-label" for="novelSeries">Series name</label><input class="editor-input" id="novelSeries" maxlength="100" placeholder="Series name, if applicable"></div>
-                <div><label class="field-label" for="novelBookNumber">Book number</label><input class="editor-input" id="novelBookNumber" type="number" min="1" max="99" placeholder="1"></div>
-              </div>
-              <div class="editor-row">
-                <div><label class="field-label" for="novelEdition">Edition</label><input class="editor-input" id="novelEdition" maxlength="60" placeholder="First edition"></div>
-                <div><label class="field-label" for="novelTargetWords">Target word count</label><input class="editor-input" id="novelTargetWords" type="number" min="0" max="1000000" placeholder="80000"></div>
-              </div>
-              <label class="field-label" for="novelDedication">Dedication <span>(optional)</span></label>
-              <input class="editor-input" id="novelDedication" maxlength="250" placeholder="For the people who kept believing…">
-              <label class="field-label" for="novelContentNotes">Content notes <span>(optional)</span></label>
-              <input class="editor-input" id="novelContentNotes" maxlength="300" placeholder="Themes or content readers should know about">
-
-              <div class="eyebrow" style="margin-top:23px">03 — COVER MAKER</div>
-              <div class="cover-maker">
-                <div class="cover-maker-fields">
-                  <label class="field-label" for="coverStyle">Cover style</label>
-                  <select class="editor-input" id="coverStyle">
-                    <option value="ornate">Ornate</option>
-                    <option value="classic">Classic</option>
-                    <option value="minimal">Minimal</option>
-                    <option value="noir">Noir</option>
-                  </select>
-                  <label class="field-label" for="coverIcon">Cover symbol</label>
-                  <select class="editor-input" id="coverIcon">
-                    <option>✦</option><option>☾</option><option>❧</option><option>♛</option>
-                    <option>⚔</option><option>❋</option><option>♜</option><option>∞</option>
-                  </select>
-                  <label class="field-label">Cover color</label>
-                  <div class="cover-palette" id="coverPalette">
-                    <button type="button" class="color-choice" style="background:#812738" data-color="#812738" aria-label="Wine red" aria-pressed="true"></button>
-                    <button type="button" class="color-choice" style="background:#263d59" data-color="#263d59" aria-label="Midnight blue" aria-pressed="false"></button>
-                    <button type="button" class="color-choice" style="background:#31513e" data-color="#31513e" aria-label="Forest green" aria-pressed="false"></button>
-                    <button type="button" class="color-choice" style="background:#77552c" data-color="#77552c" aria-label="Antique gold" aria-pressed="false"></button>
-                    <button type="button" class="color-choice" style="background:#583d67" data-color="#583d67" aria-label="Amethyst" aria-pressed="false"></button>
-                    <button type="button" class="color-choice" style="background:#35494c" data-color="#35494c" aria-label="Teal" aria-pressed="false"></button>
-                  </div>
-                  <p class="editor-help">Your cover is a design preview saved with this novel. It is not an exported print-ready cover file.</p>
-                </div>
-                <div class="cover-preview-wrap">
-                  <div class="cover-preview" id="coverPreview" data-style="ornate">
-                    <div class="cover-preview-icon" id="coverPreviewIcon">✦</div>
-                    <div class="cover-preview-title" id="coverPreviewTitle">Your title</div>
-                    <div class="cover-preview-subtitle" id="coverPreviewSubtitle"></div>
-                    <div class="cover-preview-author" id="coverPreviewAuthor">Author name</div>
-                  </div>
-                  <span class="badge">LIVE COVER PREVIEW</span>
-                </div>
-              </div>
-
-              <div class="eyebrow" style="margin-top:23px">04 — THE STORY</div>
-              <label class="field-label" for="novelDescription">Synopsis</label>
-              <textarea class="editor-textarea" id="novelDescription" maxlength="2000" placeholder="Introduce the characters, the world, and what is at stake…"></textarea>
-
-              <label class="field-label" for="novelNotes">Private planning notes</label>
-              <textarea class="editor-textarea" id="novelNotes" maxlength="1500" style="min-height:95px" placeholder="Plot reminders, character notes, or ideas only you can see…"></textarea>
-
-              <button class="primary-button" id="saveNovelDetails" type="button" style="width:100%;margin-top:15px">Save book details & start writing →</button>
-            </div>
-
-            <div id="chapterWorkspace" class="hidden">
-              <div class="chapter-heading-row">
-                <div><div class="eyebrow">YOUR MANUSCRIPT</div><h2 id="workspaceNovelTitle"></h2></div>
-                <button class="gold-button" id="addChapter" type="button" aria-label="Add chapter">＋ Chapter</button>
-              </div>
-              <div class="editor-actions" style="margin:0 0 14px">
-                <button class="secondary-button" id="editBookDetails" type="button">Edit book details</button>
-                <button class="secondary-button" id="openReader" type="button">Preview book</button>
-              </div>
-              <div class="feature-list" id="novelFeatureList"></div>
-              <div class="novel-list" id="chapterList"></div>
-              <div class="chapter-editor hidden" id="chapterEditor">
-                <div class="eyebrow">CHAPTER EDITOR</div>
-                <label class="field-label" for="chapterTitle">Chapter title <span>(optional)</span></label>
-                <input class="editor-input" id="chapterTitle" maxlength="100" placeholder="Chapter title">
-                <label class="field-label" for="chapterBody">Manuscript</label>
-                <div class="editor-toolbar">
-                  <button class="tool-button" type="button" data-wrap="**"><b>Bold</b></button>
-                  <button class="tool-button" type="button" data-wrap="*"><i>Italic</i></button>
-                  <button class="tool-button" type="button" id="insertDivider">✦ Scene break</button>
-                </div>
-                <textarea class="editor-textarea" id="chapterBody" style="min-height:270px" placeholder="Start writing your chapter…"></textarea>
-                <div class="editor-meta"><span id="wordCount">0 words</span><span id="saveIndicator">Ready</span></div>
-                <div class="editor-actions">
-                  <button class="secondary-button" id="cancelChapter" type="button">Close editor</button>
-                  <button class="primary-button" id="saveChapter" type="button">Save chapter</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <aside class="editor-side hidden" id="editorSide">
-            <div class="publish-box">
-              <div class="eyebrow">YOUR FINISH LINE</div>
-              <h3>Ready to call it done?</h3>
-              <p>Finish your novel to add it to the Published screen and read your complete book from cover to cover. This only publishes it within this private browser-based app.</p>
-              <button class="gold-button" id="finishNovel" type="button">✦ Finish & publish</button>
-            </div>
-            <div class="panel" style="margin-top:12px">
-              <div class="eyebrow">WRITING TIP</div>
-              <p style="color:var(--muted);font-size:10px;line-height:1.6">You can save chapters as you go. Your manuscript stays on this device, and you can return to it any time.</p>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <section class="page" id="page-reader">
-        <div class="greeting">
-          <div class="eyebrow" id="readerEyebrow">YOUR READING ROOM</div>
-          <h1 id="readerBookTitle">Your book.</h1>
-          <p id="readerBookAuthor"></p>
-        </div>
-        <article class="reader-card">
-          <div class="reader-badge hidden" id="readerBadge"><span class="badge">✦ COMPLETE EDITION</span></div>
-          <div class="reader-controls">
-            <button id="previousChapter" type="button">← Previous</button>
-            <span id="readerChapterLabel" class="eyebrow">Chapter</span>
-            <button id="nextChapter" type="button">Next →</button>
-          </div>
-          <h2 class="reader-title" id="readerChapterTitle"></h2>
-          <article class="reader-body" id="readerBody"></article>
-          <p class="reader-empty hidden" id="readerEmpty">This book has no chapters yet.</p>
-          <div class="editor-actions" style="margin-top:24px">
-            <button class="secondary-button" id="readerBack" type="button">Back to studio</button>
-            <button class="primary-button" id="readerBookInfo" type="button">Book details</button>
-          </div>
-        </article>
       </section>
 
       <section class="page" id="page-library">
-        <div class="greeting"><div class="eyebrow">YOUR MANUSCRIPTS</div><h1>My novels.</h1><p>Every story in progress and every book you’ve finished.</p></div>
-        <input class="editor-input" id="librarySearch" type="search" placeholder="Search titles, authors, tags, synopsis…" aria-label="Search your novels" style="margin-bottom:15px">
-        <div class="section-head"><h2>All novels</h2><button class="subtle-button" data-new-novel>＋ New novel</button></div>
-        <div class="novel-list" id="libraryList"></div>
-      </section>
-
-      <section class="page" id="page-published">
-        <div class="published-banner">
-          <div class="eyebrow">YOUR COMPLETED COLLECTION</div>
-          <h2>Published books.</h2>
-          <p>Finished novels live here as complete reading editions. “Published” means added to your personal Readster collection on this device—not posted publicly online.</p>
+        <div class="page-heading">
+          <div><div class="eyebrow">YOUR PRIVATE COLLECTION</div><h1>All books.</h1><p>Every manuscript on your radar, from first draft to finished edition.</p></div>
+          <div class="heading-actions"><button class="primary" data-new-book>＋ New book</button></div>
         </div>
-        <div class="section-head" style="margin-top:22px"><h2>Ready to read</h2><span class="badge" id="publishedCount">0 BOOKS</span></div>
-        <div class="published-grid" id="publishedList"></div>
+        <div class="toolbar">
+          <div class="search"><input id="bookSearch" type="search" placeholder="Search titles, authors, genres…" aria-label="Search books"></div>
+          <span class="eyebrow" id="libraryCount">0 BOOKS</span>
+        </div>
+        <div class="book-shelf" id="bookShelf"></div>
       </section>
 
-      <section class="page" id="page-trash">
-        <div class="greeting"><div class="eyebrow">RECOVERY ROOM</div><h1>Recently deleted.</h1><p>Deleted novels stay here for 32 days, so you can restore them before they’re permanently removed.</p></div>
-        <div class="trash-note">♲ Novels are permanently erased after 32 days. Restoring a novel returns its chapters and book details to My novels.</div>
-        <div class="section-head"><h2>Recoverable novels</h2><span class="badge" id="trashCount">0 ITEMS</span></div>
-        <div class="trash-list" id="trashList"></div>
+      <section class="page" id="page-finished">
+        <div class="page-heading">
+          <div><div class="eyebrow">THE FINISHED SHELF</div><h1>Finished books.</h1><p>Your completed books, ready to read in your personal Radar Books library.</p></div>
+        </div>
+        <div class="book-shelf" id="finishedShelf"></div>
       </section>
 
       <section class="page" id="page-profile">
-        <div class="greeting"><div class="eyebrow">YOUR AUTHOR SPACE</div><h1>Profile.</h1><p>Your personal corner of the writing studio.</p></div>
-        <div class="profile-hero">
-          <div class="profile-hero-inner">
-            <div class="profile-avatar" id="profileAvatar">W</div>
-            <div><h2 id="profileDisplayName">Writer</h2><p id="profileEmail"></p><p id="profileBio" style="margin-top:9px;max-width:470px;line-height:1.55"></p></div>
-          </div>
+        <div class="page-heading">
+          <div><div class="eyebrow">AUTHOR SPACE</div><h1>Your profile.</h1><p>A little information about the person behind the stories.</p></div>
+        </div>
+        <div class="profile-panel">
+          <div class="profile-header"><div class="profile-avatar" id="profileAvatar">W</div><div><h2 id="profileName">Writer</h2><p id="profileEmail"></p><p id="profileBio" style="margin-top:8px;max-width:500px;line-height:1.55"></p></div></div>
           <div class="profile-stats">
-            <div class="profile-stat"><strong id="profileNovelCount">0</strong><small>Novels</small></div>
-            <div class="profile-stat"><strong id="profilePublishedCount">0</strong><small>Finished</small></div>
-            <div class="profile-stat"><strong id="profileWordCount">0</strong><small>Words written</small></div>
+            <div><strong id="profileBooks">0</strong><small>Books</small></div>
+            <div><strong id="profileFinished">0</strong><small>Finished</small></div>
+            <div><strong id="profileWords">0</strong><small>Words</small></div>
           </div>
         </div>
-        <div class="section-head" style="margin-top:24px"><h2>Edit your profile</h2></div>
-        <form class="profile-form" id="profileForm">
-          <label>Display name<input id="profileNameInput" maxlength="50" placeholder="Your name"></label>
-          <label>About you<textarea id="profileBioInput" maxlength="240" placeholder="Tell yourself a little about your writing…"></textarea></label>
-          <button class="primary-button" type="submit">Save profile</button>
+        <div class="section-title" style="margin-top:22px"><h2>Edit profile</h2></div>
+        <form id="profileForm" class="panel">
+          <label class="field"><span>Display name</span><input class="input" id="profileNameInput" maxlength="50" placeholder="Your name"></label>
+          <label class="field"><span>Author bio</span><textarea class="textarea" id="profileBioInput" maxlength="240" placeholder="A few words about your writing…"></textarea></label>
+          <button class="primary" type="submit">Save profile</button>
         </form>
-        <div class="section-head" style="margin-top:24px"><h2>Your latest novels</h2><button class="subtle-button" data-go="library">View all →</button></div>
-        <div class="novel-list" id="profileNovelList"></div>
       </section>
 
-      <section class="page" id="page-bookinfo">
-        <div class="greeting"><div class="eyebrow">BOOK ARCHIVE</div><h1 id="infoPageTitle">Book details.</h1><p>Details and notes for this novel.</p></div>
-        <div id="bookInfoCard"></div>
-        <div class="editor-actions">
-          <button class="secondary-button" id="infoBack" type="button">Back to novel</button>
-          <button class="primary-button" id="infoEdit" type="button">Edit book details</button>
-          <button class="gold-button" id="infoRead" type="button">Read book</button>
-        </div>
+      <section class="page" id="page-reader">
+        <div class="page-heading"><div><div class="eyebrow">YOUR READING ROOM</div><h1 id="readerBookTitle">Book title</h1><p id="readerAuthor"></p></div><button class="secondary" data-go="library">Back to library</button></div>
+        <article class="reader">
+          <div class="reader-nav"><button id="prevChapter">← Previous</button><span class="eyebrow" id="readerProgress">CHAPTER</span><button id="nextChapter">Next →</button></div>
+          <h2 id="readerChapterTitle"></h2>
+          <div class="reader-body" id="readerBody"></div>
+          <p class="empty-state hidden" id="readerEmpty">This book has no chapters yet.</p>
+        </article>
       </section>
     </main>
   </div>
 
-  <nav class="bottom-nav" aria-label="Main navigation">
+  <nav class="mobile-nav" aria-label="Main navigation">
     <button class="nav-button active" data-page="home"><span class="nav-icon">⌂</span>Home</button>
-    <button class="nav-button" data-page="write"><span class="nav-icon">✎</span>Write</button>
-    <button class="nav-button" data-page="published"><span class="nav-icon">✦</span>Published</button>
-    <button class="nav-button" data-page="trash"><span class="nav-icon">♲</span>Trash</button>
+    <button class="nav-button" data-page="library"><span class="nav-icon">▤</span>Books</button>
+    <button class="nav-button" data-page="finished"><span class="nav-icon">✦</span>Finished</button>
     <button class="nav-button" data-page="profile"><span class="nav-icon">◉</span>Profile</button>
+    <button class="nav-button" data-new-book><span class="nav-icon">＋</span>New book</button>
   </nav>
 </div>
+
+<section class="editor-page hidden" id="editorPage">
+  <div class="editor-topline">
+    <div class="editor-topline-left">
+      <button class="icon-button" id="editorBack" aria-label="Back to library">←</button>
+      <div><div class="eyebrow">RADAR BOOKS · BOOK STUDIO</div><h1 class="editor-title" id="editorPageTitle">New book</h1></div>
+    </div>
+    <div class="heading-actions">
+      <button class="secondary" id="duplicateEditor">Duplicate book</button>
+      <button class="primary" id="saveBook">Save book</button>
+    </div>
+  </div>
+
+  <div class="editor-layout">
+    <div class="editor-main">
+      <section class="editor-section">
+        <h2>Book identity</h2>
+        <div class="form-field"><label class="field-label" for="bookTitle">Title</label><input class="input title-field" id="bookTitle" maxlength="100" placeholder="Give your story a name"></div>
+        <div class="form-field"><label class="field-label" for="bookSubtitle">Subtitle</label><input class="input" id="bookSubtitle" maxlength="120" placeholder="Subtitle or series tagline"></div>
+        <div class="form-grid">
+          <div class="form-field"><label class="field-label" for="bookAuthor">Author / pen name</label><input class="input" id="bookAuthor" maxlength="60" placeholder="Author name"></div>
+          <div class="form-field"><label class="field-label" for="bookGenre">Genre</label>
+            <select class="select" id="bookGenre"><option value="">Choose genre</option><option>Fantasy</option><option>Romance</option><option>Mystery</option><option>Science fiction</option><option>Thriller</option><option>Horror</option><option>Adventure</option><option>Historical fiction</option><option>Contemporary</option><option>Literary fiction</option><option>Other</option></select>
+          </div>
+          <div class="form-field"><label class="field-label" for="bookMood">Mood</label>
+            <select class="select" id="bookMood"><option value="">Choose mood</option><option>Hopeful</option><option>Cozy</option><option>Dark</option><option>Funny</option><option>Romantic</option><option>Suspenseful</option><option>Bittersweet</option><option>Epic</option></select>
+          </div>
+          <div class="form-field"><label class="field-label" for="bookRating">Age rating</label>
+            <select class="select" id="bookRating"><option value="">Choose rating</option><option>All ages</option><option>13+</option><option>16+</option><option>18+</option></select>
+          </div>
+        </div>
+      </section>
+
+      <section class="editor-section">
+        <h2>Series & edition</h2>
+        <div class="form-grid">
+          <div class="form-field"><label class="field-label" for="bookSeries">Series name</label><input class="input" id="bookSeries" maxlength="100" placeholder="Optional series title"></div>
+          <div class="form-field"><label class="field-label" for="bookNumber">Book number</label><input class="input" id="bookNumber" type="number" min="1" max="99" placeholder="1"></div>
+          <div class="form-field"><label class="field-label" for="bookEdition">Edition</label><input class="input" id="bookEdition" maxlength="60" placeholder="First edition"></div>
+          <div class="form-field"><label class="field-label" for="bookTarget">Word count goal</label><input class="input" id="bookTarget" type="number" min="0" max="1000000" placeholder="80000"></div>
+          <div class="form-field"><label class="field-label" for="bookLanguage">Language</label><input class="input" id="bookLanguage" maxlength="40" placeholder="English"></div>
+          <div class="form-field"><label class="field-label" for="bookAudience">Audience</label><input class="input" id="bookAudience" maxlength="80" placeholder="Young adult, adult…"></div>
+        </div>
+        <div class="form-field"><label class="field-label" for="bookTags">Tags</label><input class="input" id="bookTags" maxlength="200" placeholder="Found family, magic, slow burn"></div>
+        <div class="form-field"><label class="field-label" for="bookDedication">Dedication</label><input class="input" id="bookDedication" maxlength="250" placeholder="For everyone who kept believing…"></div>
+        <div class="form-field"><label class="field-label" for="bookContentNotes">Content notes</label><input class="input" id="bookContentNotes" maxlength="300" placeholder="Optional reader notes"></div>
+      </section>
+
+      <section class="editor-section">
+        <h2>Design your cover</h2>
+        <p>Build a personalized cover preview for your book.</p>
+        <div class="cover-editor">
+          <div>
+            <div class="form-grid">
+              <div class="form-field"><label class="field-label" for="coverStyle">Art direction</label><select class="select" id="coverStyle"><option value="ornate">Cinematic</option><option value="classic">Classic</option><option value="minimal">Minimal</option><option value="noir">Noir</option></select></div>
+              <div class="form-field"><label class="field-label" for="coverIcon">Cover symbol</label><select class="select" id="coverIcon"><option>✦</option><option>☾</option><option>❧</option><option>♛</option><option>⚔</option><option>❋</option><option>♜</option><option>∞</option></select></div>
+            </div>
+            <label class="field-label">Palette</label>
+            <div class="palette" id="palette">
+              <button type="button" class="swatch" style="background:#75404c" data-color="#75404c" aria-label="Burgundy" aria-pressed="true"></button>
+              <button type="button" class="swatch" style="background:#304d70" data-color="#304d70" aria-label="Ocean blue" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="background:#365642" data-color="#365642" aria-label="Forest" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="background:#866334" data-color="#866334" aria-label="Amber" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="background:#614779" data-color="#614779" aria-label="Violet" aria-pressed="false"></button>
+              <button type="button" class="swatch" style="background:#465963" data-color="#465963" aria-label="Slate" aria-pressed="false"></button>
+            </div>
+            <p class="editor-hint">This is an in-app design preview, not a print-ready or downloadable book cover.</p>
+          </div>
+          <div class="cover-preview-wrap">
+            <div class="cover-preview" id="coverPreview" data-style="ornate">
+              <div class="cover-preview-icon" id="previewIcon">✦</div>
+              <div class="cover-preview-title" id="previewTitle">Untitled story</div>
+              <div class="cover-preview-subtitle" id="previewSubtitle"></div>
+              <div class="cover-preview-author" id="previewAuthor">Author name</div>
+            </div>
+            <span class="eyebrow">LIVE COVER PREVIEW</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="editor-section">
+        <h2>Story overview</h2>
+        <div class="form-field"><label class="field-label" for="bookSynopsis">Synopsis</label><textarea class="textarea" id="bookSynopsis" maxlength="2000" placeholder="Introduce the world, characters, and what is at stake…"></textarea></div>
+        <div class="form-field"><label class="field-label" for="bookNotes">Private planning notes</label><textarea class="textarea" id="bookNotes" maxlength="1500" placeholder="Plot notes and ideas visible only to you…"></textarea></div>
+      </section>
+
+      <section class="editor-section">
+        <div class="section-title"><h2>Manuscript chapters</h2><button class="secondary" id="addChapter">＋ Add chapter</button></div>
+        <div class="chapter-list" id="chapterList"></div>
+        <div class="chapter-compose hidden" id="chapterCompose">
+          <div class="form-field"><label class="field-label" for="chapterTitle">Chapter title</label><input class="input" id="chapterTitle" maxlength="100" placeholder="Chapter title"></div>
+          <div class="form-field"><label class="field-label" for="chapterBody">Chapter text</label><textarea class="textarea" id="chapterBody" style="min-height:230px" placeholder="Write your story…"></textarea></div>
+          <div class="editor-actions"><button class="secondary" id="cancelChapter">Cancel</button><button class="primary" id="saveChapter">Save chapter</button></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="editor-aside">
+      <div class="editor-aside-card">
+        <div class="eyebrow">BOOK STATUS</div>
+        <h3 id="bookStatusTitle">Draft in progress</h3>
+        <p>Make progress at your own pace. Finishing adds this book to your personal Finished Books shelf inside this browser.</p>
+        <button class="primary full" id="finishBook">✦ Finish book</button>
+      </div>
+      <div class="editor-aside-card">
+        <div class="eyebrow">WORD GOAL</div>
+        <h3><span id="goalWords">0</span><span style="color:var(--muted);font-size:12px"> / <span id="goalTarget">No goal</span></span></h3>
+        <div class="word-progress"><span id="goalProgress"></span></div>
+        <p id="goalMessage">Set a word count goal in the book details.</p>
+      </div>
+      <div class="editor-aside-card">
+        <div class="eyebrow">YOUR BOOK</div>
+        <h3 id="asideTitle">Untitled story</h3>
+        <p id="asideMeta">Your cover, chapters, and details are saved in this browser.</p>
+        <button class="secondary full" id="duplicateAside">Duplicate this book</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const TRASH_DAYS=32;
-const TRASH_MS=TRASH_DAYS*24*60*60*1000;
+const CURRENT_KEY="radar_current_account";
+const ACCOUNTS_KEY="radar_accounts";
 const readJSON=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
-let account=readJSON("readster_current_account",null);
-let novels=[],trash=[],activeNovelId="",activeChapterId="",readerChapterIndex=0,readerMode="normal",autosaveTimer;
-let editNovelId="";
+let account=readJSON(CURRENT_KEY,null),books=[],currentBookId="",editingBookId="",readerBookId="",readerIndex=0,chapterEditingId="";
 
-function showToast(message){
+function toast(message){
   const el=document.getElementById("toast");el.textContent=message;el.classList.add("show");
-  clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.remove("show"),2400);
+  clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2400);
 }
-function accountKey(suffix){return`readster:${account.email.toLowerCase()}:${suffix}`}
-function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function wordTotal(text){const v=(text||"").trim();return v?v.split(/\s+/).length:0}
-function activeNovel(){return novels.find(n=>n.id===activeNovelId)||null}
-function loadAccountData(){
-  if(!account)return;
-  novels=readJSON(accountKey("novels"),[]).map(n=>({...n,chapters:Array.isArray(n.chapters)?n.chapters:[],tags:Array.isArray(n.tags)?n.tags:[],finished:Boolean(n.finished)}));
-  trash=readJSON(accountKey("trash"),[]).filter(item=>item.deletedAt&&Date.now()-item.deletedAt<TRASH_MS);
-  activeNovelId=localStorage.getItem(accountKey("active"))||"";
-  if(!novels.some(n=>n.id===activeNovelId))activeNovelId=novels[0]?.id||"";
-  persistNovels();persistTrash();
+function esc(value=""){
+  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-function persistNovels(){if(!account)return;localStorage.setItem(accountKey("novels"),JSON.stringify(novels));localStorage.setItem(accountKey("active"),activeNovelId)}
-function persistTrash(){if(account)localStorage.setItem(accountKey("trash"),JSON.stringify(trash))}
-function saveAccount(){
-  localStorage.setItem("readster_current_account",JSON.stringify(account));
-  const accounts=readJSON("readster_accounts",{});
-  if(accounts[account.email]){accounts[account.email].name=account.name;accounts[account.email].bio=account.bio||"";localStorage.setItem("readster_accounts",JSON.stringify(accounts))}
+function words(text=""){const trimmed=String(text).trim();return trimmed?trimmed.split(/\s+/).length:0}
+function storageKey(){return account?`radar:${account.email.toLowerCase()}:books`:""}
+function persist(){if(account)localStorage.setItem(storageKey(),JSON.stringify(books))}
+function currentBook(){return books.find(book=>book.id===currentBookId)||null}
+function bookWords(book){return(book.chapters||[]).reduce((sum,ch)=>sum+words(ch.body),0)}
+function initials(value="Writer"){return value.trim().split(/\s+/).map(part=>part[0]).join("").slice(0,2).toUpperCase()||"W"}
+
+function bookCover(book){
+  const color=esc(book.coverColor||"#75404c"),style=esc(book.coverStyle||"ornate"),icon=esc(book.coverIcon||"✦");
+  return `<div class="book-art" data-style="${style}" style="--book-color:${color}"><span class="art-icon">${icon}</span><strong>${esc(book.title||"Untitled story")}</strong>${book.subtitle?`<em>${esc(book.subtitle)}</em>`:""}<small>${esc(book.author||"Author name")}</small></div>`;
 }
-function searchText(n){return[n.title,n.subtitle,n.author,n.genre,n.mood,n.rating,n.language,n.audience,n.description,n.series,...(n.tags||[]),...(n.chapters||[]).map(c=>`${c.title} ${c.body}`)].join(" ").toLowerCase()}
-function coverHTML(n,mini=false){
-  const bg=n.coverColor||"#812738";
-  if(mini)return `<div class="mini-cover" style="background:linear-gradient(145deg,${escapeHTML(bg)},#171116)">${escapeHTML(n.title)}</div>`;
-  return `<div class="cover" style="background:repeating-linear-gradient(135deg,transparent 0 9px,#ffffff08 9px 11px),linear-gradient(145deg,${escapeHTML(bg)},#171116)"><small>${escapeHTML(n.coverIcon||"✦")} ❧ ${escapeHTML(n.coverIcon||"✦")}</small><strong>${escapeHTML(n.title)}</strong><em>${escapeHTML(n.author||"Your novel")}</em></div>`;
+function bookMini(book){
+  return `<div class="book-mini" style="--book-color:${esc(book.coverColor||"#75404c")}">${esc(book.title||"Untitled")}</div>`;
 }
-function updateCounts(){
-  const wordCount=novels.reduce((sum,n)=>sum+n.chapters.reduce((s,c)=>s+wordTotal(c.body),0),0);
-  const chapters=novels.reduce((sum,n)=>sum+n.chapters.length,0),finished=novels.filter(n=>n.finished).length;
-  document.getElementById("homeNovelCount").textContent=novels.length;
-  document.getElementById("homeChapterCount").textContent=chapters;
-  document.getElementById("homeWordCount").textContent=wordCount.toLocaleString();
-  document.getElementById("homeFinishedCount").textContent=finished;
-  document.getElementById("publishedNavCount").textContent=finished;
-  document.getElementById("publishedCount").textContent=`${finished} ${finished===1?"BOOK":"BOOKS"}`;
-  document.getElementById("trashNavCount").textContent=trash.length;
-  document.getElementById("trashCount").textContent=`${trash.length} ${trash.length===1?"ITEM":"ITEMS"}`;
+function bookCard(book){
+  const count=bookWords(book);
+  return `<article class="book-card">${bookCover(book)}<div class="book-card-body">
+    <h3>${esc(book.title||"Untitled story")}${book.finished?" ✦":""}</h3>
+    <p>${esc(book.author||"Author not specified")} · ${book.chapters.length} chapters · ${count.toLocaleString()} words</p>
+    <div class="book-card-actions">
+      <button class="small-button" data-edit="${book.id}">Open editor</button>
+      <button class="small-button" data-duplicate="${book.id}">Duplicate</button>
+      ${book.finished?`<button class="small-button" data-read="${book.id}">Read</button>`:`<button class="small-button" data-finish="${book.id}">Finish</button>`}
+      <button class="small-button" data-delete="${book.id}">Delete</button>
+    </div>
+  </div></article>`;
 }
-function renderHome(){
-  const recent=[...novels].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0))[0]||null;
-  const area=document.getElementById("recentNovelArea");
-  if(!recent){
-    area.innerHTML=`<div class="empty-state"><div class="empty-icon">✎</div><h2>Your first novel starts here.</h2><p>Create a book and it will appear in your private studio.</p><button class="primary-button" data-new-novel>Create your first novel</button></div>`;
-  }else{
-    const words=recent.chapters.reduce((s,c)=>s+wordTotal(c.body),0);
-    area.innerHTML=`<article class="book-feature">${coverHTML(recent)}<div class="feature-copy"><small>${recent.finished?"✦ Finished book":"Recently edited"}</small><h3>${escapeHTML(recent.title)}</h3><p>${escapeHTML(recent.author||"Written by you")}</p><div class="stat-row"><span>${recent.chapters.length} chapters</span><span><strong>${words.toLocaleString()}</strong> words</span></div><div style="margin-top:12px"><button class="primary-button" data-home-open="${recent.id}">${recent.finished?"Read book":"Continue writing"} →</button></div></div></article>`;
-  }
-  const list=[...novels].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,4);
-  document.getElementById("homeNovelList").innerHTML=list.length?list.map(n=>`<article class="novel-item">${coverHTML(n,true)}<div class="item-copy"><h3>${escapeHTML(n.title)}</h3><p>${n.finished?"Finished":`${n.chapters.length} chapters`}${n.genre?` · ${escapeHTML(n.genre)}`:""}</p></div><button class="tiny-button" data-open-novel="${n.id}">Open</button></article>`).join(""):`<div class="empty-state"><p>Your recent novels will show up here.</p></div>`;
-}
-function renderLibrary(){
-  const q=document.getElementById("librarySearch").value.trim().toLowerCase();
-  const items=novels.filter(n=>!q||searchText(n).includes(q)).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
-  document.getElementById("libraryList").innerHTML=items.length?items.map(n=>`<article class="novel-item">${coverHTML(n,true)}<div class="item-copy"><h3>${escapeHTML(n.title)}${n.finished?" ✦":""}</h3><p>${n.finished?"Finished":`${n.chapters.length} chapters`}${n.genre?` · ${escapeHTML(n.genre)}`:""}</p></div><div class="item-actions"><button class="tiny-button" data-open-novel="${n.id}">Open</button><button class="tiny-button" data-edit-novel="${n.id}">Edit</button><button class="tiny-button" data-info-novel="${n.id}">Info</button><button class="tiny-button" data-delete-novel="${n.id}">Delete</button></div></article>`).join(""):`<div class="empty-state"><div class="empty-icon">▤</div><h2>No novels found</h2><p>Try another search or start a new story.</p><button class="primary-button" data-new-novel>Create a novel</button></div>`;
-}
-function renderPublished(){
-  const items=novels.filter(n=>n.finished).sort((a,b)=>(b.publishedAt||0)-(a.publishedAt||0));
-  document.getElementById("publishedList").innerHTML=items.length?items.map(n=>{
-    const words=n.chapters.reduce((s,c)=>s+wordTotal(c.body),0);
-    return `<article class="published-card">${coverHTML(n)}<div class="published-card-copy"><span class="badge">✦ COMPLETE EDITION</span><h3>${escapeHTML(n.title)}</h3><p>${escapeHTML(n.author||"By you")}<br>${n.chapters.length} chapters · ${words.toLocaleString()} words${n.genre?`<br>${escapeHTML(n.genre)}`:""}</p><button class="gold-button" data-read-published="${n.id}">Read complete book →</button></div></article>`;
-  }).join(""):`<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">✦</div><h2>No published books yet</h2><p>Finish a novel in the studio and it will appear here as a complete reading edition.</p><button class="primary-button" data-new-novel>Start a novel</button></div>`;
-}
-function renderTrash(){
-  const now=Date.now();trash=trash.filter(item=>item.deletedAt&&now-item.deletedAt<TRASH_MS);persistTrash();
-  document.getElementById("trashList").innerHTML=trash.length?trash.sort((a,b)=>b.deletedAt-a.deletedAt).map(item=>{
-    const days=Math.max(1,Math.ceil((TRASH_MS-(now-item.deletedAt))/86400000)),n=item.novel;
-    return `<article class="trash-item">${coverHTML(n,true)}<div class="item-copy"><h3>${escapeHTML(n.title)}</h3><p>${n.chapters?.length||0} chapters${n.finished?" · Finished":""}</p><p style="color:var(--gold);margin-top:5px">${days} ${days===1?"day":"days"} left before permanent deletion</p></div><div class="trash-actions"><button class="tiny-button" data-restore-novel="${item.trashId}">Restore</button><button class="tiny-button" data-permanent-delete="${item.trashId}">Delete forever</button></div></article>`;
-  }).join(""):`<div class="empty-state"><div class="empty-icon">♲</div><h2>Your recovery room is empty</h2><p>Deleted novels stay here for 32 days.</p></div>`;
+function renderBooks(){
+  const query=document.getElementById("bookSearch").value.trim().toLowerCase();
+  const filtered=[...books].filter(book=>!query||[book.title,book.subtitle,book.author,book.genre,book.series,book.synopsis,...(book.tags||[])].join(" ").toLowerCase().includes(query)).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  document.getElementById("libraryCount").textContent=`${filtered.length} ${filtered.length===1?"BOOK":"BOOKS"}`;
+  document.getElementById("bookShelf").innerHTML=filtered.length?filtered.map(bookCard).join(""):`<div class="empty-state" style="grid-column:1/-1"><h2>No books found</h2><p>Create a new book or try changing your search.</p><button class="primary" data-new-book>＋ Create a book</button></div>`;
+  const complete=books.filter(book=>book.finished);
+  document.getElementById("finishedShelf").innerHTML=complete.length?complete.map(bookCard).join(""):`<div class="empty-state" style="grid-column:1/-1"><h2>Your finished shelf is waiting.</h2><p>Finish a book in the book editor to add it to this personal collection.</p><button class="primary" data-new-book>Start a book</button></div>`;
+  document.getElementById("bookNavCount").textContent=books.length;
+  document.getElementById("finishedNavCount").textContent=complete.length;
+  document.getElementById("statBooks").textContent=books.length;
+  document.getElementById("statChapters").textContent=books.reduce((sum,b)=>sum+b.chapters.length,0);
+  document.getElementById("statWords").textContent=books.reduce((sum,b)=>sum+bookWords(b),0).toLocaleString();
+  document.getElementById("statFinished").textContent=complete.length;
+
+  const recent=[...books].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,1);
+  document.getElementById("recentBooks").innerHTML=recent.length?recent.map(book=>`<article class="book-row">${bookMini(book)}<div class="book-row-copy"><strong>${esc(book.title)}</strong><small>${book.finished?"Finished edition":`${book.chapters.length} chapters`} · ${bookWords(book).toLocaleString()} words</small></div><div class="row-actions"><button class="small-button" data-edit="${book.id}">Open</button><button class="small-button" data-duplicate="${book.id}">Duplicate</button></div></article>`).join(""):`<div class="empty-state"><h2>Your first book starts here.</h2><p>Make a book and it will appear in your Radar Books library.</p><button class="primary" data-new-book>＋ Create a book</button></div>`;
+  const quick=[...books].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,3);
+  document.getElementById("quickBooks").innerHTML=quick.length?quick.map(book=>`<article class="book-row">${bookMini(book)}<div class="book-row-copy"><strong>${esc(book.title)}</strong><small>${esc(book.genre||"Book")} · ${book.finished?"Finished":"In progress"}</small></div><button class="small-button" data-edit="${book.id}">Open</button></article>`).join(""):`<p class="editor-hint">Your recent books will show here.</p>`;
+  renderProfile();
 }
 function renderProfile(){
   if(!account)return;
-  const name=account.name||"Writer",initials=name.trim().split(/\s+/).map(x=>x[0]).join("").slice(0,2)||"W";
-  const words=novels.reduce((s,n)=>s+n.chapters.reduce((a,c)=>a+wordTotal(c.body),0),0);
-  document.getElementById("profileDisplayName").textContent=name;
+  const name=account.name||"Writer";
+  document.getElementById("topName").textContent=name;
+  document.getElementById("topAvatar").textContent=initials(name);
+  document.getElementById("profileAvatar").textContent=initials(name);
+  document.getElementById("profileName").textContent=name;
   document.getElementById("profileEmail").textContent=account.email;
-  document.getElementById("profileAvatar").textContent=initials.toUpperCase();
-  document.getElementById("profileBio").textContent=account.bio||"Your author bio will appear here. Add a little about yourself or the stories you love to write.";
+  document.getElementById("profileBio").textContent=account.bio||"Your author bio will appear here.";
   document.getElementById("profileNameInput").value=name;
   document.getElementById("profileBioInput").value=account.bio||"";
-  document.getElementById("profileNovelCount").textContent=novels.length;
-  document.getElementById("profilePublishedCount").textContent=novels.filter(n=>n.finished).length;
-  document.getElementById("profileWordCount").textContent=words.toLocaleString();
-  const recent=[...novels].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,3);
-  document.getElementById("profileNovelList").innerHTML=recent.length?recent.map(n=>`<article class="novel-item">${coverHTML(n,true)}<div class="item-copy"><h3>${escapeHTML(n.title)}</h3><p>${n.finished?"Finished":`${n.chapters.length} chapters`}</p></div><button class="tiny-button" data-open-novel="${n.id}">Open</button></article>`).join(""):`<div class="empty-state"><p>Your novels will appear here as you create them.</p></div>`;
-}
-function renderAll(){renderHome();renderLibrary();renderPublished();renderTrash();renderProfile();updateCounts()}
-
-function clearNovelForm(){
-  editNovelId="";activeNovelId="";activeChapterId="";
-  ["novelTitle","novelSubtitle","novelAuthor","novelLanguage","novelAudience","novelTags","novelDescription","novelNotes","novelSeries","novelBookNumber","novelEdition","novelTargetWords","novelDedication","novelContentNotes"].forEach(id=>document.getElementById(id).value="");
-  ["novelGenre","novelMood","novelRating"].forEach(id=>document.getElementById(id).value="");
-  document.getElementById("editorHeading").textContent="Create a novel.";
-  document.getElementById("editorSubtitle").textContent="Shape the details of your book, then write it one chapter at a time.";
-  document.getElementById("saveNovelDetails").textContent="Save book details & start writing →";
-  document.getElementById("novelDetails").classList.remove("hidden");
-  document.getElementById("chapterWorkspace").classList.add("hidden");
-  document.getElementById("editorSide").classList.add("hidden");
-  setCoverColor("#812738");document.getElementById("coverStyle").value="ornate";document.getElementById("coverIcon").value="✦";updateCoverPreview();
-}
-function openNovel(novel){
-  if(!novel)return;
-  activeNovelId=novel.id;activeChapterId=novel.activeChapterId||"";
-  document.getElementById("editorHeading").textContent=novel.finished?"Your finished novel.":"Your novel.";
-  document.getElementById("editorSubtitle").textContent="Manage your book and keep building its story.";
-  document.getElementById("novelDetails").classList.add("hidden");
-  document.getElementById("chapterWorkspace").classList.remove("hidden");
-  document.getElementById("editorSide").classList.remove("hidden");
-  document.getElementById("workspaceNovelTitle").textContent=novel.title;
-  document.getElementById("chapterEditor").classList.add("hidden");
-  document.getElementById("finishNovel").textContent=novel.finished?"↶ Move back to drafts":"✦ Finish & publish";
-  renderChapterList();renderNovelFeatures();persistNovels();
-}
-function startEditNovel(id){
-  const n=novels.find(item=>item.id===id);if(!n)return;
-  editNovelId=id;activeNovelId=id;
-  const values={
-    novelTitle:n.title,novelSubtitle:n.subtitle,novelAuthor:n.author,novelGenre:n.genre,
-    novelMood:n.mood,novelRating:n.rating,novelLanguage:n.language,novelAudience:n.audience,
-    novelTags:(n.tags||[]).join(", "),novelDescription:n.description,novelNotes:n.notes,
-    novelSeries:n.series,novelBookNumber:n.bookNumber,novelEdition:n.edition,
-    novelTargetWords:n.targetWords,novelDedication:n.dedication,novelContentNotes:n.contentNotes
-  };
-  for(const [id,value] of Object.entries(values))document.getElementById(id).value=value??"";
-  document.getElementById("coverStyle").value=n.coverStyle||"ornate";
-  document.getElementById("coverIcon").value=n.coverIcon||"✦";
-  setCoverColor(n.coverColor||"#812738");
-  document.getElementById("editorHeading").textContent="Edit book details.";
-  document.getElementById("editorSubtitle").textContent="Update your novel’s information and cover design.";
-  document.getElementById("saveNovelDetails").textContent="Save book changes";
-  document.getElementById("novelDetails").classList.remove("hidden");
-  document.getElementById("chapterWorkspace").classList.add("hidden");
-  document.getElementById("editorSide").classList.add("hidden");
-  updateCoverPreview();goTo("write");
-}
-function saveNovelDetails(){
-  const title=document.getElementById("novelTitle").value.trim();
-  if(!title){showToast("Give your novel a title first.");document.getElementById("novelTitle").focus();return}
-  const fields={
-    title,subtitle:document.getElementById("novelSubtitle").value.trim(),
-    author:document.getElementById("novelAuthor").value.trim(),genre:document.getElementById("novelGenre").value,
-    mood:document.getElementById("novelMood").value,rating:document.getElementById("novelRating").value,
-    language:document.getElementById("novelLanguage").value.trim(),audience:document.getElementById("novelAudience").value.trim(),
-    tags:document.getElementById("novelTags").value.split(",").map(x=>x.trim()).filter(Boolean),
-    description:document.getElementById("novelDescription").value.trim(),notes:document.getElementById("novelNotes").value.trim(),
-    series:document.getElementById("novelSeries").value.trim(),
-    bookNumber:document.getElementById("novelBookNumber").value,
-    edition:document.getElementById("novelEdition").value.trim(),
-    targetWords:document.getElementById("novelTargetWords").value,
-    dedication:document.getElementById("novelDedication").value.trim(),
-    contentNotes:document.getElementById("novelContentNotes").value.trim(),
-    coverStyle:document.getElementById("coverStyle").value,
-    coverIcon:document.getElementById("coverIcon").value,
-    coverColor:document.getElementById("coverPreview").style.getPropertyValue("--cover-color")||"#812738"
-  };
-  if(editNovelId){
-    const n=novels.find(item=>item.id===editNovelId);if(!n)return;
-    Object.assign(n,fields,{updatedAt:Date.now()});
-    editNovelId="";persistNovels();renderAll();openNovel(n);goTo("write");showToast("Book details updated.");return;
-  }
-  const novel={id:`novel-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,...fields,chapters:[],activeChapterId:"",finished:false,publishedAt:null,updatedAt:Date.now()};
-  novels.unshift(novel);activeNovelId=novel.id;persistNovels();renderAll();openNovel(novel);goTo("write");showToast("Novel created. Your writing studio is ready.");
-}
-function renderNovelFeatures(){
-  const n=activeNovel(),container=document.getElementById("novelFeatureList");if(!n)return;
-  const cards=[
-    ["Series",n.series?`${n.series}${n.bookNumber?` · Book ${n.bookNumber}`:""}`:"Standalone novel"],
-    ["Goal",n.targetWords?`${Number(n.targetWords).toLocaleString()} words`:"No word goal set"],
-    ["Edition",n.edition||"Not specified"],
-    ["Content notes",n.contentNotes||"None added"]
-  ];
-  container.innerHTML=cards.map(([title,value])=>`<div class="feature-card"><strong>${escapeHTML(title)}</strong><span>${escapeHTML(value)}</span></div>`).join("");
-}
-function renderChapterList(){
-  const novel=activeNovel(),list=document.getElementById("chapterList");
-  if(!novel||!novel.chapters.length){list.innerHTML=`<div class="empty-state"><div class="empty-icon">✎</div><h2>No chapters yet</h2><p>Choose “＋ Chapter” to begin writing your manuscript.</p></div>`;return}
-  list.innerHTML=novel.chapters.map((c,i)=>`<div class="chapter-row"><button class="chapter-main" data-edit-chapter="${c.id}"><strong>${escapeHTML(c.title?.trim()||`Chapter ${i+1}`)}</strong><small>${wordTotal(c.body).toLocaleString()} words</small></button><button class="tiny-button" data-read-chapter="${i}">Read</button><button class="tiny-button" data-delete-chapter="${c.id}" aria-label="Delete chapter">×</button></div>`).join("");
-}
-function startNewChapter(){
-  if(!activeNovel())return showToast("Create or open a novel first.");
-  clearTimeout(autosaveTimer);activeChapterId="";
-  document.getElementById("chapterTitle").value="";document.getElementById("chapterBody").value="";
-  document.getElementById("saveIndicator").textContent="New chapter";
-  document.getElementById("chapterEditor").classList.remove("hidden");updateWordCount();document.getElementById("chapterTitle").focus();
-}
-function editChapter(id){
-  clearTimeout(autosaveTimer);const c=activeNovel()?.chapters.find(ch=>ch.id===id);if(!c)return;
-  activeChapterId=id;document.getElementById("chapterTitle").value=c.title||"";
-  document.getElementById("chapterBody").value=c.body||"";
-  document.getElementById("saveIndicator").textContent="Saved";
-  document.getElementById("chapterEditor").classList.remove("hidden");updateWordCount();
-}
-function updateWordCount(){
-  const count=wordTotal(document.getElementById("chapterBody").value);
-  document.getElementById("wordCount").textContent=`${count.toLocaleString()} ${count===1?"word":"words"}`;
-}
-function setEditorDirty(){
-  document.getElementById("saveIndicator").textContent="Unsaved changes";updateWordCount();
-  clearTimeout(autosaveTimer);autosaveTimer=setTimeout(()=>saveChapter(true),1000);
-}
-function saveChapter(silent=false){
-  const novel=activeNovel();if(!novel)return;
-  const title=document.getElementById("chapterTitle").value.trim(),body=document.getElementById("chapterBody").value;
-  let chapter=novel.chapters.find(c=>c.id===activeChapterId);
-  if(chapter){chapter.title=title;chapter.body=body}
-  else if(title||body.trim()){
-    chapter={id:`chapter-${Date.now()}-${Math.random().toString(36).slice(2,5)}`,title,body};
-    novel.chapters.push(chapter);activeChapterId=chapter.id;
-  }else{document.getElementById("saveIndicator").textContent="Nothing to save";return}
-  novel.activeChapterId=chapter.id;novel.updatedAt=Date.now();
-  persistNovels();renderChapterList();renderAll();document.getElementById("saveIndicator").textContent="Saved";
-  if(!silent)showToast("Chapter saved.");
-}
-function finishNovel(){
-  let novel=activeNovel();if(!novel)return showToast("Create or open a novel first.");
-  const editorVisible=!document.getElementById("chapterEditor").classList.contains("hidden");
-  const title=document.getElementById("chapterTitle").value.trim(),body=document.getElementById("chapterBody").value;
-  if(editorVisible&&(title||body.trim())){clearTimeout(autosaveTimer);saveChapter(true);novel=activeNovel()}
-  if(!novel.chapters.length)return showToast("Write and save at least one chapter first.");
-  if(novel.finished){novel.finished=false;novel.publishedAt=null;novel.updatedAt=Date.now();persistNovels();openNovel(novel);renderAll();showToast("Book moved back to your drafts.");return}
-  if(!confirm(`Finish “${novel.title}” and add it to your Published books screen?`))return;
-  novel.finished=true;novel.publishedAt=Date.now();novel.updatedAt=Date.now();
-  persistNovels();openNovel(novel);renderAll();showToast("Finished! Your book is in Published.");
-}
-
-function openReader(chapterIndex,mode="normal"){
-  const novel=activeNovel();if(!novel)return;readerMode=mode;
-  readerChapterIndex=typeof chapterIndex==="number"?chapterIndex:Math.max(0,novel.chapters.findIndex(c=>c.id===novel.activeChapterId));
-  document.getElementById("readerBookTitle").textContent=novel.title;
-  document.getElementById("readerBookAuthor").textContent=[novel.subtitle,novel.author?`By ${novel.author}`:""].filter(Boolean).join(" · ");
-  document.getElementById("readerEyebrow").textContent=mode==="published"?"PUBLISHED READING EDITION":"YOUR PRIVATE READING ROOM";
-  document.getElementById("readerBadge").classList.toggle("hidden",mode!=="published");
-  document.getElementById("readerBack").textContent=mode==="published"?"Back to Published":"Back to studio";
-  renderReaderChapter();goTo("reader");
-}
-function renderReaderChapter(){
-  const novel=activeNovel();if(!novel)return;
-  const chapter=novel.chapters[readerChapterIndex],empty=!chapter;
-  document.getElementById("readerEmpty").classList.toggle("hidden",!empty);
-  document.getElementById("readerChapterTitle").classList.toggle("hidden",empty);
-  document.getElementById("readerBody").classList.toggle("hidden",empty);
-  document.getElementById("readerChapterLabel").textContent=empty?"No chapters":`CHAPTER ${readerChapterIndex+1} OF ${novel.chapters.length}`;
-  if(chapter){
-    document.getElementById("readerChapterTitle").textContent=chapter.title?.trim()||`Chapter ${readerChapterIndex+1}`;
-    document.getElementById("readerBody").textContent=chapter.body||"";
-  }
-  document.getElementById("previousChapter").disabled=!chapter||readerChapterIndex<=0;
-  document.getElementById("nextChapter").disabled=!chapter||readerChapterIndex>=novel.chapters.length-1;
-}
-
-function showBookInfo(n){
-  if(!n)return;activeNovelId=n.id;
-  const words=n.chapters.reduce((s,c)=>s+wordTotal(c.body),0);
-  const details=[
-    ["Author",n.author],["Genre",n.genre],["Mood",n.mood],["Age rating",n.rating],
-    ["Language",n.language],["Audience",n.audience],["Series",n.series],
-    ["Book number",n.bookNumber],["Edition",n.edition],
-    ["Target words",n.targetWords?Number(n.targetWords).toLocaleString():""],
-    ["Chapters",n.chapters.length],["Words",words.toLocaleString()],
-    ["Status",n.finished?"Finished / published":"In progress"]
-  ];
-  document.getElementById("infoPageTitle").textContent=n.title;
-  document.getElementById("bookInfoCard").innerHTML=`<div class="detail-card">
-    <div style="display:flex;gap:16px;align-items:flex-start;margin-bottom:18px">${coverHTML(n)}<div><h2>${escapeHTML(n.title)}</h2>${n.subtitle?`<p style="margin-top:-8px;color:var(--muted);font:italic 13px Georgia,serif">${escapeHTML(n.subtitle)}</p>`:""}${n.dedication?`<p style="color:var(--gold);font:italic 11px Georgia,serif">“${escapeHTML(n.dedication)}”</p>`:""}</div></div>
-    <div class="detail-grid">${details.map(([label,value])=>`<div class="detail-item"><small>${escapeHTML(label)}</small><strong>${escapeHTML(value||"Not specified")}</strong></div>`).join("")}</div>
-    ${n.contentNotes?`<div class="detail-description"><strong>Content notes</strong><br>${escapeHTML(n.contentNotes)}</div>`:""}
-    <div class="detail-description">${escapeHTML(n.description||"No synopsis added.")}</div>
-    ${(n.tags||[]).length?`<div class="tag-row">${n.tags.map(t=>`<span class="tag">${escapeHTML(t)}</span>`).join("")}</div>`:""}
-    ${n.notes?`<div class="detail-description"><strong>Private planning notes</strong><br>${escapeHTML(n.notes)}</div>`:""}
-    <div style="margin-top:15px"><button class="primary-button" data-edit-novel="${n.id}">Edit book details & cover</button></div>
-  </div>`;
-  goTo("bookinfo");
+  document.getElementById("profileBooks").textContent=books.length;
+  document.getElementById("profileFinished").textContent=books.filter(b=>b.finished).length;
+  document.getElementById("profileWords").textContent=books.reduce((sum,b)=>sum+bookWords(b),0).toLocaleString();
 }
 
 function goTo(page){
-  const target=document.getElementById(`page-${page}`);if(!target)return;
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));target.classList.add("active");
-  document.querySelectorAll(".nav-button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-  if(page==="library")renderLibrary();if(page==="published")renderPublished();if(page==="trash")renderTrash();if(page==="profile")renderProfile();
+  closeEditor();
+  document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
+  const pageEl=document.getElementById(`page-${page}`);if(pageEl)pageEl.classList.add("active");
+  document.querySelectorAll(".nav-button[data-page]").forEach(btn=>btn.classList.toggle("active",btn.dataset.page===page));
   window.scrollTo({top:0,behavior:"smooth"});
 }
-function enterApp(){
-  document.getElementById("authScreen").classList.add("hidden");document.getElementById("app").classList.remove("hidden");
-  document.getElementById("welcomeName").textContent=(account.name||"Writer").trim().split(/\s+/)[0];
-  loadAccountData();renderAll();
+function openEditor(id=null){
+  editingBookId=id||"";
+  const book=id?books.find(item=>item.id===id):null;
+  if(id&&!book)return;
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("editorPage").classList.remove("hidden");
+  document.getElementById("editorPageTitle").textContent=book?"Edit book":"New book";
+  resetEditorFields();
+
+  if(book){
+    const values={
+      bookTitle:book.title,bookSubtitle:book.subtitle,bookAuthor:book.author,bookGenre:book.genre,
+      bookMood:book.mood,bookRating:book.rating,bookSeries:book.series,bookNumber:book.bookNumber,
+      bookEdition:book.edition,bookTarget:book.targetWords,bookLanguage:book.language,
+      bookAudience:book.audience,bookTags:(book.tags||[]).join(", "),bookDedication:book.dedication,
+      bookContentNotes:book.contentNotes,bookSynopsis:book.synopsis,bookNotes:book.notes
+    };
+    for(const [key,value] of Object.entries(values))document.getElementById(key).value=value||"";
+    document.getElementById("coverStyle").value=book.coverStyle||"ornate";
+    document.getElementById("coverIcon").value=book.coverIcon||"✦";
+    setCoverColor(book.coverColor||"#75404c");
+    document.getElementById("bookStatusTitle").textContent=book.finished?"Finished edition":"Draft in progress";
+    document.getElementById("finishBook").textContent=book.finished?"↶ Move to drafts":"✦ Finish book";
+    document.getElementById("asideTitle").textContent=book.title;
+    renderChapters(book);
+  }else{
+    document.getElementById("bookAuthor").value=account?.name||"";
+    document.getElementById("bookStatusTitle").textContent="Draft in progress";
+    document.getElementById("finishBook").textContent="✦ Finish book";
+    renderChapters(null);
+  }
+  updateCoverPreview();updateGoal();window.scrollTo({top:0,behavior:"smooth"});
 }
-function updateAuthMode(mode){
-  document.querySelectorAll(".auth-tab").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
-  document.getElementById("authForm").dataset.mode=mode;const signup=mode==="signup";
-  document.getElementById("nameField").classList.toggle("hidden",!signup);
-  document.getElementById("authHeading").textContent=signup?"Create your account":"Welcome back";
-  document.getElementById("authDescription").textContent=signup?"Create your private writing studio.":"Sign in to return to your writing studio.";
-  document.getElementById("authSubmit").textContent=signup?"Create account":"Log in";
+function closeEditor(){
+  document.getElementById("editorPage").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
 }
+function resetEditorFields(){
+  ["bookTitle","bookSubtitle","bookAuthor","bookSeries","bookNumber","bookEdition","bookTarget","bookLanguage","bookAudience","bookTags","bookDedication","bookContentNotes","bookSynopsis","bookNotes"].forEach(id=>document.getElementById(id).value="");
+  ["bookGenre","bookMood","bookRating"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("coverStyle").value="ornate";
+  document.getElementById("coverIcon").value="✦";
+  setCoverColor("#75404c");
+  document.getElementById("chapterCompose").classList.add("hidden");
+}
+function collectDetails(){
+  return{
+    title:document.getElementById("bookTitle").value.trim(),
+    subtitle:document.getElementById("bookSubtitle").value.trim(),
+    author:document.getElementById("bookAuthor").value.trim(),
+    genre:document.getElementById("bookGenre").value,
+    mood:document.getElementById("bookMood").value,
+    rating:document.getElementById("bookRating").value,
+    series:document.getElementById("bookSeries").value.trim(),
+    bookNumber:document.getElementById("bookNumber").value,
+    edition:document.getElementById("bookEdition").value.trim(),
+    targetWords:document.getElementById("bookTarget").value,
+    language:document.getElementById("bookLanguage").value.trim(),
+    audience:document.getElementById("bookAudience").value.trim(),
+    tags:document.getElementById("bookTags").value.split(",").map(tag=>tag.trim()).filter(Boolean),
+    dedication:document.getElementById("bookDedication").value.trim(),
+    contentNotes:document.getElementById("bookContentNotes").value.trim(),
+    synopsis:document.getElementById("bookSynopsis").value.trim(),
+    notes:document.getElementById("bookNotes").value.trim(),
+    coverStyle:document.getElementById("coverStyle").value,
+    coverIcon:document.getElementById("coverIcon").value,
+    coverColor:document.getElementById("coverPreview").style.getPropertyValue("--book-color")||"#75404c"
+  };
+}
+function saveBook(){
+  const details=collectDetails();
+  if(!details.title){toast("Add a title before saving.");document.getElementById("bookTitle").focus();return}
+  if(editingBookId){
+    const book=books.find(item=>item.id===editingBookId);
+    if(!book)return;
+    Object.assign(book,details,{updatedAt:Date.now()});
+    currentBookId=book.id;persist();renderBooks();closeEditor();toast("Book details saved.");return;
+  }
+  const book={id:`book-${Date.now()}-${Math.random().toString(36).slice(2,8)}`,...details,chapters:[],finished:false,createdAt:Date.now(),updatedAt:Date.now()};
+  books.unshift(book);currentBookId=book.id;persist();renderBooks();closeEditor();toast("Your new book is on the radar.");
+}
+function duplicateBook(id){
+  const source=books.find(book=>book.id===id);if(!source)return;
+  const copy=JSON.parse(JSON.stringify(source));
+  copy.id=`book-${Date.now()}-${Math.random().toString(36).slice(2,8)}`;
+  copy.title=`${source.title} (Copy)`;
+  copy.finished=false;copy.createdAt=Date.now();copy.updatedAt=Date.now();
+  copy.chapters=copy.chapters.map(chapter=>({...chapter,id:`chapter-${Date.now()}-${Math.random().toString(36).slice(2,7)}`}));
+  books.unshift(copy);persist();renderBooks();toast("Book duplicated. The copy is ready to edit.");
+}
+function deleteBook(id){
+  const book=books.find(item=>item.id===id);if(!book)return;
+  if(!confirm(`Delete “${book.title}” and its chapters? This cannot be undone.`))return;
+  books=books.filter(item=>item.id!==id);persist();renderBooks();toast("Book deleted.");
+}
+function finishBook(id){
+  const book=books.find(item=>item.id===id);if(!book)return;
+  if(!book.chapters.length){toast("Add at least one chapter before finishing this book.");return}
+  book.finished=!book.finished;book.updatedAt=Date.now();persist();renderBooks();
+  toast(book.finished?"Added to your Finished Books shelf.":"Moved back to your drafts.");
+}
+
+function renderChapters(book){
+  const list=document.getElementById("chapterList");
+  if(!book||!book.chapters.length){list.innerHTML=`<div class="empty-state"><h2>Your manuscript starts here.</h2><p>Add a chapter to begin writing this book.</p></div>`;updateGoal();return}
+  list.innerHTML=book.chapters.map((chapter,index)=>`<div class="chapter-item"><button type="button" data-chapter-edit="${chapter.id}"><strong>${esc(chapter.title||`Chapter ${index+1}`)}</strong><small>${words(chapter.body).toLocaleString()} words</small></button><button class="small-button" data-chapter-read="${index}">Read</button><button class="small-button" data-chapter-delete="${chapter.id}" aria-label="Delete chapter">×</button></div>`).join("");
+  updateGoal();
+}
+function updateGoal(){
+  const book=editingBookId?books.find(item=>item.id===editingBookId):null;
+  const count=book?bookWords(book):0,target=Number(document.getElementById("bookTarget").value)||0;
+  document.getElementById("goalWords").textContent=count.toLocaleString();
+  document.getElementById("goalTarget").textContent=target?`${target.toLocaleString()} words`:"No goal";
+  document.getElementById("goalProgress").style.width=target?`${Math.min(100,count/target*100)}%`:"0%";
+  document.getElementById("goalMessage").textContent=target?`${Math.min(100,Math.round(count/target*100))}% of your word goal`:"Set a word count goal in the book details.";
+  const title=document.getElementById("bookTitle").value.trim()||"Untitled story";
+  document.getElementById("asideTitle").textContent=title;
+  document.getElementById("asideMeta").textContent=`${count.toLocaleString()} words · ${book?.chapters.length||0} chapters`;
+}
+function showChapterForm(chapter=null){
+  chapterEditingId=chapter?.id||"";
+  document.getElementById("chapterTitle").value=chapter?.title||"";
+  document.getElementById("chapterBody").value=chapter?.body||"";
+  document.getElementById("chapterCompose").classList.remove("hidden");
+  document.getElementById("chapterTitle").focus();
+}
+function saveChapter(){
+  if(!editingBookId){toast("Save this book before adding chapters.");return}
+  const book=books.find(item=>item.id===editingBookId);if(!book)return;
+  const title=document.getElementById("chapterTitle").value.trim(),body=document.getElementById("chapterBody").value;
+  if(!title&&!body.trim()){toast("Write a title or some chapter text first.");return}
+  const existing=book.chapters.find(ch=>ch.id===chapterEditingId);
+  if(existing){existing.title=title;existing.body=body}
+  else book.chapters.push({id:`chapter-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,title,body});
+  book.updatedAt=Date.now();persist();document.getElementById("chapterCompose").classList.add("hidden");
+  renderChapters(book);updateGoal();toast("Chapter saved.");
+}
+function readBook(book,index=0){
+  readerBookId=book.id;readerIndex=index;
+  document.getElementById("editorPage").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  showReaderChapter();goTo("reader");
+}
+function showReaderChapter(){
+  const book=books.find(item=>item.id===readerBookId);if(!book)return;
+  document.getElementById("readerBookTitle").textContent=book.title;
+  document.getElementById("readerAuthor").textContent=[book.subtitle,book.author?`By ${book.author}`:""].filter(Boolean).join(" · ");
+  const chapter=book.chapters[readerIndex];
+  document.getElementById("readerEmpty").classList.toggle("hidden",Boolean(chapter));
+  document.getElementById("readerChapterTitle").classList.toggle("hidden",!chapter);
+  document.getElementById("readerBody").classList.toggle("hidden",!chapter);
+  if(chapter){
+    document.getElementById("readerChapterTitle").textContent=chapter.title||`Chapter ${readerIndex+1}`;
+    document.getElementById("readerBody").textContent=chapter.body||"";
+  }
+  document.getElementById("readerProgress").textContent=chapter?`CHAPTER ${readerIndex+1} OF ${book.chapters.length}`:"NO CHAPTERS";
+  document.getElementById("prevChapter").disabled=readerIndex<=0;
+  document.getElementById("nextChapter").disabled=readerIndex>=book.chapters.length-1;
+}
+
 function updateCoverPreview(){
-  const preview=document.getElementById("coverPreview");
-  preview.dataset.style=document.getElementById("coverStyle").value;
-  document.getElementById("coverPreviewTitle").textContent=document.getElementById("novelTitle").value.trim()||"Your title";
-  document.getElementById("coverPreviewSubtitle").textContent=document.getElementById("novelSubtitle").value.trim();
-  document.getElementById("coverPreviewAuthor").textContent=document.getElementById("novelAuthor").value.trim()||"Author name";
-  document.getElementById("coverPreviewIcon").textContent=document.getElementById("coverIcon").value;
+  const title=document.getElementById("bookTitle").value.trim()||"Untitled story";
+  document.getElementById("previewTitle").textContent=title;
+  document.getElementById("previewSubtitle").textContent=document.getElementById("bookSubtitle").value.trim();
+  document.getElementById("previewAuthor").textContent=document.getElementById("bookAuthor").value.trim()||"Author name";
+  document.getElementById("previewIcon").textContent=document.getElementById("coverIcon").value;
+  document.getElementById("coverPreview").dataset.style=document.getElementById("coverStyle").value;
 }
 function setCoverColor(color){
-  document.getElementById("coverPreview").style.setProperty("--cover-color",color);
-  document.querySelectorAll(".color-choice").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.color===color)));
+  document.getElementById("coverPreview").style.setProperty("--book-color",color);
+  document.querySelectorAll(".swatch").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.color===color)));
 }
 
-document.querySelectorAll(".auth-tab").forEach(b=>b.addEventListener("click",()=>updateAuthMode(b.dataset.mode)));
-document.getElementById("authForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const mode=e.currentTarget.dataset.mode||"login",email=document.getElementById("authEmail").value.trim().toLowerCase(),password=document.getElementById("authPassword").value;
-  const accounts=readJSON("readster_accounts",{});
+function enterApp(){
+  document.getElementById("authScreen").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  books=readJSON(storageKey(),[]).map(book=>({...book,chapters:Array.isArray(book.chapters)?book.chapters:[],tags:Array.isArray(book.tags)?book.tags:[]}));
+  renderBooks();
+}
+function updateAuthMode(mode){
+  document.querySelectorAll(".auth-tab").forEach(button=>button.classList.toggle("active",button.dataset.mode===mode));
+  document.getElementById("authForm").dataset.mode=mode;
+  const signup=mode==="signup";
+  document.getElementById("nameField").classList.toggle("hidden",!signup);
+  document.getElementById("authHeading").textContent=signup?"Create your account":"Welcome back";
+  document.getElementById("authDescription").textContent=signup?"Create your private Radar Books library.":"Sign in to return to your library.";
+  document.getElementById("authSubmit").textContent=signup?"Create account":"Log in";
+}
+
+document.querySelectorAll(".auth-tab").forEach(button=>button.addEventListener("click",()=>updateAuthMode(button.dataset.mode)));
+document.getElementById("authForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  const mode=event.currentTarget.dataset.mode||"login";
+  const email=document.getElementById("authEmail").value.trim().toLowerCase();
+  const password=document.getElementById("authPassword").value;
+  const accounts=readJSON(ACCOUNTS_KEY,{});
   if(mode==="signup"){
     const name=document.getElementById("authName").value.trim();
-    if(!name)return showToast("Enter your name to continue.");
-    if(accounts[email])return showToast("An account with that email already exists here.");
-    accounts[email]={name,password,bio:""};localStorage.setItem("readster_accounts",JSON.stringify(accounts));account={name,email,bio:""};
+    if(!name){toast("Enter your name to continue.");return}
+    if(accounts[email]){toast("An account with that email already exists in this browser.");return}
+    accounts[email]={name,password,bio:""};
+    localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(accounts));
+    account={name,email,bio:""};
   }else{
-    if(!accounts[email])return showToast("No local account found. Try signing up first.");
-    if(accounts[email].password!==password)return showToast("That password doesn't match.");
+    if(!accounts[email]){toast("No local account found. Try signing up first.");return}
+    if(accounts[email].password!==password){toast("That password doesn't match.");return}
     account={name:accounts[email].name,email,bio:accounts[email].bio||""};
   }
-  localStorage.setItem("readster_current_account",JSON.stringify(account));enterApp();
+  localStorage.setItem(CURRENT_KEY,JSON.stringify(account));enterApp();
 });
 
-document.querySelectorAll(".nav-button").forEach(b=>b.addEventListener("click",()=>{
-  if(b.dataset.page==="write")clearNovelForm();goTo(b.dataset.page);
-}));
-document.getElementById("saveNovelDetails").addEventListener("click",saveNovelDetails);
-document.getElementById("addChapter").addEventListener("click",startNewChapter);
-document.getElementById("saveChapter").addEventListener("click",()=>saveChapter(false));
-document.getElementById("cancelChapter").addEventListener("click",()=>{clearTimeout(autosaveTimer);document.getElementById("chapterEditor").classList.add("hidden")});
-document.getElementById("finishNovel").addEventListener("click",finishNovel);
-document.getElementById("editBookDetails").addEventListener("click",()=>startEditNovel(activeNovelId));
-document.getElementById("openReader").addEventListener("click",()=>openReader());
-document.getElementById("readerBack").addEventListener("click",()=>readerMode==="published"?goTo("published"):goTo("write"));
-document.getElementById("readerBookInfo").addEventListener("click",()=>showBookInfo(activeNovel()));
-document.getElementById("infoBack").addEventListener("click",()=>{openNovel(activeNovel());goTo("write")});
-document.getElementById("infoEdit").addEventListener("click",()=>startEditNovel(activeNovelId));
-document.getElementById("infoRead").addEventListener("click",()=>openReader());
-document.getElementById("previousChapter").addEventListener("click",()=>{if(readerChapterIndex>0){readerChapterIndex--;renderReaderChapter()}});
-document.getElementById("nextChapter").addEventListener("click",()=>{const n=activeNovel();if(n&&readerChapterIndex<n.chapters.length-1){readerChapterIndex++;renderReaderChapter()}});
-document.getElementById("chapterTitle").addEventListener("input",setEditorDirty);
-document.getElementById("chapterBody").addEventListener("input",setEditorDirty);
-document.querySelectorAll("[data-wrap]").forEach(b=>b.addEventListener("click",()=>{
-  const ta=document.getElementById("chapterBody"),mark=b.dataset.wrap,start=ta.selectionStart,end=ta.selectionEnd,selected=ta.value.slice(start,end);
-  ta.setRangeText(`${mark}${selected||"text"}${mark}`,start,end,"select");ta.focus();setEditorDirty();
-}));
-document.getElementById("insertDivider").addEventListener("click",()=>{
-  const ta=document.getElementById("chapterBody"),start=ta.selectionStart;
-  ta.setRangeText("\n\n✦\n\n",start,ta.selectionEnd,"end");ta.focus();setEditorDirty();
-});
-document.getElementById("librarySearch").addEventListener("input",renderLibrary);
-document.getElementById("profileForm").addEventListener("submit",e=>{
-  e.preventDefault();const name=document.getElementById("profileNameInput").value.trim();
-  if(!name)return showToast("Your profile needs a display name.");
-  account.name=name;account.bio=document.getElementById("profileBioInput").value.trim();saveAccount();
-  document.getElementById("welcomeName").textContent=name.split(/\s+/)[0];renderProfile();renderHome();showToast("Profile saved.");
-});
-document.getElementById("themeToggle").addEventListener("click",()=>showToast("Theme preference changed."));
-document.getElementById("logoutButton").addEventListener("click",()=>{
-  localStorage.removeItem("readster_current_account");account=null;novels=[];trash=[];activeNovelId="";
-  document.getElementById("app").classList.add("hidden");document.getElementById("authScreen").classList.remove("hidden");
-  document.getElementById("authForm").reset();updateAuthMode("login");
+document.addEventListener("click",event=>{
+  const newBook=event.target.closest("[data-new-book]");
+  if(newBook){openEditor();return}
+  const pageButton=event.target.closest("[data-page]");
+  if(pageButton){goTo(pageButton.dataset.page);return}
+  const goButton=event.target.closest("[data-go]");
+  if(goButton){goTo(goButton.dataset.go);return}
+  const edit=event.target.closest("[data-edit]");
+  if(edit){openEditor(edit.dataset.edit);return}
+  const duplicate=event.target.closest("[data-duplicate]");
+  if(duplicate){duplicateBook(duplicate.dataset.duplicate);return}
+  const finish=event.target.closest("[data-finish]");
+  if(finish){finishBook(finish.dataset.finish);return}
+  const deleteButton=event.target.closest("[data-delete]");
+  if(deleteButton){deleteBook(deleteButton.dataset.delete);return}
+  const read=event.target.closest("[data-read]");
+  if(read){const book=books.find(item=>item.id===read.dataset.read);if(book)readBook(book);return}
+  const editChapter=event.target.closest("[data-chapter-edit]");
+  if(editChapter){
+    const book=books.find(item=>item.id===editingBookId);
+    const chapter=book?.chapters.find(item=>item.id===editChapter.dataset.chapterEdit);
+    if(chapter)showChapterForm(chapter);return;
+  }
+  const readChapter=event.target.closest("[data-chapter-read]");
+  if(readChapter){const book=books.find(item=>item.id===editingBookId);if(book)readBook(book,Number(readChapter.dataset.chapterRead));return}
+  const deleteChapter=event.target.closest("[data-chapter-delete]");
+  if(deleteChapter){
+    const book=books.find(item=>item.id===editingBookId);if(!book)return;
+    book.chapters=book.chapters.filter(ch=>ch.id!==deleteChapter.dataset.chapterDelete);
+    book.updatedAt=Date.now();persist();renderChapters(book);toast("Chapter deleted.");return;
+  }
 });
 
-["novelTitle","novelSubtitle","novelAuthor"].forEach(id=>document.getElementById(id).addEventListener("input",updateCoverPreview));
+document.querySelectorAll("[data-new-book]").forEach(button=>button.addEventListener("click",()=>openEditor()));
+document.getElementById("newBookTop").addEventListener("click",()=>openEditor());
+document.getElementById("editorBack").addEventListener("click",()=>{closeEditor();renderBooks()});
+document.getElementById("saveBook").addEventListener("click",saveBook);
+document.getElementById("duplicateEditor").addEventListener("click",()=>editingBookId?duplicateBook(editingBookId):toast("Save this book before duplicating it."));
+document.getElementById("duplicateAside").addEventListener("click",()=>editingBookId?duplicateBook(editingBookId):toast("Save this book before duplicating it."));
+document.getElementById("finishBook").addEventListener("click",()=>{
+  if(!editingBookId){toast("Save your book before finishing it.");return}
+  finishBook(editingBookId);
+  const book=books.find(item=>item.id===editingBookId);
+  if(book){document.getElementById("bookStatusTitle").textContent=book.finished?"Finished edition":"Draft in progress";document.getElementById("finishBook").textContent=book.finished?"↶ Move to drafts":"✦ Finish book"}
+});
+document.getElementById("addChapter").addEventListener("click",()=>showChapterForm());
+document.getElementById("cancelChapter").addEventListener("click",()=>document.getElementById("chapterCompose").classList.add("hidden"));
+document.getElementById("saveChapter").addEventListener("click",saveChapter);
+document.getElementById("bookSearch").addEventListener("input",renderBooks);
+["bookTitle","bookSubtitle","bookAuthor"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{updateCoverPreview();updateGoal()}));
 document.getElementById("coverStyle").addEventListener("change",updateCoverPreview);
 document.getElementById("coverIcon").addEventListener("change",updateCoverPreview);
-document.getElementById("coverPalette").addEventListener("click",e=>{
-  const button=e.target.closest("[data-color]");if(button)setCoverColor(button.dataset.color);
+document.getElementById("bookTarget").addEventListener("input",updateGoal);
+document.getElementById("palette").addEventListener("click",event=>{
+  const button=event.target.closest("[data-color]");if(button)setCoverColor(button.dataset.color);
+});
+document.getElementById("prevChapter").addEventListener("click",()=>{if(readerIndex>0){readerIndex--;showReaderChapter()}});
+document.getElementById("nextChapter").addEventListener("click",()=>{
+  const book=books.find(item=>item.id===readerBookId);
+  if(book&&readerIndex<book.chapters.length-1){readerIndex++;showReaderChapter()}
+});
+document.getElementById("profileForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  const name=document.getElementById("profileNameInput").value.trim();
+  if(!name){toast("Add a display name first.");return}
+  account.name=name;account.bio=document.getElementById("profileBioInput").value.trim();
+  localStorage.setItem(CURRENT_KEY,JSON.stringify(account));
+  const accounts=readJSON(ACCOUNTS_KEY,{});
+  if(accounts[account.email]){accounts[account.email].name=account.name;accounts[account.email].bio=account.bio;localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(accounts))}
+  renderProfile();toast("Profile saved.");
+});
+document.getElementById("logoutButton").addEventListener("click",()=>{
+  localStorage.removeItem(CURRENT_KEY);account=null;books=[];
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("authScreen").classList.remove("hidden");
 });
 
-document.addEventListener("click",e=>{
-  const newButton=e.target.closest("[data-new-novel]");
-  if(newButton){clearNovelForm();goTo("write");return}
-  const goButton=e.target.closest("[data-go]");
-  if(goButton){goTo(goButton.dataset.go);return}
-  const homeOpen=e.target.closest("[data-home-open]");
-  if(homeOpen){
-    const n=novels.find(x=>x.id===homeOpen.dataset.homeOpen);
-    if(n){openNovel(n);if(n.finished)openReader(undefined,"published");else goTo("write")}return;
-  }
-  const editNovel=e.target.closest("[data-edit-novel]");
-  if(editNovel){startEditNovel(editNovel.dataset.editNovel);return}
-  const openButton=e.target.closest("[data-open-novel]");
-  if(openButton){const n=novels.find(x=>x.id===openButton.dataset.openNovel);if(n){openNovel(n);goTo("write")}return}
-  const readPublished=e.target.closest("[data-read-published]");
-  if(readPublished){const n=novels.find(x=>x.id===readPublished.dataset.readPublished);if(n){openNovel(n);openReader(0,"published")}return}
-  const infoButton=e.target.closest("[data-info-novel]");
-  if(infoButton){showBookInfo(novels.find(n=>n.id===infoButton.dataset.infoNovel));return}
-  const editButton=e.target.closest("[data-edit-chapter]");
-  if(editButton){editChapter(editButton.dataset.editChapter);return}
-  const readChapter=e.target.closest("[data-read-chapter]");
-  if(readChapter){openReader(Number(readChapter.dataset.readChapter));return}
-  const deleteChapter=e.target.closest("[data-delete-chapter]");
-  if(deleteChapter){
-    const novel=activeNovel();if(!novel||!confirm("Delete this chapter?"))return;
-    const id=deleteChapter.dataset.deleteChapter;novel.chapters=novel.chapters.filter(c=>c.id!==id);
-    if(novel.activeChapterId===id)novel.activeChapterId=novel.chapters.at(-1)?.id||"";
-    novel.updatedAt=Date.now();persistNovels();renderChapterList();renderAll();showToast("Chapter deleted.");return;
-  }
-  const deleteNovel=e.target.closest("[data-delete-novel]");
-  if(deleteNovel){
-    const novel=novels.find(n=>n.id===deleteNovel.dataset.deleteNovel);if(!novel)return;
-    if(!confirm(`Move “${novel.title}” to Recently deleted? It can be restored for 32 days.`))return;
-    novels=novels.filter(n=>n.id!==novel.id);
-    trash.unshift({trashId:`trash-${Date.now()}-${Math.random().toString(36).slice(2,6)}`,deletedAt:Date.now(),novel});
-    if(activeNovelId===novel.id)activeNovelId=novels[0]?.id||"";
-    persistNovels();persistTrash();renderAll();showToast("Novel moved to Recently deleted.");return;
-  }
-  const restore=e.target.closest("[data-restore-novel]");
-  if(restore){
-    const item=trash.find(t=>t.trashId===restore.dataset.restoreNovel);if(!item)return;
-    novels.unshift(item.novel);trash=trash.filter(t=>t.trashId!==item.trashId);
-    activeNovelId=item.novel.id;persistNovels();persistTrash();renderAll();showToast("Novel restored.");return;
-  }
-  const permanent=e.target.closest("[data-permanent-delete]");
-  if(permanent){
-    const item=trash.find(t=>t.trashId===permanent.dataset.permanentDelete);if(!item)return;
-    if(!confirm(`Permanently delete “${item.novel.title}”? This cannot be undone.`))return;
-    trash=trash.filter(t=>t.trashId!==item.trashId);persistTrash();renderAll();showToast("Novel permanently deleted.");
-  }
-});
-
-if(account)enterApp();
+const splash=document.getElementById("splash");
+setTimeout(()=>{
+  splash.classList.add("is-gone");
+  setTimeout(()=>{
+    splash.remove();
+    if(account)enterApp();
+    else document.getElementById("authScreen").classList.remove("hidden");
+  },470);
+},1350);
 </script>
 </body>
 </html>
